@@ -471,7 +471,9 @@ def run(args):
         raise RuntimeError("Reloaded critic hash mismatch")
     replay_ratio(expected.tolist(), reloaded.tolist(), JOINT_LOGPROB_TOLERANCE)
     torch.testing.assert_close(expected_value, reloaded_value)
-    write_json(out / "summary.json", {**report, "run_id": run_id, "updates": 1,
+    reference_path = out / "reload-reference.json"
+    write_json(reference_path, {"logprobs": expected.tolist(), "value": float(expected_value)})
+    write_json(out / "summary.json", {"reload_reference_sha256": file_hash(reference_path), **report, "run_id": run_id, "updates": 1,
         "cumulative_updates": cumulative_updates, "parent_run_id": parent["run_id"] if parent else None,
         "turns": len(turns), "environment_calls": sum(t["environment_step_applied"] for t in turns),
         "generated_tokens": sum(len(t["response_token_ids"]) for t in turns),
