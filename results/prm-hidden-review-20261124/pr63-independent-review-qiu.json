@@ -1,0 +1,309 @@
+{
+  "scope": "Independent saved-output arithmetic; no model execution or weight/state deserialization",
+  "verified_payloads": 68,
+  "attempted": 64,
+  "contrasts": 36,
+  "ties": 28,
+  "metrics": {
+    "old": {
+      "correct": 30,
+      "n": 36,
+      "paired_mse": 0.08558325565360796,
+      "natural_mse": 0.06528703213531399,
+      "mean_margin": 0.09580144782861073
+    },
+    "epoch1": {
+      "correct": 19,
+      "n": 36,
+      "paired_mse": 0.09991036597796034,
+      "natural_mse": 0.07729664716146697,
+      "mean_margin": -0.001103730665312873
+    },
+    "epoch2": {
+      "correct": 23,
+      "n": 36,
+      "paired_mse": 0.0946301822639411,
+      "natural_mse": 0.08442687049771769,
+      "mean_margin": 0.002314724855952793
+    }
+  },
+  "paired_comparisons": {
+    "epoch1": {
+      "mse": {
+        "mean": 0.01432711032435239,
+        "ci95": [
+          0.00501069990125963,
+          0.023770355002671047
+        ]
+      },
+      "correct": {
+        "mean": -0.3055555555555556,
+        "ci95": [
+          -0.5,
+          -0.1111111111111111
+        ]
+      },
+      "natural": {
+        "mean": 0.012009615026152994,
+        "ci95": [
+          -0.003167925059107749,
+          0.025954892932175108
+        ]
+      }
+    },
+    "epoch2": {
+      "mse": {
+        "mean": 0.009046926610333152,
+        "ci95": [
+          -0.002088201572129368,
+          0.02012425097255432
+        ]
+      },
+      "correct": {
+        "mean": -0.19444444444444445,
+        "ci95": [
+          -0.3888888888888889,
+          0.0
+        ]
+      },
+      "natural": {
+        "mean": 0.01913983836240369,
+        "ci95": [
+          -5.907389691136033e-05,
+          0.03685440164505735
+        ]
+      }
+    }
+  },
+  "annotations": {
+    "total": 36,
+    "determinate": 13,
+    "abstained": 23,
+    "prior_exposure": "Published aggregate results known; per-pair scores not viewed before annotations were frozen",
+    "annotation_sha256": "81d081eaa737725cfb792a6e989722b037e1d7579276a5abef66b30c35f17930"
+  },
+  "visible_subset": [
+    {
+      "pair_id": "P01",
+      "task_id": 6751,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P02",
+      "task_id": 9162,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": true
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P03",
+      "task_id": 8919,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": true
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P04",
+      "task_id": 6632,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    },
+    {
+      "pair_id": "P09",
+      "task_id": 9974,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    },
+    {
+      "pair_id": "P11",
+      "task_id": 7290,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": true
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P14",
+      "task_id": 11246,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    },
+    {
+      "pair_id": "P20",
+      "task_id": 10589,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": true
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P24",
+      "task_id": 7578,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    },
+    {
+      "pair_id": "P27",
+      "task_id": 7887,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": false,
+      "models": {
+        "old": {
+          "environment_correct": false
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P28",
+      "task_id": 9180,
+      "page_preferred_side": "alternative",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": false
+        },
+        "epoch1": {
+          "environment_correct": true
+        },
+        "epoch2": {
+          "environment_correct": true
+        }
+      }
+    },
+    {
+      "pair_id": "P29",
+      "task_id": 7033,
+      "page_preferred_side": "target",
+      "page_agrees_with_environment": true,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    },
+    {
+      "pair_id": "P32",
+      "task_id": 8329,
+      "page_preferred_side": "alternative",
+      "page_agrees_with_environment": false,
+      "models": {
+        "old": {
+          "environment_correct": true
+        },
+        "epoch1": {
+          "environment_correct": false
+        },
+        "epoch2": {
+          "environment_correct": false
+        }
+      }
+    }
+  ],
+  "test_authorized": false
+}
