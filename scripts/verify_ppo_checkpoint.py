@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 import torch
-from peft import PeftModel, get_peft_model_state_dict
+from peft import get_peft_model_state_dict
 
 from webshop_lab.common import file_hash
 from webshop_lab.model import load
@@ -29,8 +29,10 @@ def main():
     torch.set_float32_matmul_precision("highest")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    base, tokenizer, _ = load(cfg, training=False, dtype=torch.float32)
-    model = PeftModel.from_pretrained(base, str(args.run / "adapter")).eval()
+    # load(training=False) attaches the requested adapter itself.
+    reload_cfg = dict(cfg, adapter=str(args.run / "adapter"))
+    model, tokenizer, _ = load(reload_cfg, training=False, dtype=torch.float32)
+    model.eval()
     critic = torch.nn.Linear(model.config.hidden_size, 1, device=model.device, dtype=torch.float32)
     critic.load_state_dict(torch.load(args.run / "critic.pt", weights_only=True, map_location=model.device))
     if (tensor_digest(get_peft_model_state_dict(model)) != summary["actor_after"]
@@ -42,7 +44,8 @@ def main():
     reference = torch.tensor(expected["logprobs"], device=logprobs.device)
     torch.testing.assert_close(logprobs, reference, atol=1e-5, rtol=1e-5)
     torch.testing.assert_close(value, torch.tensor(expected["value"], device=value.device), atol=1e-5, rtol=1e-5)
-    result = {"independent_process_reload": True,
+    result = {"verifier_sha256": file_hash(Path(__file__)),
+              "independent_process_reload": True,
               "actor_digest_match": True, "critic_digest_match": True,
               "logprob_max_abs_error": float((logprobs-reference).abs().max()),
               "value_abs_error": abs(float(value)-expected["value"]),
