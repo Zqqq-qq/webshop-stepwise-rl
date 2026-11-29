@@ -11,12 +11,7 @@ import subprocess
 import time
 
 from prm_prefix_value_support import file_sha, make_contract
-from run_prefix_value_prm_ablation import encode_rows
-from train_arm4_expansion import encode_training, frozen_data, train_update, B1_SHA, BASE_SHA, REVISION
 from webshop_lab.prm.config import load_config
-from webshop_lab.prm.model_core import save_prm
-from webshop_lab.prm.runtime import build_prm, finalize_manifest, write_json
-from webshop_lab.prm.train import cosine_lr_multiplier
 
 GROUPS = ("common480-legacy", "common480-causal", "full693-causal")
 RUNTIME = "d25e6164894c87fdea796bb73e3ee546807483d8"
@@ -56,6 +51,8 @@ def source_commit():
 
 def prepare(args):
     from transformers import AutoTokenizer
+    from run_prefix_value_prm_ablation import encode_rows
+    from train_arm4_expansion import encode_training, frozen_data, B1_SHA, BASE_SHA, REVISION
 
     cfg = load_config(args.config)
     if (cfg.schema_version != "prm-qwen-config-v2" or cfg.initialization != "sft_b1"
@@ -131,6 +128,10 @@ def prepare(args):
 
 def train(args):
     import torch
+    from train_arm4_expansion import train_update
+    from webshop_lab.prm.model_core import save_prm
+    from webshop_lab.prm.runtime import build_prm, finalize_manifest, write_json
+    from webshop_lab.prm.train import cosine_lr_multiplier
 
     plan = json.loads(args.protocol.read_text())
     if plan["schema"] != "prm-encoding-data-controlled-v1" or plan["test_authorization"]:
@@ -216,6 +217,7 @@ def predict_reference(model, tokenizer, examples):
 
 def reload_checkpoint(args):
     import torch
+    from webshop_lab.prm.runtime import build_prm
     torch.set_float32_matmul_precision("highest")
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
