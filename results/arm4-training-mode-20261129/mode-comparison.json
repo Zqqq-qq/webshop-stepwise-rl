@@ -1,0 +1,27 @@
+{
+  "same_initial_weights": true,
+  "same_initial_predictions": true,
+  "same_clipped_gradients_both_updates": true,
+  "same_final_parameters": true,
+  "same_final_predictions": true,
+  "legacy_update_seconds": [
+    197.279914614,
+    241.99753840400007
+  ],
+  "fixed_update_seconds": [
+    5.186856586999966,
+    4.6581405669999185
+  ],
+  "legacy_peak_allocated_gib": 23.13404083251953,
+  "fixed_peak_allocated_gib": 7.036212921142578,
+  "legacy_layer_forward_calls": [
+    4,
+    4
+  ],
+  "fixed_layer_forward_calls": [
+    8,
+    8
+  ],
+  "scope": "Two update diagnostic with four frozen train-only prefixes. Efficiency fix, no evidence it explains scoring regression.",
+  "test_authorization": false
+}
