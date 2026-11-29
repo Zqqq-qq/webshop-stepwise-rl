@@ -10,7 +10,11 @@ WebShop agent 根据自然语言购物要求，在文本页面中搜索、打开
 
 ## 4. 方法
 
-以 Qwen2.5-1.5B-Instruct 为基础模型 B0，使用专家轨迹做参数高效 SFT，得到共享策略起点 B1。购物策略从自己的当前策略采集新轨迹。PPO 用 agent 实际生成的回复 token 计算动作概率，并从对应的奖励和价值估计构造优势。页面文字和交互历史作为上下文输入，策略损失覆盖 agent 回复。[SFT 与 PPO 方法记录](proposal-submission.md)
+**基础模型与监督微调。** B0 使用 Qwen2.5-1.5B-Instruct（revision `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`）。B1 在同一底模上加载已采用的第 656 步 LoRA，权重文件 `adapter_model.safetensors` 的 SHA-256 为 `c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c`。实际 SFT 使用 4-bit QLoRA，冻结量化底模，仅训练 `q_proj` 和 `v_proj` 的 LoRA 参数（秩 8，alpha 16）。用 WebShop 专家轨迹中的 5,241 个训练样本监督助手回复。最大序列长度为 2,048 token，单设备批大小为 1，梯度累积 8 次，学习率为 `2e-4`，种子为 42。最终从第 600 步检查点续训，使用修正后的末尾累积批次同步逻辑，在第 656 次更新完成一轮。605 个验证样本上的 SFT loss 为 0.4003，购物成功率由第 6 节的环境评估单独测量。[SFT 实际执行记录](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18)
+
+4-bit 指 SFT 阶段的底模量化。第 6.1 节的统一开发评估和后续 Arm 4 / PPO 路线使用非量化 FP32 运行配置。PPO 以冻结身份的 B1 LoRA 初始化购物策略，Arm 4 则以 B1 为初始化来源单独训练评分器。
+
+**策略优化。** 购物策略从自己的当前策略采集新轨迹。PPO 用 agent 实际生成的回复 token 计算动作概率，并从对应的奖励和价值估计构造优势。页面文字和交互历史作为上下文输入，策略损失覆盖 agent 回复。[SFT 与 PPO 方法记录](proposal-submission.md)
 
 - **终局奖励 TG。** 购买结束时使用环境终局任务奖励，其余步骤奖励为 0。
 - **规则逐步奖励 OP。** 已完成的早期对照使用 `r_TG(t) + Φ(s_next) − Φ(s_current)`。`Φ` 由当下已选规格与购物要求的词匹配计算。初始和结束势能为 0，折扣为 1 时势能差沿完整轨迹抵消。这组实验评估的是固定规则下的奖励落点。 [规则定义](proposal-submission.md)
