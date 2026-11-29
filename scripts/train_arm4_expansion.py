@@ -67,6 +67,7 @@ def encode_training(tokenizer, episodes, inventory):
 def train_update(model, tokenizer, device, episodes, optimizer):
     import torch
 
+    model.train()
     optimizer.zero_grad(set_to_none=True)
     loss_sum = 0.0
     for _, target, prefixes in episodes:
@@ -122,6 +123,15 @@ def main():
     torch.manual_seed(42)
     torch.cuda.manual_seed_all(42)
     model, _, identity, _ = build_prm(cfg, None, "cuda", True)
+    model.train()
+    decoder = model.backbone.get_base_model().model
+    write_json(output / "training-mode.json", {
+        "model_training": model.training,
+        "backbone_training": model.backbone.training,
+        "decoder_training": decoder.training,
+        "all_decoder_layers_training": all(layer.training for layer in decoder.layers),
+        "gradient_checkpointing_configured": decoder.gradient_checkpointing,
+    })
     head = [p for n, p in model.named_parameters() if n.startswith("score_head.") and p.requires_grad]
     lora = [p for n, p in model.named_parameters() if "lora_" in n and p.requires_grad]
     base_lrs = (2e-5, 2e-4)
