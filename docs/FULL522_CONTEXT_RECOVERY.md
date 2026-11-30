@@ -1,0 +1,11 @@
+# Context-limit recovery for full522 PPO
+
+The original update106 failed before generating an action for task6426: its system task plus first observation exceeds the declared context2048 minus96 generation budget, even after all older exchanges are removed. The first three tasks had completed collection; no optimizer update106 occurred. Preserve the failed attempt, restart the original whole batch from update105's optimizer/RNG state.
+
+Classify this specific input-budget exception as context_limit. Do not catch unrelated ValueErrors or network failures. Keep the task as an attempted, not-purchased zero-return episode. If previous actions exist, close the episode and neural potential at that boundary. If there are no actions, retain an empty turn list and generate no fake action/logprob/gradient. The other episodes in the original batch train normally. An all-empty or all-zero-advantage batch still fails explicitly under the existing runner; no task replacement or hidden skipped optimizer update is introduced.
+
+Apply the same boundary to both training arms and final B1/policy rollout evaluation. Evaluation accepts a zero-action record only with explicit context_limit, a nonempty error reason, done=false and reward0. Retain it in the success/return denominator and report context-limit counts separately. Full522 coverage means attempted tasks; such unrepresentable observations do not become synthetic training samples.
+
+No instruction or page truncation, larger window, changed action/token budget, or reward formula. In-budget prompts use the original path unchanged. Updates1–105 used source3bec298; subsequent updates use this reviewed fix, with source identities retained at the boundary. The actual configs and hashes remain unchanged, preserving optimizer/RNG resume compatibility. Transport1200-second wait from the prior operational recovery remains recorded separately.
+
+The continuation controller retains the original protocol, permits only the recorded original/fixed execution commits, verifies all completed update boundaries, and resumes at106. The original controller and protocol are not overwritten. This recovery changes handling of previously unsupported input, so it is disclosed as an execution amendment, not presented as an entirely unmodified launch.

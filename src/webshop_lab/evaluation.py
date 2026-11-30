@@ -74,7 +74,10 @@ def load_episodes(path, allow_duplicates=False):
         if not math.isfinite(reward) or not 0 <= reward <= 1:
             raise ValueError('Invalid final reward')
         if not row['steps']:
-            raise ValueError('Episode must have at least one step')
+            if not (row.get('termination') == 'context_limit' and row.get('done') is False
+                    and reward == 0.0 and isinstance(row.get('context_error'), str)
+                    and row['context_error'].strip()):
+                raise ValueError('Episode must have at least one step or an explicit context failure')
     if len({row.get('goal_fingerprint') for row in rows}) != 1:
         raise ValueError('Episodes from different environment goal mappings cannot be pooled')
     return rows
