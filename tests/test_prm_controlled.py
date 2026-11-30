@@ -1,13 +1,27 @@
 import copy
+import hashlib
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from train_prm_controlled import crop_legacy_prefix, fixed_batches
+from summarize_prm_controlled import load_frozen_pairs
 
 
 class ControlledTrainingTests(unittest.TestCase):
+    def test_summary_rejects_changed_pair_labels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "primary-pairs.jsonl"
+            original = b'{"task_id": 42, "environment_delta": 1}\n'
+            expected = hashlib.sha256(original).hexdigest()
+            path.write_bytes(original)
+            self.assertEqual(load_frozen_pairs(path, expected)[0]["environment_delta"], 1)
+            path.write_bytes(b'{"task_id": 42, "environment_delta": -1}\n')
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                load_frozen_pairs(path, expected)
+
     def test_equal_budget_covers_full_pool_without_short_batches(self):
         rows = list(range(693))
         batches = list(fixed_batches(rows, 174, 8))

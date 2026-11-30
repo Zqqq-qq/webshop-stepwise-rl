@@ -7,8 +7,6 @@ import math
 from pathlib import Path
 import statistics
 
-import numpy as np
-
 GROUPS = ("common480-legacy", "common480-causal", "full693-causal")
 
 
@@ -20,7 +18,16 @@ def rows(path):
     return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
 
 
+def load_frozen_pairs(path, expected_sha256):
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != expected_sha256:
+        raise ValueError("分叉标签文件与冻结 SHA-256 不一致")
+    return [json.loads(line) for line in data.decode("utf-8").splitlines() if line.strip()]
+
+
 def interval(values):
+    import numpy as np
+
     a = np.asarray(values, dtype=float)
     indices = np.random.default_rng(42).integers(0, len(a), size=(10000, len(a)))
     return {"mean": float(a.mean()), "ci95": np.percentile(a[indices].mean(axis=1), [2.5,97.5]).tolist()}
@@ -31,8 +38,9 @@ def main():
     p.add_argument("--evaluation", type=Path, required=True)
     p.add_argument("--runs", type=Path, required=True)
     args = p.parse_args()
-    inputs = load(args.runs / "evaluation-inputs.json")["inputs"]
-    pairs = rows(args.evaluation / "primary-pairs.jsonl")
+    locked = load(args.runs / "evaluation-inputs.json")
+    inputs = locked["inputs"]
+    pairs = load_frozen_pairs(args.evaluation / "primary-pairs.jsonl", locked["pairs_sha256"])
     natural = rows(Path(inputs["natural"]["path"]))
     ids = [row["task_id"] for row in natural]
     if len(ids) != len(set(ids)) or len(ids) != 64 or [row["task_id"] for row in pairs] != ids:
@@ -97,6 +105,7 @@ def main():
             delta[key] = interval(values)
         comparisons[after + "_minus_" + before] = delta
     result = {"scope": "already revealed dev64; diagnostic only", "metrics": metrics,
+              "pairs_sha256": locked["pairs_sha256"],
               "paired_comparisons": comparisons, "per_task": details, "test_authorization": False,
               "primary_checkpoint": 174, "automatic_promotion": False}
     with (args.runs / "comparison.json").open("x") as handle:
