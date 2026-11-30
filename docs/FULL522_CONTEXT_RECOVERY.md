@@ -1,6 +1,6 @@
 # Context-limit recovery for full522 PPO
 
-The original update106 failed before generating an action for task6426: its system task plus first observation exceeds the declared context2048 minus96 generation budget, even after all older exchanges are removed. The first three tasks had completed collection; no optimizer update106 occurred. Preserve the failed attempt, restart the original whole batch from update105's optimizer/RNG state.
+The original update106 failed while preparing a later action for task6426: its system task plus current observation exceeds the declared context2048 minus96 generation budget, even after all older exchanges are removed. The first three tasks had completed collection; no optimizer update106 occurred. Preserve the failed attempt, restart the original whole batch from update105's optimizer/RNG state.
 
 Classify this specific input-budget exception as context_limit. Do not catch unrelated ValueErrors or network failures. Keep the task as an attempted, not-purchased zero-return episode. If previous actions exist, close the episode and neural potential at that boundary. If there are no actions, retain an empty turn list and generate no fake action/logprob/gradient. The other episodes in the original batch train normally. An all-empty or all-zero-advantage batch still fails explicitly under the existing runner; no task replacement or hidden skipped optimizer update is introduced.
 
