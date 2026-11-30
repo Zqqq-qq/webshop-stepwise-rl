@@ -84,6 +84,7 @@ def row_from_run(args, audit, config_snapshot, metrics):
     if not interval:
         raise SystemExit('Run has no success interval; cannot register a result without uncertainty')
     peak = getattr(args, 'peak_vram_gb', None)
+    invalid = metrics['invalid_action_rate']
     return {
         'run_id': audit['run_id'],
         'status': 'complete',
@@ -103,7 +104,7 @@ def row_from_run(args, audit, config_snapshot, metrics):
         'success_rate_ci95': f'[{interval[0]:.6f}, {interval[1]:.6f}]',
         'mean_reward': f"{metrics['mean_terminal_reward']:.6f}",
         'mean_steps': f"{metrics['mean_steps']:.2f}",
-        'invalid_action_rate': f"{metrics['invalid_action_rate']:.6f}",
+        'invalid_action_rate': '' if invalid is None else f'{invalid:.6f}',
         'peak_vram_gb': '' if peak is None else f'{float(peak):.2f}',
         'evidence_path': _relative(args.jsonl),
         'notes': f'{method} on the frozen val list; mean_reward is the task reward '
@@ -212,7 +213,7 @@ def validate(fieldnames, rows, root=ROOT, check_git=True):
         mean_reward = _float_field(row, 'mean_reward', problem, required=status == 'complete',
                                    minimum=0, maximum=1)
         mean_steps = _float_field(row, 'mean_steps', problem, required=status == 'complete', minimum=0)
-        invalid = _float_field(row, 'invalid_action_rate', problem, required=status == 'complete',
+        invalid = _float_field(row, 'invalid_action_rate', problem, required=status == 'complete' and mean_steps != 0,
                                minimum=0, maximum=1)
         _float_field(row, 'peak_vram_gb', problem, required=False, minimum=0)
         if episodes is not None and episodes < 1 and status == 'complete':
@@ -237,8 +238,6 @@ def validate(fieldnames, rows, root=ROOT, check_git=True):
                 low, high = [float(part) for part in interval_raw.strip('[]').split(',')]
                 if not low <= rate <= high:
                     problem(f'success_rate {rate} is outside its own interval {interval_raw}')
-        if status == 'complete' and mean_steps is not None and mean_steps <= 0:
-            problem('mean_steps must be positive for a complete run')
         evidence = (row.get('evidence_path') or '').strip()
         if not evidence:
             if status == 'complete':

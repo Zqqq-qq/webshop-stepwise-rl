@@ -5,7 +5,8 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock,patch
-from webshop_lab import ppo
+from webshop_lab import evaluation, ppo, register
+from webshop_lab.common import file_hash
 from webshop_lab.model import ContextBudgetExceeded
 from webshop_lab.evaluation import load_episodes
 
@@ -58,3 +59,77 @@ class ContextLimitTests(unittest.TestCase):
             for change in ({"termination":"max_steps"},{"done":True},{"final_reward":1.0},{"context_error":None}):
                 p.write_text(json.dumps({**row,**change})+"\n")
                 with self.assertRaises(ValueError):load_episodes(p)
+
+    def test_evaluate_zero_action_context_failure_through_reports(self):
+        row = {"task_id": 1, "steps": [], "final_reward": 0.0, "done": False,
+               "run_id": "run-1", "goal_fingerprint": "a" * 64,
+               "termination": "context_limit", "context_error": "budget exceeded"}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            config = root / "config.json"
+            config.write_text(json.dumps({"model": "Qwen/Qwen2.5-1.5B-Instruct",
+                                          "revision": "a" * 40, "seed": 42}))
+            ids = root / "ids.json"
+            ids.write_text("[1]")
+            meta = root / "run.meta.json"
+            meta.write_text(json.dumps({"run_id": row["run_id"], "config": json.loads(config.read_text()),
+                                        "config_sha256": file_hash(config),
+                                        "selected_ids": [1], "repeats": 1,
+                                        "health": {"goal_fingerprint": row["goal_fingerprint"]}}))
+            jsonl = root / "run.jsonl"
+            jsonl.write_text(json.dumps(row) + "\n")
+            args = SimpleNamespace(jsonl=jsonl, meta=meta, config=config, split_ids=ids, method="B1",
+                                   output=root / "metrics.json", cases=root / "cases.md",
+                                   figures_dir=root / "figures", register_row=root / "row.csv")
+            with patch.object(register, "git_head", return_value="a" * 40):
+                evaluation.evaluate(args)
+            result = json.loads(args.output.read_text())
+            metrics = result["metrics"]
+            self.assertTrue(result["usable_as_result"])
+            self.assertEqual(metrics["episodes"], 1)
+            self.assertEqual(metrics["success_rate"], 0)
+            self.assertEqual(metrics["mean_terminal_reward"], 0)
+            self.assertIsNone(metrics["invalid_action_rate"])
+            self.assertIsNone(metrics["grounding_accuracy"])
+            self.assertEqual(metrics["context_limit_terminated"], 1)
+            self.assertEqual(metrics["max_steps_terminated"], 0)
+            self.assertEqual(result["failures"]["counts"]["context_limit"], 1)
+            self.assertEqual(result["failures"]["cases"][0]["reason"], "budget exceeded")
+            self.assertIn("上下文预算超限", args.cases.read_text())
+            for kind in ("outcomes", "failures"):
+                self.assertIn("context_limit", (args.figures_dir / f"B1-{kind}.svg").read_text())
+            columns, registered = register.read_register(args.register_row)
+            self.assertEqual(registered[0]["invalid_action_rate"], "")
+            self.assertEqual(register.validate(columns, registered, root, check_git=False)["status"], "ok")
+
+    def test_mixed_context_failures_keep_task_and_action_denominators_separate(self):
+        base = {"final_reward": 0.0, "done": False, "goal_fingerprint": "catalog"}
+        early = {**base, "task_id": 1, "steps": [], "termination": "context_limit",
+                 "context_error": "initial page exceeds budget"}
+        late = {**early, "task_id": 2, "steps": [{"grounding": 0}],
+                "context_error": "later page exceeds budget"}
+        timeout = {**base, "task_id": 3, "termination": "max_steps", "steps": [{"grounding": 1}]}
+        purchase = {**base, "task_id": 4, "termination": "purchase", "steps": [{"grounding": 1}],
+                    "done": True, "final_reward": 1.0}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "episodes.jsonl"
+            path.write_text("".join(json.dumps(row) + "\n" for row in (early, late, timeout, purchase)))
+            rows = load_episodes(path)
+            metrics = evaluation.summarize_episodes(rows)
+            self.assertEqual(metrics["episodes"], 4)
+            self.assertEqual(metrics["success_rate"], 0.25)
+            self.assertEqual(metrics["mean_terminal_reward"], 0.25)
+            self.assertEqual(metrics["max_steps_terminated"], 1)
+            self.assertEqual(metrics["context_limit_terminated"], 2)
+            self.assertAlmostEqual(metrics["invalid_action_rate"], 1 / 3)
+            self.assertAlmostEqual(metrics["grounding_accuracy"], 2 / 3)
+            failures = evaluation.failure_breakdown(rows, per_class=2)
+            self.assertEqual(failures["counts"]["context_limit"], 2)
+            self.assertEqual(failures["counts"]["engineering"], 0)
+            self.assertEqual([case["reason"] for case in failures["cases"] if case["class"] == "context_limit"],
+                             [early["context_error"], late["context_error"]])
+            network = {**timeout, "steps": [{"grounding": 0, "error": "network timeout"}]}
+            self.assertEqual(evaluation.classify_episode(network)["class"], "engineering")
+            path.write_text(json.dumps({**late, "context_error": ""}) + "\n")
+            with self.assertRaises(ValueError):
+                load_episodes(path)

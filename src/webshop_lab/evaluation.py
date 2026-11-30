@@ -23,7 +23,7 @@ from pathlib import Path
 from .common import file_hash, file_hash_lf, git_head, normalize_instruction, read_json, wilson, write_json
 
 SUCCESS_EPS = 1e-6
-FAILURE_CLASSES = ('format', 'budget', 'specification', 'loop', 'retrieval', 'other', 'engineering')
+FAILURE_CLASSES = ('format', 'budget', 'specification', 'loop', 'retrieval', 'other', 'context_limit', 'engineering')
 FAILURE_LABELS = {
     'format': 'format（动作格式/不可执行）',
     'budget': 'budget（超出预算）',
@@ -31,6 +31,7 @@ FAILURE_LABELS = {
     'loop': 'loop（无效循环/步数耗尽）',
     'retrieval': 'retrieval（检索不匹配）',
     'other': 'other（未归类，需人工查看）',
+    'context_limit': 'context_limit（上下文预算超限）',
     'engineering': 'engineering（工程故障，单独统计）',
 }
 # Words that carry no retrieval signal; the budget suffix is stripped before tokenizing.
@@ -73,11 +74,13 @@ def load_episodes(path, allow_duplicates=False):
         reward = float(row['final_reward'])
         if not math.isfinite(reward) or not 0 <= reward <= 1:
             raise ValueError('Invalid final reward')
-        if not row['steps']:
-            if not (row.get('termination') == 'context_limit' and row.get('done') is False
-                    and reward == 0.0 and isinstance(row.get('context_error'), str)
-                    and row['context_error'].strip()):
-                raise ValueError('Episode must have at least one step or an explicit context failure')
+        context_failure = row.get('termination') == 'context_limit'
+        if context_failure and not (row.get('done') is False and reward == 0.0
+                                    and isinstance(row.get('context_error'), str)
+                                    and row['context_error'].strip()):
+            raise ValueError('Context-limit failure requires done=false, zero reward and an error reason')
+        if not row['steps'] and not context_failure:
+            raise ValueError('Episode must have at least one step or an explicit context failure')
     if len({row.get('goal_fingerprint') for row in rows}) != 1:
         raise ValueError('Episodes from different environment goal mappings cannot be pooled')
     return rows
@@ -146,6 +149,8 @@ def summarize_episodes(rows):
     successes = sum(1 for row in rows if is_success(row))
     step_count = sum(len(row['steps']) for row in rows)
     invalid = sum(1 for row in rows for step in row['steps'] if not bool(step['grounding']))
+    termination_counts = collections.Counter(row['termination'] for row in rows)
+    invalid_rate = invalid / step_count if step_count else None
     repeats = collections.Counter(row['task_id'] for row in rows)
     independent = max(repeats.values()) == 1
     interval = wilson(successes, n) if independent else cluster_bootstrap_ci(rows)
@@ -154,7 +159,8 @@ def summarize_episodes(rows):
         'purchase_terminated': purchase_terminated,
         'full_reward_successes': successes, 'successes': successes,
         'purchase_without_full_reward': purchase_terminated - successes,
-        'max_steps_terminated': n - purchase_terminated,
+        'max_steps_terminated': termination_counts['max_steps'],
+        'context_limit_terminated': termination_counts['context_limit'],
         'success_rate': successes / n,
         'success_rate_ci95': interval,
         'ci_method': 'wilson (one episode per task)' if independent
@@ -163,16 +169,16 @@ def summarize_episodes(rows):
         'mean_terminal_reward': sum(terminal_reward(row) for row in rows) / n,
         'mean_final_reward': sum(float(row['final_reward']) for row in rows) / n,
         'mean_steps': step_count / n,
-        'invalid_action_rate': invalid / step_count,
-        'grounding_accuracy': 1 - invalid / step_count,
+        'invalid_action_rate': invalid_rate,
+        'grounding_accuracy': None if invalid_rate is None else 1 - invalid_rate,
         'episodes_with_invalid_actions': sum(1 for row in rows if any(not s['grounding'] for s in row['steps'])),
-        'termination_counts': dict(collections.Counter(row['termination'] for row in rows)),
+        'termination_counts': dict(termination_counts),
         'goal_fingerprint': rows[0].get('goal_fingerprint'),
         'notes': [
             'Success requires done=true AND final_reward approximately 1; a purchase alone is not success.',
             'mean_terminal_reward is the task reward: the recorded score only when the episode purchased, else 0.',
             'mean_final_reward is the last recorded environment score; for max_steps episodes it is a page-match score, not task completion.',
-            'success_rate uses every attempted episode as the denominator, including max_steps terminations.',
+            'success_rate uses every attempted episode as the denominator, including max_steps and context_limit terminations.',
             'Independent-task Wilson interval omitted for repeated trajectories; a task-cluster bootstrap is reported instead.',
             'Check metadata selected_ids against completed IDs (webshop-lab check-run) before quoting a run.',
         ],
@@ -350,6 +356,8 @@ def classify_episode(row):
     emit unparsable actions and still end with a wrong purchase), so the purchase outcome is the
     primary label and the remaining signals are kept in ``secondary`` instead of being dropped.
     """
+    if row.get('termination') == 'context_limit':
+        return {'class': 'context_limit', 'reason': row['context_error'], 'secondary': []}
     steps = row.get('steps') or []
     if not steps:
         return {'class': 'engineering', 'reason': 'episode recorded no steps', 'secondary': []}
