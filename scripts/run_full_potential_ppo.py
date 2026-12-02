@@ -2,6 +2,7 @@
 """Freeze and execute full522 terminal versus neural-potential PPO, seeds42/43."""
 import argparse
 import fcntl
+import hashlib
 import importlib.util
 import json
 import math
@@ -133,15 +134,16 @@ def execute(args,source):
             cfg["adapter_sha256"]=file_hash(Path(cfg["adapter"])/"adapter_model.safetensors")
             evaluations[name]=cfg
         for name,cfg in evaluations.items():
+            validation_path, _ = frozen_validation_ids(root, source)
             settings=plan["evaluation"]
             cfg.update({key:settings[key] for key in ("max_steps","max_new_tokens","context_length","temperature","policy_dtype","load_in_4bit")})
             cfg["seed"]=42
             config=root/(name+".eval.config.json");write_json(config,cfg)
             status("evaluating",chain=name)
             command(name+"-eval",driver("webshop_lab.rollout",{"config":str(config),
-              "ids":str(source/settings["ids_path"]),"output":str(root/(name+".val.jsonl")),"repeats":1,"limit":0}))
+              "ids":str(validation_path),"output":str(root/(name+".val.jsonl")),"repeats":1,"limit":0}))
         status("summarizing")
-        summarize(root)
+        summarize(root, source)
         status("complete")
     except BaseException as exc:
         status("failed",error=repr(exc));raise
@@ -149,16 +151,36 @@ def execute(args,source):
         for h in reversed(locks):h.close()
 
 
-def summarize(root):
-    import numpy as np
+def frozen_validation_ids(root, source):
+    settings = read_json(root / "protocol.json")["evaluation"]
+    path = source / settings["ids_path"]
+    data = path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != settings["ids_sha256"]:
+        raise ValueError("Frozen validation ID SHA-256 differs from protocol")
+    ids = json.loads(data)
+    if (not isinstance(ids, list) or len(ids) != settings["expected_tasks"] or len(ids) != 160
+            or any(type(task) is not int for task in ids) or len(set(ids)) != 160):
+        raise ValueError("Frozen validation task list is invalid")
+    return path, ids
+
+
+def summarize(root, source):
     from webshop_lab.evaluation import load_episodes, summarize_episodes, is_success, terminal_reward
     groups={"b1":load_episodes(root/"b1.val.jsonl")}
     for seed in (42,43):
         for arm in ARMS:
             name=f"{arm}-seed{seed}";groups[name]=load_episodes(root/(name+".val.jsonl"))
-    ids=[r["task_id"] for r in groups["b1"]]
-    if len(ids)!=160 or len(set(ids))!=160 or any([r["task_id"] for r in rows]!=ids for rows in groups.values()):
-        raise ValueError("Evaluation task coverage differs")
+    _, ids = frozen_validation_ids(root, source)
+    expected_sha = read_json(root / "protocol.json")["evaluation"]["ids_sha256"]
+    for name, rows in groups.items():
+        if [row["task_id"] for row in rows] != ids:
+            raise ValueError(f"{name} evaluation IDs differ from frozen order")
+        metadata = read_json(root / (name + ".val.meta.json"))
+        if metadata["ids_sha256"] != expected_sha or metadata["selected_ids"] != ids:
+            raise ValueError(f"{name} evaluation metadata differs from frozen IDs")
+
+    import numpy as np
+
     paired={}
     for label,fn in (("environment_return",terminal_reward),("full_reward_success",is_success)):
         differences=[]

@@ -1,8 +1,11 @@
+import json
+import tempfile
 import sys
 from pathlib import Path
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
-from run_full_potential_ppo import arm_config, audit_rewards
+from run_full_potential_ppo import arm_config, audit_rewards, frozen_validation_ids, summarize
+from webshop_lab.common import file_hash, write_json
 
 class FullPotentialTests(unittest.TestCase):
     def test_arm_configs_keep_policy_and_budget_identical(self):
@@ -21,3 +24,24 @@ class FullPotentialTests(unittest.TestCase):
         ep["turns"][-1]["reward"]=-0.3
         with self.assertRaises(ValueError):
             audit_rewards([ep])
+
+    def test_frozen_validation_rejects_matching_wrong_evaluation_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ids = list(range(160))
+            val = root / "val_ids.json"
+            val.write_text(json.dumps(ids))
+            write_json(root / "protocol.json", {"evaluation":{
+                "ids_path":val.name, "ids_sha256":file_hash(val), "expected_tasks":160}})
+            wrong_ids = ids[:-1] + [999]
+            for name in ("b1", "terminal-seed42", "terminal-seed43",
+                         "neural_potential-seed42", "neural_potential-seed43"):
+                (root / (name + ".val.jsonl")).write_text("".join(
+                    json.dumps({"task_id":task,"done":False,"final_reward":0.0,
+                                "steps":[{"grounding":1}],"goal_fingerprint":"catalog"})+"\n"
+                    for task in wrong_ids))
+            with self.assertRaisesRegex(ValueError, "frozen order"):
+                summarize(root,root)
+            val.write_text(json.dumps(wrong_ids))
+            with self.assertRaisesRegex(ValueError, "SHA-256"):
+                frozen_validation_ids(root,root)
