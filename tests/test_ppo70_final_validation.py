@@ -1,5 +1,6 @@
 """Guard against wrong-task pooling and treating seed repeats as independent tasks."""
 import sys
+import importlib.util
 from pathlib import Path
 import unittest
 
@@ -14,6 +15,7 @@ class FinalValidationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'reordered'):
             validate_rows(rows, list(range(160)))
 
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'Optional NumPy audit dependency unavailable')
     def test_opposite_seed_effects_cancel_inside_every_task_cluster(self):
         groups = {
             'terminal-seed42': [dict(done=True, final_reward=0.) for _ in range(160)],

@@ -6,8 +6,6 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
-
 from audit_prm_hidden_results import load_json, sha, verified_archive
 from evaluate_ppo_six_vs_three import VAL_SHA, reward, success, summary
 
@@ -40,6 +38,8 @@ def validate_rows(rows, ids):
 
 
 def clustered_difference(groups, metric):
+    import numpy as np
+
     # Keep the same task together across both seeds. Seeds are not resampled;
     # this interval is conditional on the two observed training runs.
     differences = np.array([
@@ -54,6 +54,8 @@ def clustered_difference(groups, metric):
 
 
 def audit(files, checks):
+    import numpy as np
+
     ids_path = 'source-evaluation/results/env-2026-11-17/val_ids.json'
     require(sha(files[ids_path]) == VAL_SHA, 'Frozen val byte hash mismatch')
     ids = load_json(files[ids_path])
