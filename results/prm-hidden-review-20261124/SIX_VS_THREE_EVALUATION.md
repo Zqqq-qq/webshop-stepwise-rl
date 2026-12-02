@@ -1,5 +1,19 @@
 # Zqqq最新分工：6步对3步配对评估
 
+## 历史基线已回传并独立核验
+
+12/02最新执行单已更新：How在5060Ti训练6步策略；Yuxiao先预检4060并在同一设备、同一入口正式验证3/6步，若不稳定则两套均转5060Ti。此前4090安排已被替代，不沿用。
+
+历史交接ZIP SHA186574d9c71e9b9eaf3e96b37324e9feaba6bd60adff5ee5115a04af498e9e76，55载荷SHA全部匹配。核对两份原始160题顺序/IDs SHA、run ID、FP32、10步/128token/2048验证设置和策略adapter哈希；由本轮B1直接筛出的32题与执行方历史表逐条一致。详见[six-step-historical-baseline.json](six-step-historical-baseline.json)及[six-step-cohort32.csv](six-step-cohort32.csv)。
+
+历史B1满分54/160、平均分0.689052083、642个生成动作回合；历史3步seed43满分39/160、平均分0.681604167、504回合。32题中23题在<=3步购买，其中20题为部分分，8题仍满分。104题B1为6步/满分，历史3步为3步/0.6。这里只汇总原始字段，漏选规格与机制解释仍由Leo结合轨迹核对，不从动作数推断。
+
+历史3步减B1的任务配对2000次区间：平均分差−0.007447917 [−0.054798177,+0.039171875]；满分率差−9.375pp [−17.5,−2.5]pp。此对照不是6步减3步，不混入未来同机正式比较。历史轨迹没有response_token_ids，真实生成token总量仍为null，不能把空值当0。
+
+复核入口为scripts/audit_six_step_handoff.py，使用--archive、--output、--cohort-csv，拒绝覆盖已有结果。真实包端到端复核、相关3项CPU回归、compile和仓库检查通过。CSV中formal_three与six列留空，等Yuxiao新原件补入。完整#70五策略及恢复包虽已发布，本次尚未独立验收；不能把本交接包校验扩大为恢复状态通过。
+
+---
+
 2026-12-02，承接[任务分配](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173)中Qiu负责的配对评估。锁定比较为旧Arm4神经势差、seed43、同一B1/critic与522题顺序，131更新；训练上限3→6，验证均为冻结val160的10步贪心。设备从5060Ti迁移4090及运行时差异需披露，不能归因成纯回合长度因果效应。
 
 已交付可执行入口scripts/evaluate_ppo_six_vs_three.py，读取B1、3步seed43、6步seed43三份原始验证JSONL，不接收汇总表代替逐题数据。验证val160原字节SHA、完整顺序与唯一覆盖、环境指纹、正常失败及context_limit；未购买环境终局为0，保留全部160的分母。配对差定义6步减3步，2000次Python Random(42)按任务重采样、线性percentile区间，分别报告平均环境回报及满分率。

@@ -1,0 +1,127 @@
+{
+  "scope": "Historical 5060Ti handoff only; not the forthcoming same-device formal comparison",
+  "archive_sha256": "186574d9c71e9b9eaf3e96b37324e9feaba6bd60adff5ee5115a04af498e9e76",
+  "verified_payloads": 55,
+  "val_ids_sha256": "45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36",
+  "runs": {
+    "b1": {
+      "run_id": "84424a14-2a0b-47bb-81b0-8bc76b549bd1",
+      "jsonl_sha256": "587e506482a237407816378171c8a74bc2247b12f853faabd2465a14ed7226bd",
+      "meta_sha256": "b7b9b5ca32ae8058043c707bcb13edfeb79875b66aca5fa1af008508979ba9c0"
+    },
+    "three": {
+      "run_id": "73dc5117-337a-498e-8e97-983c6ce4c1e2",
+      "jsonl_sha256": "a645dbfab544daf19e71ffa6201c4be69cd38c7572fc710c2e7bccc0943f92aa",
+      "meta_sha256": "48de85801176b523e756c49cb5a0d9003da03688c2b33293a29bf3f2d4aaed06"
+    }
+  },
+  "policies": {
+    "b1": {
+      "tasks": 160,
+      "full_reward_successes": 54,
+      "success_rate": 0.3375,
+      "mean_environment_return": 0.6890520833333333,
+      "generated_action_turns": 642,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 642
+    },
+    "three": {
+      "tasks": 160,
+      "full_reward_successes": 39,
+      "success_rate": 0.24375,
+      "mean_environment_return": 0.6816041666666666,
+      "generated_action_turns": 504,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 504
+    }
+  },
+  "cohort32": {
+    "count": 32,
+    "task_ids": [
+      104,
+      191,
+      192,
+      253,
+      411,
+      428,
+      494,
+      1189,
+      1262,
+      1511,
+      1673,
+      1943,
+      2120,
+      3388,
+      4279,
+      4360,
+      5008,
+      5604,
+      6077,
+      6094,
+      6550,
+      7034,
+      7663,
+      8346,
+      8391,
+      8467,
+      8772,
+      9046,
+      9254,
+      9582,
+      10336,
+      11629
+    ],
+    "early_purchase": 23,
+    "early_partial_purchase": 20,
+    "full_reward": 8
+  },
+  "historical_three_minus_b1": {
+    "mean_return": {
+      "observed_delta": -0.0074479166666666695,
+      "ci95": [
+        -0.05479817708333334,
+        0.03917187499999997
+      ],
+      "resamples": 2000,
+      "seed": 42,
+      "unit": "paired task",
+      "direction": "historical three minus B1"
+    },
+    "success_rate": {
+      "observed_delta": -0.09375,
+      "ci95": [
+        -0.175,
+        -0.025
+      ],
+      "resamples": 2000,
+      "seed": 42,
+      "unit": "paired task",
+      "direction": "historical three minus B1"
+    }
+  },
+  "task104": {
+    "task_id": 104,
+    "b1_steps": 6,
+    "historical_three_steps": 3,
+    "historical_three_purchase": true,
+    "historical_three_return": 0.6,
+    "historical_three_full": 0,
+    "early_purchase": true,
+    "early_partial_purchase": true,
+    "formal_three_return": "",
+    "six_return": "",
+    "formal_three_steps": "",
+    "six_steps": ""
+  },
+  "limitations": [
+    "No actual generated token IDs in these historical rollouts; totals remain null",
+    "No six-step or formal 4060/fallback paired evaluation supplied yet"
+  ],
+  "test_authorization": false
+}
