@@ -14,7 +14,7 @@
 
 ---
 
-2026-12-02，承接[任务分配](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173)中Qiu负责的配对评估。锁定比较为旧Arm4神经势差、seed43、同一B1/critic与522题顺序，131更新；训练上限3→6，验证均为冻结val160的10步贪心。设备从5060Ti迁移4090及运行时差异需披露，不能归因成纯回合长度因果效应。
+2026-12-02，承接[任务分配](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173)中Qiu负责的配对评估。锁定比较为旧Arm4神经势差、seed43、同一B1/critic与522题顺序，131更新；训练上限3→6，验证均为冻结val160的10步贪心。实际设备与运行时差异需按最新分工披露，不能归因成纯回合长度因果效应。
 
 已交付可执行入口scripts/evaluate_ppo_six_vs_three.py，读取B1、3步seed43、6步seed43三份原始验证JSONL，不接收汇总表代替逐题数据。验证val160原字节SHA、完整顺序与唯一覆盖、环境指纹、正常失败及context_limit；未购买环境终局为0，保留全部160的分母。配对差定义6步减3步，2000次Python Random(42)按任务重采样、线性percentile区间，分别报告平均环境回报及满分率。
 

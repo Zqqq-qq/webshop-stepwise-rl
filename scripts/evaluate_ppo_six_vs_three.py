@@ -101,7 +101,7 @@ def main():
         test_authorization=False)
     with Path(args.output).open('x',encoding='utf-8',newline='\n') as f:json.dump(output,f,indent=2);f.write('\n')
     with Path(args.cohort_csv).open('x',encoding='utf-8',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=list(cohort[0]));w.writeheader();w.writerows(cohort)
+        w=csv.DictWriter(f,fieldnames=list(cohort[0]),lineterminator=chr(10));w.writeheader();w.writerows(cohort)
 
 
 if __name__=='__main__':main()
