@@ -41,19 +41,20 @@ WebShop 在点击 `Buy Now` 时就返回 `done=True`，但最终奖励可以是 
 | `purchase_terminated` | `done=True` 的 episode 数 | episodes |
 | `full_reward_successes`（别名 `successes`） | `done=True` 且 `final_reward >= 1-1e-6` | episodes |
 | `purchase_without_full_reward` | `purchase_terminated - full_reward_successes` | episodes |
-| `max_steps_terminated` | `episodes - purchase_terminated` | episodes |
+| `max_steps_terminated` | `termination=max_steps` 的任务数 | episodes |
+| `context_limit_terminated` | `termination=context_limit` 的任务数 | episodes |
 | `success_rate` | **主指标**：`full_reward_successes / episodes`，失败也进分母 | episodes |
 | `conditional_success_given_purchase` | `successes / purchase_terminated`，仅诊断"买了但没买对"占比 | purchase_terminated |
 | `mean_terminal_reward` | **任务奖励**：只有购买结束的 episode 记 `final_reward`，其余记 0 | episodes |
 | `mean_final_reward` | 最后一步记录到的环境分数。**非购买 episode 这是页面匹配分，不是任务奖励** | episodes |
 | `mean_steps` | 实际交互轮数均值，非法动作也消耗步数 | episodes |
-| `invalid_action_rate` | `grounding=0` 的步数 / 总步数 | steps |
-| `grounding_accuracy` | `1 - invalid_action_rate` | steps |
+| `invalid_action_rate` | `grounding=0` 的步数 / 总步数，无动作时为 `null` | steps |
+| `grounding_accuracy` | `1 - invalid_action_rate`，无动作时为 `null` | steps |
 | `episodes_with_invalid_actions` | 至少出现一次非法动作的 episode 数 | episodes |
-| `termination_counts` | `purchase` / `max_steps` 计数 | episodes |
+| `termination_counts` | 按实际结束原因计数，包括 `purchase`、`max_steps` 和 `context_limit` | episodes |
 | `success_rate_ci95` | 见 1.3 | — |
 
-网络、服务、上下文溢出属于**运行错误**：`rollout` 会直接中断而不是写成失败 episode（见 [实验手册](EXPERIMENTS.md) 第 2 节）。若日志里出现 `engineering` 类案例，说明有人手工拼接或改过文件，必须回到原始日志重跑。
+固定窗口超限记为 `context_limit`。该任务按未购买、终局奖励 0 计入任务分母，并单列超限次数。网络或服务异常会中断运行，应检查原始日志。
 
 ### 1.3 不确定性
 
@@ -122,7 +123,8 @@ webshop-lab check-parity --a-meta artifacts/b0-val.meta.json --b-meta artifacts/
 
 | 优先级 | 类别 | 判定规则（自动初筛） |
 |---|---|---|
-| 1 | `engineering` | 步骤里出现连接/超时/服务错误，或 `termination` 不是 `purchase`/`max_steps` |
+| 0 | `context_limit` | 固定窗口超限，保留错误说明并计入任务分母 |
+| 1 | `engineering` | 步骤里出现连接、超时或服务错误，或结束原因无法识别 |
 | 2 | `budget` | 已购买且奖励 < 1，购买页 `Price: $x` 超过指令的 `price lower than` 预算 |
 | 3 | `specification` | 已购买且奖励 < 1，且价格未超预算：奖励 0 = 没有任何必需属性命中（买错商品或规格），0 < 奖励 < 1 = 部分命中 |
 | 4 | `format` | 没有唯一可解析的 `Action:` 行（多动作、缺括号、截断），或动作解析成功但不在当前 `available` 列表 |

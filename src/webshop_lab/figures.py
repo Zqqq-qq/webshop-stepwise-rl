@@ -88,11 +88,13 @@ def write_run_figures(metrics, failure_counts, directory, label='run'):
         ('purchase only', metrics['purchase_without_full_reward']),
         ('max_steps', metrics['max_steps_terminated']),
     ]
+    if metrics.get('context_limit_terminated', 0):
+        outcomes.append(('context_limit', metrics['context_limit_terminated']))
     bar_chart(outcomes, directory / f'{label}-outcomes.svg',
               f'{label}: outcome split (n={metrics["episodes"]} episodes)',
               'episodes', ymax=metrics['episodes'], integer=True)
     classes = [(name, failure_counts.get(name, 0)) for name in
-               ('format', 'budget', 'specification', 'loop', 'retrieval', 'other', 'engineering')]
+               ('format', 'budget', 'specification', 'loop', 'retrieval', 'other', 'context_limit', 'engineering')]
     total = max(1, sum(count for _, count in classes))
     bar_chart(classes, directory / f'{label}-failures.svg',
               f'{label}: failed episodes by class (heuristic triage)',

@@ -6,7 +6,7 @@ import re
 import uuid
 
 from .common import file_hash, git_head, instruction_hash, is_executable, parse_action, read_json, write_json
-from .model import SYSTEM, fit_history, load
+from .model import SYSTEM, ContextBudgetExceeded, fit_history, load
 from .progress import GUARDED_KIND, LEGACY_KIND, predict_steps
 from .rollout import request
 
@@ -211,12 +211,17 @@ def collect(model, tokenizer, critic, generation, base, task, cfg, expected_inst
     prefix_rewards = [] if online else None
     previous_value = 0.0
     purchased, score = False, 0.0
+    context_error = None
     eos = generation.eos_token_id
     eos = {eos} if isinstance(eos, int) else set(eos or [])
     for step in range(cfg["max_steps"]):
-        prompt_messages, prompt = fit_history(
-            tokenizer, messages, cfg["context_length"] - generation.max_new_tokens, generation=True,
-        )
+        try:
+            prompt_messages, prompt = fit_history(
+                tokenizer, messages, cfg["context_length"] - generation.max_new_tokens, generation=True,
+            )
+        except ContextBudgetExceeded as exc:
+            context_error = str(exc)
+            break
         ids = torch.tensor([prompt], device=model.device)
         with torch.no_grad():
             result = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
@@ -282,12 +287,13 @@ def collect(model, tokenizer, critic, generation, base, task, cfg, expected_inst
         messages.extend([{"role": "assistant", "content": text}, {"role": "user", "content": feedback}])
         if purchased:
             break
-    reward = assign_episode_rewards(turns, purchased, score, None if online else progress_model,
+    reward = 0.0 if not turns else assign_episode_rewards(turns, purchased, score, None if online else progress_model,
                                     shaping=shaping, prefix_rewards=prefix_rewards,
                                     neural_potential=cfg.get("reward_mode") == "neural_potential")
     return {"task_id": task, "turns": turns, "purchase_completed": purchased,
             "terminal_reward": reward, "environment_final_score": score,
-            "end": "purchase" if purchased else "max_steps"}
+            "context_error": context_error,
+            "end": "context_limit" if context_error else ("purchase" if purchased else "max_steps")}
 
 
 def update(model, critic, turns, optimizer, parameters):

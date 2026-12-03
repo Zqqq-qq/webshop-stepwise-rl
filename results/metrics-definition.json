@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "name": "webshop-lab metrics v1.1",
+  "name": "webshop-lab metrics v1.2",
   "frozen_at": "2026-11-17",
   "status": "definition only; contains no model result",
   "changelog": [
     {"date": "2026-11-16", "change": "initial definitions"},
-    {"date": "2026-11-17", "change": "add terminal_reward / mean_terminal_reward after the first real rollout showed final_reward is a page-match score on non-purchase episodes"}
+    {"date": "2026-11-17", "change": "add terminal_reward / mean_terminal_reward after the first real rollout showed final_reward is a page-match score on non-purchase episodes"},
+    {"date": "2026-11-30", "change": "单列上下文超限，零动作时动作级比率记为空值"}
   ],
   "code": {
     "module": "src/webshop_lab/evaluation.py",
@@ -25,7 +26,7 @@
     "success_rate": "episodes: every record in the JSONL, failures included",
     "mean_final_reward": "episodes",
     "mean_steps": "episodes",
-    "invalid_action_rate": "steps: every recorded step; an invalid action still consumes a step"
+    "invalid_action_rate": "steps: every recorded step; an invalid action still consumes a step. 无动作时为 null。"
   },
   "metrics": [
     {"name": "episodes", "definition": "completed episode records", "denominator": null},
@@ -33,24 +34,25 @@
     {"name": "purchase_terminated", "definition": "episodes with done == true", "denominator": "episodes"},
     {"name": "full_reward_successes", "definition": "episodes with done == true and final_reward >= 1 - 1e-6", "denominator": "episodes"},
     {"name": "purchase_without_full_reward", "definition": "purchase_terminated - full_reward_successes", "denominator": "episodes"},
-    {"name": "max_steps_terminated", "definition": "episodes - purchase_terminated", "denominator": "episodes"},
+    {"name": "max_steps_terminated", "definition": "termination 为 max_steps 的任务数", "denominator": "episodes"},
+    {"name": "context_limit_terminated", "definition": "termination 为 context_limit 的任务数", "denominator": "episodes"},
     {"name": "success_rate", "definition": "full_reward_successes / episodes; the headline metric", "denominator": "episodes"},
     {"name": "success_rate_ci95", "definition": "95% interval for success_rate (method depends on repeats)", "denominator": null},
     {"name": "conditional_success_given_purchase", "definition": "full_reward_successes / purchase_terminated", "denominator": "purchase_terminated"},
     {"name": "mean_final_reward", "definition": "mean of the last recorded environment score over all episodes; a page-match score for non-purchase episodes", "denominator": "episodes"},
     {"name": "mean_terminal_reward", "definition": "mean task reward: final_reward for purchased episodes, 0 otherwise", "denominator": "episodes"},
     {"name": "mean_steps", "definition": "mean number of recorded steps", "denominator": "episodes"},
-    {"name": "invalid_action_rate", "definition": "steps with grounding == 0", "denominator": "steps"},
-    {"name": "grounding_accuracy", "definition": "1 - invalid_action_rate", "denominator": "steps"},
+    {"name": "invalid_action_rate", "definition": "无效动作数除以实际动作数。无动作时为 null", "denominator": "steps"},
+    {"name": "grounding_accuracy", "definition": "1 - invalid_action_rate。无动作时为 null", "denominator": "steps"},
     {"name": "episodes_with_invalid_actions", "definition": "episodes containing at least one ungrounded step", "denominator": "episodes"},
-    {"name": "termination_counts", "definition": "counts of purchase and max_steps terminations", "denominator": "episodes"}
+    {"name": "termination_counts", "definition": "按实际结束原因计数，包括购买、达到步数上限和上下文超限", "denominator": "episodes"}
   ],
   "uncertainty": {
     "independent_tasks": "Wilson 95% interval (common.wilson)",
     "repeated_tasks": "task-cluster bootstrap, 2000 resamples, seed 42; never treat repeated trajectories as independent samples",
     "paired_runs": "one trajectory per task: exact McNemar on discordant tasks plus a paired task-cluster bootstrap; repeated trajectories: paired task-cluster bootstrap only, no McNemar p-value"
   },
-  "failure_classes": ["format", "budget", "specification", "loop", "retrieval", "other", "engineering"],
+  "failure_classes": ["format", "budget", "specification", "loop", "retrieval", "other", "context_limit", "engineering"],
   "failure_counting": {
     "counts": "one primary label per failed episode",
     "any_counts": "episodes where the signal appears as primary or secondary label",
