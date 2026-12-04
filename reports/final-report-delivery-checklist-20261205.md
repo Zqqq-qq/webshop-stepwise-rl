@@ -1,0 +1,36 @@
+# COMP7608A Team 32 — Final Report Delivery Checklist
+*Working coordination record, 5 December 2026. Based on GitHub discussion and independently audited saved experiment outputs. Not a substitute for the official Moodle instructions.*
+
+## 1. Course hand-in information
+
+The team reported, from its course **Presentation Arrangements** announcement, that the **Final Report is due 15 December 2026, end of day**, via **Moodle → Project_Final_Report** ([Leo's report of the official notice, PR #34](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184)). This is a first-hand team report **rather than independent access to Moodle**. Someone with course access must check the exact timezone, file extension, word/page limit, template, citation style, AI/tool-use disclosure and upload confirmation. Do not infer those from the project proposal/pre instructions.
+
+## 2. Actual state at this check
+
+| Work item | Status as of 5 Dec | Owner / next action |
+| --- | --- | --- |
+| Full-pool **3-step** PPO: terminal vs frozen Arm 4 neural potential, seeds 42/43 | **Independently checked**, five archived val160 endpoints and paired inference | Qiu and Zqqq: preserve evidence and statistical boundaries; [#70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
+| **6-step neural** PPO, seed43, 522 training tasks / 131 updates | **Completed**; 56/160 full successes, mean return 0.726291667; comparison with historical 3-step 39/160, 0.681604167 independently reproduced | Qiu signed off saved evidence; **68** 3-step replay episodes matched exactly and **92** historical episodes reused; one seed and historical dev set, [audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md) |
+| **6-step terminal-only** PPO control | **In training**, last confirmed by Zqqq on 4 Dec | How: finish and provide real checkpoint, execution metadata and val160 rollout. Qiu: match reward/horizon/config and independently recompute before reporting any effect. [#70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7404628794) |
+| Chinese and English full-report working drafts | **Updated** through audited six-step results; English draft is not a final approved submission | [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65), [English draft](final-report-english-draft.md) |
+| Historical shopping cases 104, 5604, 4360 | **Delivered** as B1 vs historic three-step examples; new six-step actions also described from audited data | Leo: check presentation clarity; no invented per-attribute reward attribution or generalization claims |
+| Reserved **test200** | **Unopened by explicit team decision** | Keep as stated. Zqqq approved reporting val160 as **development evaluation only**; [decision](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7404555532) |
+
+## 3. Actionable outstanding items before submission
+
+- [ ] **Leo / member with Moodle access:** Open `Project_Final_Report`; record (for group review) exact deadline and timezone, allowed upload format and size, page/word count, citation format, whether a shared group submission is required, and any generative-AI acknowledgment policy. Save the original announcement or screenshot in the team’s permitted workspace; do not expose private account details.
+- [ ] **Leo:** Review English readability, notation, headings, tables and references against the official format. Do **not** overwrite current independently reviewed statistics. Keep the new 6-step terminal group **pending** until Qiu has audited actual results.
+- [ ] **All five members:** Confirm exact name/student-ID spellings from the registration sheet, map each member to their GitHub role, review their actual contribution statement and approve any tool/AI declaration. The course registration extract does **not** itself map GitHub handles to real names.
+- [ ] **How / Qiu / Zqqq:** Complete and independently audit the 6-step terminal-only control. If comparability conditions fail or data are incomplete, label results accordingly. Then update the English and Chinese **Experimental Design**, **Results**, **Abstract**, **Limitations**, **Conclusion**, and **Reproducibility Appendix** consistently; freeze a reviewed commit.
+- [ ] **All reviewers:** Re-review the **latest** report head (not old approvals from pre-English versions); verify statistical denominators, source links, hashes, seed/horizon definitions, attribution and scope. Existing old approvals do not certify all later changes.
+- [ ] **Submission coordinator:** Produce and visually inspect the official-format PDF/DOCX if required; check page breaks, font consistency, equations, figure/table captions, hyperlinks, bibliography, author block and appendix; submit on Moodle **before the verified cutoff** and preserve the receipt.
+
+## 4. Reporting guardrails
+
+- The three-step terminal-vs-neural effect uses **two seeds and the three-action training budget**; the seed43 three-vs-six comparison **fixes neural reward** and changes training action budget. The six-step terminal-only comparison is a third, separate experiment currently pending.
+- The six-step-versus-three-step point difference is **+0.0446875 mean return** (95% paired-task CI **[+0.016653646,+0.075315104]**) and **+10.625 percentage points full success** (CI **[+5.000,+16.875]**). The three-step anchor reuses audited historical val160 after 68 exact matches, not a fresh full 160 replay.
+- The six-step-versus-B1 point estimate is positive but **both task-paired intervals include zero**, so no established superiority or equivalence should be claimed.
+- The six-step inference runner recorded **28,713 actual generated tokens** from output tensor lengths; full original three-step and B1 token totals remain unknown. **Do not** infer token efficiency from action counts.
+- All conclusions remain restricted to the **historically used val160 development evaluation**; test200 stays frozen.
+
+*Coordination only — this checklist is not a record that Moodle requirements, individual contributions, final approval or submission have been completed.*
