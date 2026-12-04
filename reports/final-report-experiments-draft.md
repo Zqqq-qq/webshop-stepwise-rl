@@ -1,6 +1,6 @@
 # WebShop 课程报告实验章节草稿
 
-本稿包含报告第 3–9 节，为组内中文工作稿。证据更新至 2026 年 12 月 3 日。摘要、引言、相关工作、贡献声明、参考文献、复现附录与课程格式另行整合。
+本稿包含报告第 3–9 节，为组内中文工作稿。证据更新至 2026 年 12 月 4 日。摘要、引言、相关工作、贡献声明、参考文献、复现附录与课程格式另行整合。
 
 ## 3. 任务与数据
 
@@ -29,7 +29,7 @@ WebShop agent 根据自然语言购物要求，在文本页面中搜索、打开
 
 **完整训练池 PPO 对照。** 在 #70 中，终局奖励（terminal）和固定旧 Arm 4 评分器构造的闭合神经势差奖励（neural-terminal-potential-v1）分别从相同 B1 策略和零初始化 critic 独立起跑。两个 seed 使用同一个 522 题训练池，每个 seed 的顺序固定且在两臂间共享；每臂每 seed 131 次 PPO 更新，合计四条训练链、524 次更新、2,088 个训练任务回合。各链训练交互上限为 3 步、每步最多 96 个新 token，FP32，上下文 2,048。闭合神经势差把起始和结束势能设为 0，累计实际学习奖励与终局环境回报一致。最终检查点在同一 val160 上按统一十步评估协议比较，不用中间表现挑选检查点。seed 42/43 不是两个独立的评估题单：先逐任务求两 seed 差值均值，再对 160 个任务聚类 bootstrap 2,000 次求区间。[已执行实验与独立复算 #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) · [逐任务复核](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md)。
 
-**延长训练交互上限的附加实验。** 在固定 neural-potential seed43 训练起点、522 题顺序、131 次更新及其余配置下，另有一条 max_steps=6 训练链于 12 月 3 日结束并通过执行方独立重载。3 步与 6 步的差异指**训练采样动作上限**，两者正式 val160 仍都允许最多 10 步。为排除设备和环境差异，正式对照要求两组策略在同一设备、同一冻结环境重新跑完整 val160；截至本稿更新时间，该同机结果**尚未产出**，不能提前宣称六步带来提升。因 4060 Laptop 的 WebShop 环境及底模尚未就绪，How 已在 RTX 5060 Ti 启动两套最终权重的顺序推理评估。当前公开记录为 3 步策略完成前 10 题，随后将评估 6 步策略。[同机评估运行记录](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7378359351)
+**延长训练交互上限的附加实验。** 固定 neural-potential seed43 的 B1/零 critic 起点、522 题顺序、131 次更新及其余配置，将训练 max_steps 从 3 改为 6。六步链已完成训练及 val160，验证仍统一为十步。4060 仅完成 CUDA 自检，未执行模型预检；正式六步评估在 RTX 5060 Ti 进行。三步策略复跑前 68 题的全部动作与结果匹配历史原件后停止，其完整 160 题基线复用历史已审核结果；不能写成两套策略本轮均重新完整评估。配置除 adapter 路径/SHA 外一致，题单、源码、环境指纹、FP32 和 PyTorch 记录一致。独立复核见[原始回传](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7384923041)与[Qiu 审计](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md)。
 
 ## 6. 已核验结果
 
@@ -82,11 +82,23 @@ B1 相对 B0 提高 24.375 个百分点，配对 95% 区间为 [17.5, 31.875]。
 
 神经势差减终局奖励的逐 seed 平均环境回报差分别为 +0.024479（seed42）和 +0.012917（seed43），两 seed 的任务配对均值差 **+0.018698**，95% 区间 **[+0.004374, +0.032970]**。满分成功率差分别为 +3.750 和 +1.875 个百分点，平均 **+2.8125 个百分点**，95% 区间 **[0, +5.9375] 个百分点**。在这两个 seed、这组历史使用过的 val160 上，回报差的配对区间排除了 0，但成功率区间接触 0；不能宣称已证明成功率改善、全任务泛化或对原论文的忠实复现。**B1 在这五组中仍同时拥有最高的满分率和平均环境回报。**
 
-生成动作回合数不等于生成 token 数；历史五组未保存可恢复的原始 token IDs，故其真实生成 token 总量记为未知，不根据解码文本倒推。两组训练动作上限对照的正式验证结果仍待回传。[#70 独立复核](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md) · [原件 ZIP](https://github.com/Zqqq-qq/webshop-stepwise-rl/releases/download/data-v1/ppo70-final-evaluation-and-recovery-20261202.zip)
+生成动作回合数不等于生成 token 数；历史五组未保存可恢复的原始 token IDs，故其真实生成 token 总量记为未知，不根据解码文本倒推。两组训练动作上限对照的独立复算结果见第6.5节。[#70 独立复核](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md) · [原件 ZIP](https://github.com/Zqqq-qq/webshop-stepwise-rl/releases/download/data-v1/ppo70-final-evaluation-and-recovery-20261202.zip)
 
-### 6.5 3-step vs 6-step 策略同机对照：待正式结果
+### 6.5 seed43 六步与三步训练上限对照
 
-截至 2026 年 12 月 3 日，六步训练链已完成 131 次更新、覆盖 522 道训练题，并通过执行方的最终适配器与 critic 独立重载；这属于**训练完成及工程一致性证据**，不是最终购物策略提升证据。必须取得同一台机器上两个 checkpoint 对冻结 val160 的原始 JSONL、元数据、环境 fingerprint 和配对复算后，才可填写两者成功率、环境回报、动作与生成 token 成本的比较。已完成的训练日志记录，6 步版生成 2,144 个动作、120,981 个 token，3 步版为 1,565 个动作、91,707 个 token。任务数和更新数匹配，实际交互和生成量不同。验证效应仍待配对复算。[训练完成与开销记录](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7370661203) · [同机评估进度](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7378359351)
+Qiu 独立检查比较 ZIP 的 46 个载荷哈希、三组完整原始轨迹及配对表，复现以下结果。B1 和三步为历史完整原件，六步为本次新评估；68 题三步复跑逐字段一致支持基线复用，不等于新完成了两组完整复跑。[原件](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7384923041) · [独立审计](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md)
+
+| 策略 | 满分 / 160 | 成功率 | 平均环境回报 | 动作回合 | 实际生成 token |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 历史 B1 | 54 | 33.750% | 0.689052 | 642 | 未知 |
+| 历史三步 PPO seed43 | 39 | 24.375% | 0.681604 | 504 | 未知 |
+| 六步 PPO seed43 | 56 | 35.000% | 0.726292 | 590 | 28,713 |
+
+六步减三步：均分差 **+0.0446875**，95% 配对区间 **[+0.016653646,+0.075315104]**；满分率差 **+10.625 个百分点**，区间 **[+5.000,+16.875] 个百分点**。六步减 B1：均分差 +0.037239583，区间 [−0.006359375,+0.0821875]；满分率差 +1.250 个百分点，区间 [−5.625,+8.125] 个百分点。使用 NumPy default_rng(42)、2,000 次任务配对重采样和线性百分位。六步相对三步的两项区间高于 0；相对 B1 的区间均包含 0，不能据此证明优于或等效于 B1。结论限于单一训练 seed43 与历史使用过的 val160。
+
+固定的 32 道 B1 长流程满分题中，三步内购买但仅获得正部分分的题数由 20 降为 6，满分题数由 8 增至 18。任务104由三动作0.6分变为四动作0.8分，新增选择 women 后购买，仍未显式选白色或尺寸；5604与4360仍分别为2/3分和0.8分。不能据此归因每项属性的精确失分。六步训练策略有六条验证轨迹走了7–10步，符合共同十步验证上限。
+
+六步运行器记录真实生成张量的输出长度（含停止 token），逐题逐步计数与590动作及轨迹SHA一致，总量28,713；未保存原始token IDs。设备记录为RTX 5060 Ti、PyTorch 2.8.0+cu128，reserved/allocated峰值7,670/6,490 MiB，耗时2,468.75秒。历史三步/B1完整token仍未知，不能比较token效率。训练开销六步为2,144动作/120,981 token，三步为1,565/91,707；相同题数和更新数不意味着相同交互量。当前未运行六步纯终局组，不能用本对照推断六步预算下神经奖励优于终局奖励或二者交互效应。test200仍冻结。
 
 ## 7. 案例分析
 
@@ -112,7 +124,7 @@ B1 相对 B0 提高 24.375 个百分点，配对 95% 区间为 [17.5, 31.875]。
 
 **奖励设计。** 仅用终局标签监督逐步评分并不能唯一归因每个动作的真实贡献，回合数、产品名称和页面可见性可能形成捷径。扩训评分器在新 dev64 上没有显示优于旧版的点估计；36 对有环境分差仅 13 对能由点击前页面信息作可见偏好判断，相关标注带已知汇总的非盲限制。#68 编码与训练样本规模受控比较是在已揭分的 dev64 上做诊断，不应当视为独立泛化测试。
 
-**轨迹与执行。** 三个购买案例出自特定筛选队列，无法估计 PPO 的总体错误发生率，也不能单凭购买步数确定哪些规格正确。历史正式 val160 原始生成 token ID 缺失，不能从动作数推算模型的实际 token 开销。六步 PPO 训练在 12 月 3 日完成，但同机 3-step/6-step 的 FP32 val160 复评未完成；Yuxiao 的 RTX 4060 Laptop 的 CUDA 检查已通过，WebShop 服务、底模快照及其固定环境仍缺失。How 已在 RTX 5060 Ti 上启动两份正式验证。届时必须回传逐题原始结果、SHA/配置、设备/环境指纹及生成 token 审计，并交由 Qiu 配对复算。正式结果未齐时，不宣称延长训练上限提高成功率。
+**轨迹与执行。** 三个历史购买案例出自筛选队列，不能估计总体失败率。最新六步对照已独立复算，但三步完整基线复用了历史原件，只新复跑68题；其余92题本轮未重跑。源码、配置、环境和记录精度一致支持复用，不是两组均本轮完整重跑的证明。六步实际token长度有独立计数，三步/B1完整token缺失。只有一个训练seed，任务配对区间不估计训练随机性；未训练六步纯终局组，也未执行test200。
 
 **工程与研究范围。** 本工作将原 SPA-RL 思路适配 Qwen2.5-1.5B-Instruct 和有限算力，包含 SFT、规则势函数、学习型评分器与 PPO；不是原论文 Llama-3.2-3B 的逐项精确复现。4-bit QLoRA SFT 与后续 FP32 评估的精度边界需保持区分。评分器版本、训练数据、编码路径、随机种子和预算变化均限制跨实验的因果解释。
 
@@ -121,10 +133,10 @@ B1 相对 B0 提高 24.375 个百分点，配对 95% 区间为 [17.5, 31.875]。
 
 ## 9. 结论
 
-在同一 522 题训练池、每题最多 3 步的 PPO 对照中，使用冻结 Arm 4 的闭合神经势差奖励，在两个训练种子上均获得了比终局奖励更高的平均环境回报。按验证任务配对、汇总两个种子，平均回报差为 +0.018698，95% 区间为 [+0.004374, +0.032970]。满分率差为 +2.8125 个百分点，区间下界为 0，满分成功率的提升仍有不确定性。作为两组共同起点，SFT 策略 B1 在这次 val160 上仍有最高均分和满分率。[五组策略独立复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917)
+在同一 522 题训练池、每题最多 3 步的 PPO 对照中，使用冻结 Arm 4 的闭合神经势差奖励，在两个训练种子上均获得了比终局奖励更高的平均环境回报。按验证任务配对、汇总两个种子，平均回报差为 +0.018698，95% 区间为 [+0.004374, +0.032970]。满分率差为 +2.8125 个百分点，区间下界为 0，满分成功率的提升仍有不确定性。作为两组共同起点，SFT 策略 B1 在这五组（三步训练对照）的 val160 上仍有最高均分和满分率。[五组策略独立复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917)
 
-评分器扩训在独立 dev64 上的排序和总分误差点估计均未优于旧 Arm 4，因而正式 PPO 沿用了旧评分器。历史购物案例显示，提前购买可能跳过规格选择。延长训练上限的对照已经完成训练，仍需通过同机验证判断其对平均回报、满分率与提前购买的影响。本文当前结论限于已执行的开发验证和训练预算。[评分器独立复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/63#issuecomment-7254689435) · [同机评估进度](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7378359351)
+评分器扩训在独立 dev64 上的排序和总分误差点估计均未优于旧 Arm 4，因而正式 PPO 沿用了旧评分器。历史购物案例显示，提前购买可能跳过规格选择。延长训练上限的seed43对照已复算，六步相对历史三步均分提高0.0446875、满分率提高10.625个百分点，两项配对区间均高于0；与B1的差异区间仍包含0。该结论保留历史基线复用、单一seed、交互预算增加、缺少六步纯终局组和未运行最终测试的限制。本文当前结论限于已执行的开发验证和训练预算。[评分器独立复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/63#issuecomment-7254689435) · [同机评估进度](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7378359351)
 
 ---
 
-**证据登记（截至 2026-12-03）：** 历史早期 TG/OP 对照见 [#41](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/41)；PRM 新 dev64 独立复算见 [#53 / #63](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR63_INDEPENDENT_ACCEPTANCE.md)；完整 522 题 PPO 五组 val160 与统计复算见 [#53 / #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md)；训练上限扩展和正式同机验证状态见 [#70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70)。本稿不把 PR 分支合并、工具链通过或执行方交接本身当成未经验证的科学效果结论。
+**证据登记（截至 2026-12-04）：** 历史早期 TG/OP 对照见 [#41](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/41)；PRM 新 dev64 独立复算见 [#53 / #63](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR63_INDEPENDENT_ACCEPTANCE.md)；完整 522 题 PPO 五组 val160 与统计复算见 [#53 / #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md)；训练上限扩展和正式同机验证状态见 [#70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70)。本稿不把 PR 分支合并、工具链通过或执行方交接本身当成未经验证的科学效果结论。
