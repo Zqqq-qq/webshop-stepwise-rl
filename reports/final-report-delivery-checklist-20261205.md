@@ -5,6 +5,16 @@
 
 The team reported, from its course **Presentation Arrangements** announcement, that the **Final Report is due 15 December 2026, end of day**, via **Moodle → Project_Final_Report** ([Leo's report of the official notice, PR #34](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184)). This is a first-hand team report **rather than independent access to Moodle**. Someone with course access must check the exact timezone, file extension, word/page limit, template, citation style, AI/tool-use disclosure and upload confirmation. Do not infer those from the project proposal/pre instructions.
 
+### Verified access path (not a verified assignment rubric)
+
+HKU Information Technology Services officially documents: [HKU Portal](https://hkuportal.hku.hk) → **My eLearning** → Moodle course page ([HKU Moodle guidance](https://its.hku.hk/services/teaching-learning/moodle/), [student instructions](https://its.hku.hk/kb/my-elearning-tab-2/)). This only confirms how to reach Moodle, not the COMP7608A `Project_Final_Report` settings. Course login is required to inspect those settings; ChatGPT has not authenticated or uploaded anything.
+
+**When opening the COMP7608A course:** record the exact deadline including timezone, the assignment's allowed upload file types/size and individual-vs-group submission rule, any word/page limit or template, reference and AI-assistance policies, and whether a Turnitin or academic-integrity declaration appears. An “end of day” statement is not a verified 23:59 timestamp.
+
+### Bibliographic spot-check
+
+Checked public paper records (5 December 2026) for the identities of **WebShop** ([NeurIPS 2022](https://papers.nips.cc/paper_files/paper/2022/hash/82ad13ec01f9fe44c01cb91814fd7b8c-Abstract-Conference.html)), **SPA-RL** ([arXiv:2505.20732](https://arxiv.org/abs/2505.20732)), **LoRA** ([arXiv:2106.09685](https://arxiv.org/abs/2106.09685)) and **Qwen2.5 Technical Report** ([arXiv:2412.15115](https://arxiv.org/abs/2412.15115)). Their identifiers and titles in the draft are consistent with the source pages. This is **not** a comprehensive bibliography style or plagiarism/quotation audit, and does not establish that any particular citation format meets course requirements.
+
 ## 2. Actual state at this check
 
 | Work item | Status as of 5 Dec | Owner / next action |
