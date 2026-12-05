@@ -1,0 +1,259 @@
+{
+  "archive_sha256": "630d591b1ccd4e7bf54bb2c8ebf6c4a89b4baed16400e7abdd9c026fdda66276",
+  "verified_payloads": 593,
+  "val_ids_sha256": "45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36",
+  "identities": {
+    "b1": {
+      "run_id": "84424a14-2a0b-47bb-81b0-8bc76b549bd1",
+      "jsonl_sha256": "587e506482a237407816378171c8a74bc2247b12f853faabd2465a14ed7226bd",
+      "meta_sha256": "b7b9b5ca32ae8058043c707bcb13edfeb79875b66aca5fa1af008508979ba9c0",
+      "config_sha256": "fead66b30444a9191112283a930c727f9c57aa7716890ef93d21d94dfe81f1af",
+      "adapter_sha256": "c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c"
+    },
+    "terminal_three": {
+      "run_id": "3b1e7ee1-dcec-4bce-aaf4-eb1aaf6d77ab",
+      "jsonl_sha256": "bff4dc0282cdaa08a4aec93d1b7d3c6447a0d3e3b99a3d97f9c4c44b65e3950f",
+      "meta_sha256": "1847889099f68b5e908b9140d7099fb6a95101ab6855d5ddf877d48e33a01db4",
+      "config_sha256": "8bdbd8259886b97d5f24b180d8c9161e49244bcb0a96cb4954c77c3906d75255",
+      "adapter_sha256": "69e26da821bfa3279ee21a7656b4743d83b3c8e39a23c70c4bfe7bd4eff217f4"
+    },
+    "arm4_six": {
+      "run_id": "b241a34b-c23c-4249-9665-c642f31cbdc8",
+      "jsonl_sha256": "6219a6c227fd388647525d78bee2b995bc968379db09578b34361984a5a09434",
+      "meta_sha256": "b0afa0bedbff32108c1f62605032c185079cbe99b0de91297f12abffbdafc072",
+      "config_sha256": "1c68f82a9d913eb86353fbef8609fad446b6aac80af3cfa2e4412d12b08e93d7",
+      "adapter_sha256": "c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd"
+    },
+    "terminal_six": {
+      "run_id": "c85d469d-4ee1-4dca-a24c-92d0601f33c7",
+      "jsonl_sha256": "3fead3a4e10807d35592858a1f99cb61f075254109b804c87b287a04e43fb484",
+      "meta_sha256": "e1bd550de447da45522c30468a0cf61737923f255a6ec3b74c700b04f20bdea0",
+      "config_sha256": "a70e89e45246431d00dda6128aac1be393a1510d07a999f4a1923c2065a656f5",
+      "adapter_sha256": "ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170"
+    }
+  },
+  "common_evaluation_config": {
+    "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "goal_fingerprint": "e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8",
+    "context_length": 2048,
+    "max_steps": 10,
+    "max_new_tokens": 128,
+    "load_in_4bit": false,
+    "seed": 42,
+    "policy_dtype": "float32",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "beta": 0.0,
+    "repeats": 1
+  },
+  "policies": {
+    "b1": {
+      "tasks": 160,
+      "full_reward_successes": 54,
+      "success_rate": 0.3375,
+      "mean_environment_return": 0.6890520833333333,
+      "generated_action_turns": 642,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 642,
+      "purchases": 156,
+      "max_steps_tasks": 4
+    },
+    "terminal_three": {
+      "tasks": 160,
+      "full_reward_successes": 36,
+      "success_rate": 0.225,
+      "mean_environment_return": 0.6686875,
+      "generated_action_turns": 496,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 496,
+      "purchases": 160,
+      "max_steps_tasks": 0
+    },
+    "arm4_six": {
+      "tasks": 160,
+      "full_reward_successes": 56,
+      "success_rate": 0.35,
+      "mean_environment_return": 0.7262916666666667,
+      "generated_action_turns": 590,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 590,
+      "purchases": 158,
+      "max_steps_tasks": 2
+    },
+    "terminal_six": {
+      "tasks": 160,
+      "full_reward_successes": 56,
+      "success_rate": 0.35,
+      "mean_environment_return": 0.7107708333333334,
+      "generated_action_turns": 641,
+      "context_limit_tasks": 0,
+      "generated_tokens": 34717,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 641,
+      "purchases": 155,
+      "max_steps_tasks": 5,
+      "token_evidence": "Saved generated tensor lengths including stop token, not original token IDs"
+    }
+  },
+  "paired_differences": {
+    "arm4_six_minus_terminal_six": {
+      "environment_score": {
+        "diff": 0.015520833333333336,
+        "ci95": [
+          -0.026567708333333332,
+          0.05979427083333332
+        ]
+      },
+      "full_success_rate": {
+        "diff": 0.0,
+        "ci95": [
+          -0.075,
+          0.075
+        ]
+      }
+    },
+    "arm4_six_minus_b1": {
+      "environment_score": {
+        "diff": 0.037239583333333326,
+        "ci95": [
+          -0.006359374999999995,
+          0.0821875
+        ]
+      },
+      "full_success_rate": {
+        "diff": 0.0125,
+        "ci95": [
+          -0.05625,
+          0.08125
+        ]
+      }
+    },
+    "terminal_six_minus_b1": {
+      "environment_score": {
+        "diff": 0.02171875,
+        "ci95": [
+          -0.025015625,
+          0.06875260416666666
+        ]
+      },
+      "full_success_rate": {
+        "diff": 0.0125,
+        "ci95": [
+          -0.06875,
+          0.08765624999999914
+        ]
+      }
+    },
+    "terminal_six_minus_terminal_three": {
+      "environment_score": {
+        "diff": 0.042083333333333334,
+        "ci95": [
+          0.0031250000000000084,
+          0.07656510416666666
+        ]
+      },
+      "full_success_rate": {
+        "diff": 0.125,
+        "ci95": [
+          0.0625,
+          0.19375
+        ]
+      }
+    }
+  },
+  "six_step_success_pairing": {
+    "both_full": 39,
+    "arm4_only": [
+      192,
+      411,
+      1818,
+      3508,
+      5219,
+      6171,
+      7073,
+      7663,
+      8117,
+      8467,
+      8772,
+      9000,
+      9046,
+      9326,
+      9796,
+      11380,
+      11629
+    ],
+    "terminal_only": [
+      136,
+      139,
+      191,
+      253,
+      589,
+      1511,
+      1989,
+      3948,
+      4388,
+      7034,
+      8633,
+      8815,
+      9254,
+      9582,
+      10216,
+      10287,
+      10507
+    ],
+    "neither_full": 87
+  },
+  "terminal_six_device": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "total_mib": 16310,
+    "peak_reserved_mib": 9238,
+    "peak_allocated_mib": 6495,
+    "seconds": 2685.9816119109746,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "python": "3.10.22",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "preflight": false,
+    "runner_sha256": "96e36c0a797728cb6c58ed7093cbe2a156439b4f662e1212399037d17657da7b",
+    "cmd": [
+      "/root/full522-sixstep-terminal-seed43-20261204/evaluation-inputs/evaluate-policy.py",
+      "--model",
+      "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--adapter",
+      "/root/full522-sixstep-terminal-seed43-20261204/update-131/adapter",
+      "--adapter-sha256",
+      "ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170",
+      "--output",
+      "/root/full522-sixstep-terminal-seed43-20261204/val160"
+    ]
+  },
+  "bootstrap": {
+    "unit": "paired task",
+    "repeats": 2000,
+    "rng": "numpy.default_rng(42)",
+    "percentile": "linear"
+  },
+  "scope": "Independent saved-output val160 statistics; single training seed43",
+  "limitations": [
+    "No independent GPU inference, tensor deserialization or training-chain acceptance",
+    "Historical reference rows reused byte-for-byte from prior audits",
+    "Final training config/critic/optimizer/reload review belongs to Jun",
+    "Intervals include zero; no superiority, equivalence or fresh-test claim"
+  ],
+  "test_authorization": false
+}
