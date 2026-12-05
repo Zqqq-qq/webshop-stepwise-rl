@@ -1,0 +1,168 @@
+{
+  "archive_sha256": "1ab42de5a9410c23e87984318e1d1eb561dd9d5cc18ccd526d3d7ad0d2d1597e",
+  "verified_payloads": 437,
+  "val_ids_sha256": "45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36",
+  "raw_trajectory_count": 800,
+  "identities": {
+    "b1": {
+      "run_id": "84424a14-2a0b-47bb-81b0-8bc76b549bd1",
+      "jsonl_sha256": "587e506482a237407816378171c8a74bc2247b12f853faabd2465a14ed7226bd",
+      "meta_sha256": "b7b9b5ca32ae8058043c707bcb13edfeb79875b66aca5fa1af008508979ba9c0",
+      "config_sha256": "fead66b30444a9191112283a930c727f9c57aa7716890ef93d21d94dfe81f1af",
+      "adapter_sha256": "c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c"
+    },
+    "terminal-seed42": {
+      "run_id": "76a7545e-f183-4f19-ae2a-4cb3ba5f13e8",
+      "jsonl_sha256": "7810bf48f8ae9f9d6d57be710e3140de8729b9ec08e80f11c4dbf0d13f97d08d",
+      "meta_sha256": "9c3060e4a6fb83def3586936f7f2fa91dee8860be78e0d49112f3ed6c24bdb03",
+      "config_sha256": "90eb14e46125f8affd75c774edf02df9c12ebcda035dbd4f055f732451b54e65",
+      "adapter_sha256": "2096365871f03ef04209e8c392fc65c8593c5cd9977d3d994bf5c5d7ed0c8dc4"
+    },
+    "neural_potential-seed42": {
+      "run_id": "1873baa3-9e9e-4b28-9b10-57bfedf1db8f",
+      "jsonl_sha256": "0ec5c6806544b04a33dc478c7f8734f492fcabd3a257cbda8e32de6015882481",
+      "meta_sha256": "fc2d52fbf1e273014cff8ca8720e24fc6f5f9c7d4311b9319b6a26a45c587e9f",
+      "config_sha256": "053b1e13666aa95b078fb1f3b388d41d909365b0c3f3b5595d510d45179ca960",
+      "adapter_sha256": "3cbdf492f4713a69a5658419a786c918094108002893b5840596ae804276688f"
+    },
+    "terminal-seed43": {
+      "run_id": "3b1e7ee1-dcec-4bce-aaf4-eb1aaf6d77ab",
+      "jsonl_sha256": "bff4dc0282cdaa08a4aec93d1b7d3c6447a0d3e3b99a3d97f9c4c44b65e3950f",
+      "meta_sha256": "1847889099f68b5e908b9140d7099fb6a95101ab6855d5ddf877d48e33a01db4",
+      "config_sha256": "8bdbd8259886b97d5f24b180d8c9161e49244bcb0a96cb4954c77c3906d75255",
+      "adapter_sha256": "69e26da821bfa3279ee21a7656b4743d83b3c8e39a23c70c4bfe7bd4eff217f4"
+    },
+    "neural_potential-seed43": {
+      "run_id": "73dc5117-337a-498e-8e97-983c6ce4c1e2",
+      "jsonl_sha256": "a645dbfab544daf19e71ffa6201c4be69cd38c7572fc710c2e7bccc0943f92aa",
+      "meta_sha256": "48de85801176b523e756c49cb5a0d9003da03688c2b33293a29bf3f2d4aaed06",
+      "config_sha256": "6f9fb64b680308cb5855257dc646a2f7b6900a534bd8abc03635a76d72717aa9",
+      "adapter_sha256": "5c820250829482d6e9530299472a31cbff800c9154d3f21c6666234bb443ad48"
+    }
+  },
+  "common_evaluation_config": {
+    "model": "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "base_weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "goal_fingerprint": "e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8",
+    "context_length": 2048,
+    "max_steps": 10,
+    "max_new_tokens": 128,
+    "load_in_4bit": false,
+    "seed": 42,
+    "policy_dtype": "float32",
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "top_k": 0,
+    "beta": 0.0,
+    "repeats": 1
+  },
+  "policies": {
+    "b1": {
+      "tasks": 160,
+      "full_reward_successes": 54,
+      "success_rate": 0.3375,
+      "mean_environment_return": 0.6890520833333333,
+      "generated_action_turns": 642,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 642
+    },
+    "terminal-seed42": {
+      "tasks": 160,
+      "full_reward_successes": 32,
+      "success_rate": 0.2,
+      "mean_environment_return": 0.6441041666666666,
+      "generated_action_turns": 497,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 497
+    },
+    "neural_potential-seed42": {
+      "tasks": 160,
+      "full_reward_successes": 38,
+      "success_rate": 0.2375,
+      "mean_environment_return": 0.6685833333333333,
+      "generated_action_turns": 499,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 499
+    },
+    "terminal-seed43": {
+      "tasks": 160,
+      "full_reward_successes": 36,
+      "success_rate": 0.225,
+      "mean_environment_return": 0.6686875,
+      "generated_action_turns": 496,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 496
+    },
+    "neural_potential-seed43": {
+      "tasks": 160,
+      "full_reward_successes": 39,
+      "success_rate": 0.24375,
+      "mean_environment_return": 0.6816041666666666,
+      "generated_action_turns": 504,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 504
+    }
+  },
+  "neural_minus_terminal": {
+    "environment_return": {
+      "mean_difference": 0.018697916666666668,
+      "ci95": [
+        0.004373697916666668,
+        0.03297005208333333
+      ],
+      "per_seed_differences": [
+        0.02447916666666667,
+        0.012916666666666668
+      ]
+    },
+    "full_reward_success": {
+      "mean_difference": 0.028125,
+      "ci95": [
+        0.0,
+        0.059375
+      ],
+      "per_seed_differences": [
+        0.0375,
+        0.01875
+      ]
+    }
+  },
+  "paired_table_cells_checked": 3200,
+  "bootstrap": {
+    "unit": "task shared across seeds",
+    "tasks": 160,
+    "seeds": [
+      42,
+      43
+    ],
+    "resamples": 2000,
+    "rng": "numpy.default_rng(42)",
+    "percentile": "linear 2.5/97.5",
+    "direction": "neural minus terminal"
+  },
+  "scope": "Saved three-step training endpoints; historical val160, not fresh finaltest",
+  "limitations": [
+    "Only two training seeds; intervals condition on observed seeds",
+    "Historical val/B1 SFT exposure retained",
+    "Historical actual generated tokens unavailable; remain null",
+    "Optimizer/RNG resume and live GPU execution not signed off here",
+    "No six-step comparison results in this audit"
+  ],
+  "test_authorization": false
+}
