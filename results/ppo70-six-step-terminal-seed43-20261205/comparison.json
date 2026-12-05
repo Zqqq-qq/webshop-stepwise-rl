@@ -1,0 +1,98 @@
+{
+  "split": "frozen val160",
+  "training_seed": 43,
+  "evaluation_max_steps": 10,
+  "terminal_six_rollout_sha256": "3fead3a4e10807d35592858a1f99cb61f075254109b804c87b287a04e43fb484",
+  "scores": {
+    "arm4_six": {
+      "tasks": 160,
+      "full_successes": 56,
+      "purchases": 158,
+      "mean_environment_score": 0.7262916666666668
+    },
+    "terminal_three": {
+      "tasks": 160,
+      "full_successes": 36,
+      "purchases": 160,
+      "mean_environment_score": 0.6686875000000001
+    },
+    "b1": {
+      "tasks": 160,
+      "full_successes": 54,
+      "purchases": 156,
+      "mean_environment_score": 0.6890520833333333
+    },
+    "terminal_six": {
+      "tasks": 160,
+      "full_successes": 56,
+      "purchases": 155,
+      "mean_environment_score": 0.7107708333333334
+    }
+  },
+  "paired_differences": {
+    "arm4_six_minus_terminal_six": {
+      "environment_score": {
+        "mean": 0.015520833333333336,
+        "ci95": [
+          -0.026567708333333332,
+          0.0597942708333333
+        ]
+      },
+      "full_success_rate": {
+        "mean": 0.0,
+        "ci95": [
+          -0.075,
+          0.075
+        ]
+      }
+    },
+    "arm4_six_minus_b1": {
+      "environment_score": {
+        "mean": 0.037239583333333326,
+        "ci95": [
+          -0.006359375000000002,
+          0.08218749999999996
+        ]
+      },
+      "full_success_rate": {
+        "mean": 0.0125,
+        "ci95": [
+          -0.05625,
+          0.08125
+        ]
+      }
+    },
+    "terminal_six_minus_b1": {
+      "environment_score": {
+        "mean": 0.02171875,
+        "ci95": [
+          -0.025015624999999993,
+          0.06875260416666666
+        ]
+      },
+      "full_success_rate": {
+        "mean": 0.0125,
+        "ci95": [
+          -0.06875,
+          0.08765624999999914
+        ]
+      }
+    },
+    "terminal_six_minus_terminal_three": {
+      "environment_score": {
+        "mean": 0.042083333333333334,
+        "ci95": [
+          0.003125000000000011,
+          0.07656510416666666
+        ]
+      },
+      "full_success_rate": {
+        "mean": 0.125,
+        "ci95": [
+          0.0625,
+          0.19375
+        ]
+      }
+    }
+  }
+}
