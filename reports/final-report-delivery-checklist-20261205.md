@@ -3,13 +3,13 @@
 
 ## 1. Course hand-in information
 
-The team reported, from its course **Presentation Arrangements** announcement, that the **Final Report is due 15 December 2026, end of day**, via **Moodle → Project_Final_Report** ([Leo's report of the official notice, PR #34](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184)). This is a first-hand team report **rather than independent access to Moodle**. Someone with course access must check the exact timezone, file extension, word/page limit, template, citation style, AI/tool-use disclosure and upload confirmation. Do not infer those from the project proposal/pre instructions.
+A **course Moodle home-page screenshot supplied on 5 December 2026** confirms a separate assignment named **Project_Final_Report** (opened Wed 25 November 2026 12:00 AM) with due time **Tuesday 15 December 2026, 11:59 PM** as displayed in Moodle. A different assignment named **Assignment_Final_Report** is due **Friday 18 December 2026, 11:59 PM** and must **not** be confused with the team project hand-in. This agrees with [Leo's earlier report of the course notice](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184). The screenshot is of the *course list*, not the assignment-detail submission settings: it does **not** show Moodle's timezone, file extension, file size, word/page limit, template, citation style, AI/tool-use disclosure, or submission receipt. A course-account holder must verify those remaining items by opening the assignment detail page.
 
 ### Verified access path (not a verified assignment rubric)
 
 HKU Information Technology Services officially documents: [HKU Portal](https://hkuportal.hku.hk) → **My eLearning** → Moodle course page ([HKU Moodle guidance](https://its.hku.hk/services/teaching-learning/moodle/), [student instructions](https://its.hku.hk/kb/my-elearning-tab-2/)). This only confirms how to reach Moodle, not the COMP7608A `Project_Final_Report` settings. Course login is required to inspect those settings; ChatGPT has not authenticated or uploaded anything.
 
-**When opening the COMP7608A course:** record the exact deadline including timezone, the assignment's allowed upload file types/size and individual-vs-group submission rule, any word/page limit or template, reference and AI-assistance policies, and whether a Turnitin or academic-integrity declaration appears. An “end of day” statement is not a verified 23:59 timestamp.
+**When opening the COMP7608A course:** record the Moodle-displayed due time (already confirmed as **15 Dec, 11:59 PM**) and the configured timezone, the assignment's allowed upload file types/size and individual-vs-group submission rule, any word/page limit or template, reference and AI-assistance policies, and whether a Turnitin or academic-integrity declaration appears. An “end of day” statement is not a verified 23:59 timestamp.
 
 ### Bibliographic spot-check
 
@@ -28,7 +28,7 @@ Checked public paper records (5 December 2026) for the identities of **WebShop**
 
 ## 3. Actionable outstanding items before submission
 
-- [ ] **Leo / member with Moodle access:** Open `Project_Final_Report`; record (for group review) exact deadline and timezone, allowed upload format and size, page/word count, citation format, whether a shared group submission is required, and any generative-AI acknowledgment policy. Save the original announcement or screenshot in the team’s permitted workspace; do not expose private account details.
+- [ ] **Leo / member with Moodle access:** Open `Project_Final_Report` details; record (for group review) the Moodle timezone, allowed upload format and size, page/word count, citation format, whether a shared group submission is required, and any generative-AI acknowledgment policy. Save the original announcement or screenshot in the team’s permitted workspace; do not expose private account details.
 - [ ] **Leo:** Review English readability, notation, headings, tables and references against the official format. Do **not** overwrite current independently reviewed statistics. Keep the new 6-step terminal group **pending** until Qiu has audited actual results.
 - [ ] **All five members:** Confirm exact name/student-ID spellings from the registration sheet, map each member to their GitHub role, review their actual contribution statement and approve any tool/AI declaration. The course registration extract does **not** itself map GitHub handles to real names.
 - [ ] **How / Qiu / Zqqq:** Complete and independently audit the 6-step terminal-only control. If comparability conditions fail or data are incomplete, label results accordingly. Then update the English and Chinese **Experimental Design**, **Results**, **Abstract**, **Limitations**, **Conclusion**, and **Reproducibility Appendix** consistently; freeze a reviewed commit.
