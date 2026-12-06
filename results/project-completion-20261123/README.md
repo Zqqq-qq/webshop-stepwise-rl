@@ -30,7 +30,7 @@
 
 按冻结任务顺序、任务配对、Python random.Random(42).choices、10,000次重采样、线性分位数，各训练种子分别报告，不能把相同160任务视成320个独立任务。
 
-| 比较 | 满分率差（pp） | 95%区间（pp） | 仅左组成功 / 仅右组成功 |
+| 比较 | 满分率差（pp） | 95%区间（pp） | 仅基线组成功 / 仅比较组成功 |
 |---|---:|---|---:|
 | B1−B0 | 24.375 | 17.500～31.875 | 2 / 41 |
 | TG42−B1 | -1.875 | -5.000～1.250 | 5 / 2 |
@@ -56,9 +56,18 @@ B1较B0多39个满分任务，差+24.375pp，区间不含0。四个PPO终点未�
 
 原件包地址和SHA见下方发布记录。包内六个根目录b0/b1/tg42/op42/tg43/op43保留JSONL/meta/audit/evaluation/失败案例/图；另含全部16轮训练轨迹、meta、summary、日志、精确执行源码归档和复算脚本。
 
+从解压目录校验并用发布包内脚本复算。
+
 ```bash
+cd /path/to/extracted-evidence
 sha256sum -c SHA256SUMS
-python recompute.py /path/to/extracted-evidence
+python summarize-completed-runs.py .
+```
+
+也可从仓库根目录对同一解压目录复算。
+
+```bash
+python results/project-completion-20261123/recompute.py /path/to/extracted-evidence
 ```
 
 Git中的recompute.py与包内summarize-completed-runs.py相同。已从最终ZIP解压后验完整清单，离线重算输出与归档comparison逐项相等。
