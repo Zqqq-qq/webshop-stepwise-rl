@@ -320,6 +320,8 @@ For each final evaluation, preserve the **raw rollout JSONL**, run metadata, exa
 
 #### Archived-evidence replay commands
 
+Run the following commands from a complete checkout of audit commit 4dd1f19 (PR #53), with its scripts/ modules together and NumPy installed. [Pinned audit source](https://github.com/Zqqq-qq/webshop-stepwise-rl/tree/4dd1f19).
+
 The following commands reproduce **saved-rollout statistics** using the repository's archived evidence and NumPy; they do not perform model inference, training or access the reserved test split. They are the commands recorded in the [six-step reward audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/PR72_TERMINAL_SIX_ACCEPTANCE.md) and [training-horizon audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md). Paths below are placeholders for locally downloaded, checksum-verified archives; reports should not claim these commands were run by the author of this draft.
 
 ```bash
