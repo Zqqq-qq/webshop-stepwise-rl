@@ -244,14 +244,14 @@ We reproduced the core SPA-RL workflow through a Qwen2.5 adaptation. Evidence fo
 
 ## Contribution Statement — role-based draft, pending individual approval
 
-The table records each member's contributions and GitHub account. The registered name, account, and contribution description for Zhang Qing have been confirmed. The other four members' confirmations are pending.
+The table records each member's contributions and GitHub account. The registered names, accounts, and contribution descriptions for Zhang Qing and Qiu Yaxuan have been confirmed. The remaining three members' confirmations are pending.
 
 | Member and GitHub account | Documented contribution and evidence |
 | --- | --- |
 | **HowseaonLink** | WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload evidence, PPO training and paired inference operations; [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 | **Zhang Qing (张青)** · `Zqqq-qq` | Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Name, account, and contribution description confirmed. [Team responsibilities](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md) · [Report review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227) · [Training-horizon design](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173) |
 | **Jun040504** | SFT/model configuration, adapter identity, restart and optimizer-state validation, independent review of the method; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) |
-| **QiuQiu-xuan** | Task-level evaluation, evidence checksum and pairing audits, statistical recomputation, scorer and failure-case verification; [PR #53](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53) |
+| **Qiu Yaxuan (仇雅萱)** · `QiuQiu-xuan` | Task-level evaluation, original-evidence checksum and pairing audits, statistical and confidence-interval recomputation, scorer and failure-case verification, and numerical/source review of the report. Saved-output audits do not imply personal execution of all GPU training or inference. Name, English spelling, account and contribution description confirmed. [PR #53](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53) · [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154) |
 | **Yuxiao-Liu233** | Presentation and narrative integration, historic case studies 104/5604/4360, RTX 4060 environment preflight and documented fallback handoff, English report assembly; [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65) and [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 
 The remaining members should verify their registered names and contribution entries before final submission. All members should confirm any required tool or AI disclosure.

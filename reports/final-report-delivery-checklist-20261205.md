@@ -31,7 +31,8 @@ Checked public paper records (5 December 2026) for the identities of **WebShop**
 - [ ] **Leo / member with Moodle access:** Open `Project_Final_Report` details; record (for group review) the Moodle timezone, allowed upload format and size, page/word count, citation format, whether a shared group submission is required, and any generative-AI acknowledgment policy. Save the original announcement or screenshot in the team’s permitted workspace; do not expose private account details.
 - [ ] **Leo:** Review English readability, notation, headings, tables and references against the official format. Keep the primary question and outcome consistent across the abstract, results, and conclusion.
 - [x] **Zhang Qing (张青), `Zqqq-qq`:** Confirmed registered name, GitHub account, and contribution description.
-- [ ] **HowseaonLink, Jun040504, QiuQiu-xuan, and Yuxiao-Liu233:** Confirm their own registered names, English spellings, GitHub accounts, and contribution descriptions.
+- [x] **Qiu Yaxuan (仇雅萱), `QiuQiu-xuan`:** Confirmed registered Chinese name, English spelling, GitHub account and evidence-backed contribution description. [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154)
+- [ ] **HowseaonLink, Jun040504, and Yuxiao-Liu233:** Confirm their own registered names, English spellings, GitHub accounts, and contribution descriptions.
 - [ ] **All five members:** Verify the author details required for submission against the registration sheet and confirm any required tool or AI disclosure.
 - [x] **Qiu:** Independently recompute the six-step paired statistics from the raw rollouts. [Audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
 - [x] **Zqqq:** Sync the six-step evidence status into both report drafts.
