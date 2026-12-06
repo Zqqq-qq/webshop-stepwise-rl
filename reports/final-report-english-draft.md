@@ -302,6 +302,20 @@ The table records the team members' actual documented contributions and GitHub a
 
 For each final evaluation, preserve the **raw rollout JSONL**, run metadata, exact configuration, model and adapter checksums, frozen task-list digest, environmental goal fingerprint, source revision, GPU and driver information, observed peak VRAM, and generated-token audit if genuinely recorded. Archived action counts must not substitute for missing token IDs. The seed43 comparison has passed independent saved-output arithmetic and provenance checks ([audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md)); this does not replace live GPU reproduction or final-test evaluation.
 
+#### Archived-evidence replay commands
+
+The following commands reproduce **saved-rollout statistics** using the repository's archived evidence and NumPy; they do not perform model inference, training or access the reserved test split. They are the commands recorded in the [six-step reward audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/PR72_TERMINAL_SIX_ACCEPTANCE.md) and [training-horizon audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md). Paths below are placeholders for locally downloaded, checksum-verified archives; reports should not claim these commands were run by the author of this draft.
+
+```bash
+# Matched six-action training budget: terminal-only vs Arm 4
+python scripts/audit_ppo72_terminal_results.py --archive PATH_TO_PR72_ZIP --output pr72-recomputed.json --paired-csv pr72-recomputed.csv
+
+# Supplementary fixed-neural-reward training-horizon comparison
+python scripts/audit_ppo70_six_step_results.py --archive PATH_TO_PR70_SIX_VS_THREE_ZIP --output horizon-recomputed.json --cohort-csv horizon-recomputed.csv
+```
+
+The evaluation owner recorded an **RTX 5060 Ti**, PyTorch **2.8.0+cu128** and the common FP32, greedy, at-most-10-action evaluation configuration; the training-horizon evaluation used 2,468.75 s of recorded runtime and a 7,670 MiB reserved-memory peak for the six-step neural policy. The new six-step terminal-only validation recorded 2,685.98 s and 9,238 MiB reserved-memory peak. These are **observed runs, not universal resource requirements or expected runtimes**. For actual end-to-end GPU model inference, consult the pinned evaluation commands, environment assets and setup in the respective verified handoff packages; the two scripts above only audit archived outputs.
+
 ### C. Items required before converting this draft into a final submission
 
 - [x] Audit the seed 43 horizon comparison and document the historical three-step baseline reuse after 68 exact replays in Section 6.6.
