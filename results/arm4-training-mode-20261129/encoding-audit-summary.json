@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "prefixes": 1899,
+    "changed_prefixes": 387,
+    "tasks": 480,
+    "changed_tasks": 102,
+    "raw_messages_differ": 0,
+    "tasks_with_invalid_action_feedback": 101
+  },
+  "changed_tasks_with_invalid_feedback": 101,
+  "changed_tasks_without_invalid_feedback": [
+    1718
+  ],
+  "scope": "All common train693/fit501 tasks, raw messages identical before policy-visible feedback restoration",
+  "interpretation": "Input differences and recovered long trajectories are separate variables. No causal explanation of score regression is established."
+}
