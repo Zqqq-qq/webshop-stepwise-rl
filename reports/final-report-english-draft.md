@@ -118,6 +118,8 @@ The Windows RTX 4060 Laptop passed only a CUDA self-test; no four-task FP32 mode
 
 ### 6.1 Base and early rule-based PPO development results
 
+*Table 1. Base/SFT and early rule-based PPO performance on the frozen 160-task development set.*
+
 | Policy | Full-reward purchases / 160 | Success rate | Completed purchases | Mean environment return |
 | --- | ---: | ---: | ---: | ---: |
 | B0 (base) | 15 | 9.375% | 50 | 0.1920 |
@@ -137,6 +139,8 @@ A separate six-action engineering run completed one neural PPO update, actor/cri
 
 ### 6.3 Expanded scorer: independent dev64
 
+*Table 2. Independent dev64 comparison of the frozen Arm 4 scorer and expanded checkpoints.*
+
 | Scorer checkpoint | Correct direction / 36 non-tied pairs | MSE, 64 paired traces ↓ | MSE, 64 natural traces ↓ |
 | --- | ---: | ---: | ---: |
 | Previous Arm 4 | **30/36** | **0.085583** | **0.065287** |
@@ -150,6 +154,8 @@ Follow-up controlled experiments varied the encoding of 480 shared tasks and exp
 ### 6.4 Matched three-step reward comparison
 
 The independently audited evaluation package includes **five policies × 160 tasks = 800 original rollouts**. These outcomes were recomputed from saved JSONL under the frozen evaluation configuration; the auditor did not personally re-run GPU inference.
+
+*Table 3. Matched three-step PPO reward experiments and the shared SFT baseline.*
 
 | Policy | Full-reward purchases / 160 | Success rate | Mean environment return | Generated action turns |
 | --- | ---: | ---: | ---: | ---: |
@@ -167,12 +173,16 @@ Archived rollout counts cannot establish real token-generation cost. The origina
 
 Qiu independently recomputed the paired differences from the archived `val160` rollouts and verified the frozen task list and order. The task bootstrap uses 2,000 paired resamples and linear percentile endpoints. Jun independently verified the saved training configuration and checkpoint evidence. [Training acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820) · [Independent recomputation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) · [Machine-readable audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/pr72-terminal-six-validation.json)
 
+*Table 4. Matched six-step terminal-only and Arm 4 neural-reward PPO outcomes.*
+
 | Policy | Full successes / 160 | Mean environment return |
 | --- | ---: | ---: |
 | Six-step terminal-only PPO | 56 | 0.710771 |
 | Six-step Arm 4 neural PPO | 56 | 0.726292 |
 
 The neural-minus-terminal difference is **+0.015521** in mean return (95% paired interval **[−0.026568, +0.059794]**) and **0 percentage points** in full-success rate (95% paired interval **[−7.5, +7.5] pp**). Both intervals include zero. The two arms both achieve full reward on 39 tasks, and each achieves full reward on 17 additional tasks. The size and direction of any six-step reward effect remain uncertain.
+
+*Table 5. Task-paired mean-return differences at the two training budgets.*
 
 | Matched training cap | Training seeds | Neural minus terminal mean return | 95% task-paired interval |
 | --- | --- | ---: | --- |
@@ -183,11 +193,15 @@ The neural-minus-terminal difference is **+0.015521** in mean return (95% paired
 
 The frozen historical val160 comparison is independently reproduced from the three complete raw trajectory files. The three-step anchor and B1 are historical originals; only the six-step evaluation is newly complete. The first 68 three-step replay rows match their historical counterparts exactly apart from run ID and runtime. All 46 evidence payload checksums passed. [Raw evidence](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7384923041); [independent audit and exact provenance](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md).
 
+*Table 6. Supplementary seed43 training-horizon comparison (historic three-step baseline reused).*
+
 | Policy | Full-reward purchases / 160 | Success rate | Mean environment return | Action turns | Actual generated tokens |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Historical B1 (SFT) | 54 | 33.750% | 0.689052 | 642 | unknown |
 | Historical three-step PPO, seed43 | 39 | 24.375% | 0.681604 | 504 | unknown |
 | Six-step PPO, seed43 | 56 | 35.000% | 0.726292 | 590 | 28,713 |
+
+*Table 7. Task-paired intervals for the supplementary horizon comparison.*
 
 | Difference | Estimate | 95% task-paired interval |
 | --- | ---: | --- |
@@ -211,6 +225,8 @@ In historic paired task **7544**, two traces diverge from the same search page. 
 ### 7.2 Matching the product does not guarantee matching the requested variant
 
 We inspected three **preselected historic** B1-successful tasks involving longer purchases, comparing the raw B1 rollout against the historical seed43 neural-potential PPO checkpoint trained with a three-step limit. In each pair, both agents select the same product identifier and terminate by purchase, but only B1 obtains the full task reward.
+
+*Table 8. Three preselected historical cases illustrating incomplete option selection.*
 
 | Task | Item and requirement | B1: actions after opening item | Historic three-step-trained PPO | Final rewards (B1 / PPO) |
 | --- | --- | --- | --- | --- |
