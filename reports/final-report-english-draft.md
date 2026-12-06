@@ -244,17 +244,17 @@ We reproduced the core SPA-RL workflow through a Qwen2.5 adaptation. Evidence fo
 
 ## Contribution Statement — role-based draft, pending individual approval
 
-The team's current assignment record identifies responsibilities by GitHub handle; the separate course registration table lists member names and student IDs but does not authenticate their association with GitHub handles. The following statements describe **documented workstreams**, not an unreviewed claim about individual authorship:
+The table records each member's contributions and GitHub account. The registered name, account, and contribution description for Zhang Qing have been confirmed. The other four members' confirmations are pending.
 
-| GitHub handle | Documented responsibility and evidence for confirmation |
+| Member and GitHub account | Documented contribution and evidence |
 | --- | --- |
 | **HowseaonLink** | WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload evidence, PPO training and paired inference operations; [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
-| **Zqqq-qq** | Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Contribution description confirmed for this GitHub account. [Team responsibilities](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md) · [Report review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227) · [Training-horizon design](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173) |
+| **Zhang Qing (张青)** · `Zqqq-qq` | Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Name, account, and contribution description confirmed. [Team responsibilities](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md) · [Report review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227) · [Training-horizon design](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173) |
 | **Jun040504** | SFT/model configuration, adapter identity, restart and optimizer-state validation, independent review of the method; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) |
 | **QiuQiu-xuan** | Task-level evaluation, evidence checksum and pairing audits, statistical recomputation, scorer and failure-case verification; [PR #53](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53) |
 | **Yuxiao-Liu233** | Presentation and narrative integration, historic case studies 104/5604/4360, RTX 4060 environment preflight and documented fallback handoff, English report assembly; [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65) and [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 
-**Before final submission:** each person should confirm exact contributions, the identity mapping to the registered names, and any required declaration of tools/AI assistance. This table is a review aid, not a signed individual contribution statement.
+The remaining members should verify their registered names and contribution entries before final submission. All members should confirm any required tool or AI disclosure.
 
 ## References
 
