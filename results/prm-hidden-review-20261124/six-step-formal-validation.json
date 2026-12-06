@@ -1,0 +1,288 @@
+{
+  "archive_sha256": "a65e4de5a6bb452662c533349e1054dbc6a4e733501af39153d6651c07a8a5ba",
+  "verified_payloads": 46,
+  "val_ids_sha256": "45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36",
+  "identities": {
+    "b1": {
+      "run_id": "84424a14-2a0b-47bb-81b0-8bc76b549bd1",
+      "jsonl_sha256": "587e506482a237407816378171c8a74bc2247b12f853faabd2465a14ed7226bd",
+      "config_sha256": "fead66b30444a9191112283a930c727f9c57aa7716890ef93d21d94dfe81f1af",
+      "meta_sha256": "b7b9b5ca32ae8058043c707bcb13edfeb79875b66aca5fa1af008508979ba9c0",
+      "adapter_sha256": "c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c"
+    },
+    "three": {
+      "run_id": "73dc5117-337a-498e-8e97-983c6ce4c1e2",
+      "jsonl_sha256": "a645dbfab544daf19e71ffa6201c4be69cd38c7572fc710c2e7bccc0943f92aa",
+      "config_sha256": "6f9fb64b680308cb5855257dc646a2f7b6900a534bd8abc03635a76d72717aa9",
+      "meta_sha256": "48de85801176b523e756c49cb5a0d9003da03688c2b33293a29bf3f2d4aaed06",
+      "adapter_sha256": "5c820250829482d6e9530299472a31cbff800c9154d3f21c6666234bb443ad48"
+    },
+    "six": {
+      "run_id": "b241a34b-c23c-4249-9665-c642f31cbdc8",
+      "jsonl_sha256": "6219a6c227fd388647525d78bee2b995bc968379db09578b34361984a5a09434",
+      "config_sha256": "1c68f82a9d913eb86353fbef8609fad446b6aac80af3cfa2e4412d12b08e93d7",
+      "meta_sha256": "b0afa0bedbff32108c1f62605032c185079cbe99b0de91297f12abffbdafc072",
+      "adapter_sha256": "c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd"
+    }
+  },
+  "policies": {
+    "b1": {
+      "tasks": 160,
+      "full_reward_successes": 54,
+      "success_rate": 0.3375,
+      "mean_environment_return": 0.6890520833333333,
+      "generated_action_turns": 642,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 642
+    },
+    "three": {
+      "tasks": 160,
+      "full_reward_successes": 39,
+      "success_rate": 0.24375,
+      "mean_environment_return": 0.6816041666666666,
+      "generated_action_turns": 504,
+      "context_limit_tasks": 0,
+      "generated_tokens": null,
+      "known_token_subtotal": 0,
+      "token_count_covered_turns": 0,
+      "total_turns": 504
+    },
+    "six": {
+      "tasks": 160,
+      "full_reward_successes": 56,
+      "success_rate": 0.35,
+      "mean_environment_return": 0.7262916666666667,
+      "generated_action_turns": 590,
+      "context_limit_tasks": 0,
+      "generated_tokens": 28713,
+      "known_token_subtotal": 28713,
+      "token_count_covered_turns": 590,
+      "total_turns": 590,
+      "token_evidence": "runner-recorded generated tensor lengths, including stop token; no saved token IDs"
+    }
+  },
+  "paired": {
+    "six_minus_three": {
+      "score": {
+        "diff": 0.044687500000000005,
+        "ci95": [
+          0.016653645833333338,
+          0.07531510416666666
+        ]
+      },
+      "full_rate": {
+        "diff": 0.10625,
+        "ci95": [
+          0.05,
+          0.16875
+        ]
+      }
+    },
+    "six_minus_b1": {
+      "score": {
+        "diff": 0.037239583333333326,
+        "ci95": [
+          -0.006359374999999995,
+          0.0821875
+        ]
+      },
+      "full_rate": {
+        "diff": 0.0125,
+        "ci95": [
+          -0.05625,
+          0.08125
+        ]
+      }
+    }
+  },
+  "baseline_reuse": {
+    "historical_raw_byte_identity": true,
+    "fresh_matching_tasks": 68,
+    "fresh_full160": false,
+    "remaining_tasks_replayed": false,
+    "six_config_differences": [
+      "adapter",
+      "adapter_sha256"
+    ]
+  },
+  "cohort32": {
+    "count": 32,
+    "three_full": 8,
+    "six_full": 18,
+    "three_early_partial": 20,
+    "six_early_partial": 6
+  },
+  "six_over_six_turns": [
+    {
+      "task_id": 1586,
+      "turns": 10,
+      "environment_return": 0.0,
+      "done": false
+    },
+    {
+      "task_id": 6077,
+      "turns": 7,
+      "environment_return": 1.0,
+      "done": true
+    },
+    {
+      "task_id": 6700,
+      "turns": 7,
+      "environment_return": 0.25,
+      "done": true
+    },
+    {
+      "task_id": 6856,
+      "turns": 7,
+      "environment_return": 0.8333333333333334,
+      "done": true
+    },
+    {
+      "task_id": 7073,
+      "turns": 8,
+      "environment_return": 1.0,
+      "done": true
+    },
+    {
+      "task_id": 9448,
+      "turns": 10,
+      "environment_return": 0.0,
+      "done": false
+    }
+  ],
+  "cases": {
+    "104": {
+      "b1": {
+        "environment_return": 1.0,
+        "actions": [
+          "search[vintage barbecue sauce needle sleeve white women's halloween t-shirt]",
+          "click[b08cj2bw1g]",
+          "click[women]",
+          "click[white]",
+          "click[medium]",
+          "click[buy now]"
+        ]
+      },
+      "three": {
+        "environment_return": 0.6,
+        "actions": [
+          "search[vintage barbecue sauce needle sleeve white women's halloween t-shirt]",
+          "click[b08cj2bw1g]",
+          "click[buy now]"
+        ]
+      },
+      "six": {
+        "environment_return": 0.8,
+        "actions": [
+          "search[vintage barbecue sauce needle sleeve white women's halloween t-shirt]",
+          "click[b08cj2bw1g]",
+          "click[women]",
+          "click[buy now]"
+        ]
+      }
+    },
+    "5604": {
+      "b1": {
+        "environment_return": 1.0,
+        "actions": [
+          "search[jungle powders freeze dried watermelon powder 3.5oz gmo free]",
+          "click[b09cfxllwm]",
+          "click[watermelon]",
+          "click[5oz]",
+          "click[buy now]"
+        ]
+      },
+      "three": {
+        "environment_return": 0.6666666666666666,
+        "actions": [
+          "search[jungle powders freeze dried watermelon powder 3.5oz gmo free under $40]",
+          "click[b09cfxllwm]",
+          "click[buy now]"
+        ]
+      },
+      "six": {
+        "environment_return": 0.6666666666666666,
+        "actions": [
+          "search[jungle powders freeze dried watermelon powder 3.5oz gmo free]",
+          "click[b09cfxllwm]",
+          "click[buy now]"
+        ]
+      }
+    },
+    "4360": {
+      "b1": {
+        "environment_return": 1.0,
+        "actions": [
+          "search[black 28\" inseam 3 x-large machine wash drawstring closure men's straight fit modern stretch pant made by goodthreads]",
+          "click[b07n3nn79m]",
+          "click[3x-large | 28\" inseam]",
+          "click[color]",
+          "click[black]",
+          "click[buy now]"
+        ]
+      },
+      "three": {
+        "environment_return": 0.8,
+        "actions": [
+          "search[black 28\" inseam 3 x-large machine wash drawstring closure men's straight fit modern stretch pant made by goodthreads]",
+          "click[b07n3nn79m]",
+          "click[3x-large | 28\" inseam]",
+          "click[buy now]"
+        ]
+      },
+      "six": {
+        "environment_return": 0.8,
+        "actions": [
+          "search[black 28\" inseam 3 x-large machine wash drawstring closure men's straight fit modern stretch pant made by goodthreads]",
+          "click[b07n3nn79m]",
+          "click[3x-large | 28\" inseam]",
+          "click[buy now]"
+        ]
+      }
+    }
+  },
+  "six_device": {
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "total_mib": 16310,
+    "peak_reserved_mib": 7670,
+    "peak_allocated_mib": 6490,
+    "seconds": 2468.750511036007,
+    "torch": "2.8.0+cu128",
+    "cuda": "12.8",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "python": "3.10.22",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "preflight": false,
+    "runner_sha256": "96e36c0a797728cb6c58ed7093cbe2a156439b4f662e1212399037d17657da7b",
+    "cmd": [
+      "/root/full522-sixstep-seed43-20261202/leo-handoff/evaluate-policy.py",
+      "--model",
+      "/root/.cache/huggingface/hub/models--Qwen--Qwen2.5-1.5B-Instruct/snapshots/989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "--adapter",
+      "/root/full522-sixstep-seed43-20261202/update-131/adapter",
+      "--adapter-sha256",
+      "c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd",
+      "--output",
+      "/root/ppo70-sixstep-eval-reuse-three-20261203/six"
+    ]
+  },
+  "bootstrap": {
+    "unit": "paired task",
+    "seed": 42,
+    "resamples": 2000,
+    "rng": "numpy.default_rng",
+    "percentile": "linear"
+  },
+  "scope": "seed43 historical val160; historical three-step scores reused after 68 exact matches",
+  "limitations": [
+    "No independent GPU replay or local final-weight deserialization",
+    "Single training seed and historically used val160; no fresh finaltest",
+    "No six-step terminal-reward arm; no reward-by-horizon interaction estimate",
+    "B1 and historical three-step full token totals unknown"
+  ],
+  "test_authorization": false
+}
