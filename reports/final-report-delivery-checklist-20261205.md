@@ -1,5 +1,5 @@
 # COMP7608A Team 32 — Final Report Delivery Checklist
-*Working coordination record, 5 December 2026. Based on GitHub discussion and independently audited saved experiment outputs. Not a substitute for the official Moodle instructions.*
+*Working coordination record, 6 December 2026. Based on GitHub discussion and independently audited saved experiment outputs. Not a substitute for the official Moodle instructions.*
 
 ## 1. Course hand-in information
 
@@ -17,29 +17,31 @@ Checked public paper records (5 December 2026) for the identities of **WebShop**
 
 ## 2. Actual state at this check
 
-| Work item | Status as of 5 Dec | Owner / next action |
+| Work item | Status as of 6 Dec | Owner / next action |
 | --- | --- | --- |
 | Full-pool **3-step** PPO: terminal vs frozen Arm 4 neural potential, seeds 42/43 | **Independently checked**, five archived val160 endpoints and paired inference | Qiu and Zqqq: preserve evidence and statistical boundaries; [#70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 | **6-step neural** PPO, seed43, 522 training tasks / 131 updates | **Completed**; 56/160 full successes, mean return 0.726291667; comparison with historical 3-step 39/160, 0.681604167 independently reproduced | Qiu signed off saved evidence; **68** 3-step replay episodes matched exactly and **92** historical episodes reused; one seed and historical dev set, [audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md) |
-| **6-step terminal-only** PPO control | **Delivered by How.** Both arms report 56/160 full successes. The mean-return difference is +0.01552 for neural shaping, with a 95% paired interval of [−0.02657, +0.05979]. Independent verification is pending. | Qiu: verify matching configurations and task order, then recompute the paired intervals from raw rollouts. [#72](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72) |
-| Chinese and English full-report working drafts | **Updated** through audited six-step results; English draft is not a final approved submission | [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65), [English draft](final-report-english-draft.md) |
+| **Matched 6-step reward comparison**, seed 43 | **Qiu independently recomputed the archived rollouts.** Each arm records 56/160 full successes. Neural minus terminal mean return is +0.01552, with a 95% paired interval of [−0.02657, +0.05979]. [Statistical audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) | Jun: check actual training configurations, shared B1 and critic initialization, and final checkpoints. |
+| Chinese experimental draft and English working report | **Updated** to center the matched reward comparisons and cite the independent six-step statistics. | [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65) · [English draft](final-report-english-draft.md) |
 | Historical shopping cases 104, 5604, 4360 | **Delivered** as B1 vs historic three-step examples; new six-step actions also described from audited data | Leo: check presentation clarity; no invented per-attribute reward attribution or generalization claims |
 | Reserved **test200** | **Unopened by explicit team decision** | Keep as stated. Zqqq approved reporting val160 as **development evaluation only**; [decision](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7404555532) |
 
 ## 3. Actionable outstanding items before submission
 
 - [ ] **Leo / member with Moodle access:** Open `Project_Final_Report` details; record (for group review) the Moodle timezone, allowed upload format and size, page/word count, citation format, whether a shared group submission is required, and any generative-AI acknowledgment policy. Save the original announcement or screenshot in the team’s permitted workspace; do not expose private account details.
-- [ ] **Leo:** Review English readability, notation, headings, tables and references against the official format. Do **not** overwrite current independently reviewed statistics. Keep the six-step comparison explicitly attributed to the execution team until Qiu has audited the raw rollouts.
+- [ ] **Leo:** Review English readability, notation, headings, tables and references against the official format. Keep the primary question and outcome consistent across the abstract, results, and conclusion.
 - [ ] **All five members:** Confirm exact name/student-ID spellings from the registration sheet, map each member to their GitHub role, review their actual contribution statement and approve any tool/AI declaration. The course registration extract does **not** itself map GitHub handles to real names.
-- [ ] **Qiu / Zqqq:** Independently audit the 6-step terminal-only control. If comparability conditions fail or data are incomplete, label results accordingly. After review, update the evidence status consistently across both drafts and freeze a reviewed commit.
+- [x] **Qiu:** Independently recompute the six-step paired statistics from the raw rollouts. [Audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
+- [x] **Zqqq:** Sync the six-step evidence status into both report drafts.
+- [ ] **Jun:** Verify the matched six-step training configurations, common B1/critic initialization, and final checkpoints. Record the result in [PR #72](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72).
 - [ ] **All reviewers:** Re-review the **latest** report head (not old approvals from pre-English versions); verify statistical denominators, source links, hashes, seed/horizon definitions, attribution and scope. Existing old approvals do not certify all later changes.
 - [ ] **Submission coordinator:** Produce and visually inspect the official-format PDF/DOCX if required; check page breaks, font consistency, equations, figure/table captions, hyperlinks, bibliography, author block and appendix; submit on Moodle **before the verified cutoff** and preserve the receipt.
 
 ## 4. Reporting guardrails
 
-- The three-step terminal-vs-neural effect uses **two seeds and the three-action training budget**; the seed43 three-vs-six comparison **fixes neural reward** and changes training action budget. Independent verification of the six-step terminal-only comparison is pending.
+- The primary outcome is mean environment return under matched PPO training budgets. The three-step reward comparison covers seeds 42 and 43. The six-step reward comparison covers seed 43 and its interval includes zero. B1 is an auxiliary SFT baseline. The supplementary training-cap analysis holds the neural reward fixed.
 - The six-step-versus-three-step point difference is **+0.0446875 mean return** (95% paired-task CI **[+0.016653646,+0.075315104]**) and **+10.625 percentage points full success** (CI **[+5.000,+16.875]**). The three-step anchor reuses audited historical val160 after 68 exact matches, not a fresh full 160 replay.
-- The six-step-versus-B1 point estimate is positive but **both task-paired intervals include zero**, so no established superiority or equivalence should be claimed.
+- For both six-step policies, the task-paired intervals versus B1 include zero for mean return and full success.
 - The six-step inference runner recorded **28,713 actual generated tokens** from output tensor lengths; full original three-step and B1 token totals remain unknown. **Do not** infer token efficiency from action counts.
 - All conclusions remain restricted to the **historically used val160 development evaluation**; test200 stays frozen.
 
