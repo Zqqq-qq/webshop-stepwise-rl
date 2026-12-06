@@ -7,6 +7,10 @@ SYSTEM = ("You are a web shopping agent in a simulated benchmark. Follow the sho
           "Action: search[keywords] or Action: click[value]. Use a clickable value exactly as provided.")
 
 
+class ContextBudgetExceeded(ValueError):
+    """The system task and current page cannot fit the declared context budget."""
+
+
 def load(config, training=False, *, dtype=None):
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
@@ -73,7 +77,7 @@ def fit_history(tok, messages, max_tokens, generation=False):
             return messages, ids
         # Canonical format: system (including task), user/assistant pairs, [user].
         if len(messages) <= (2 if generation else 3):
-            raise ValueError('Instruction/current exchange exceeds context budget; increase context or inspect observation.')
+            raise ContextBudgetExceeded('Instruction/current exchange exceeds context budget; increase context or inspect observation.')
         del messages[1:3]
 
 

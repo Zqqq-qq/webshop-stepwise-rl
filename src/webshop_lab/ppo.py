@@ -6,13 +6,15 @@ import re
 import uuid
 
 from .common import file_hash, git_head, instruction_hash, is_executable, parse_action, read_json, write_json
-from .model import SYSTEM, fit_history, load
+from .model import SYSTEM, ContextBudgetExceeded, fit_history, load
 from .progress import GUARDED_KIND, LEGACY_KIND, predict_steps
 from .rollout import request
 
 CLIP = 0.2
 JOINT_LOGPROB_TOLERANCE = 0.05
 TOKEN_LOGPROB_TOLERANCE = 0.02
+NEURAL_MODES = ("neural_progress", "neural_potential")
+NEURAL_POTENTIAL_SCHEME = "neural-terminal-potential-v1"
 
 
 def episode_targets(old_values, purchased, score, turn_rewards=None):
@@ -41,7 +43,10 @@ def option_potential(instruction, selected_options):
     return 0.25 * len(option & goal) / len(option) if option else 0.0
 
 
-def assign_episode_rewards(turns, purchased, score, progress_model=None, *, shaping=False, prefix_rewards=None):
+def assign_episode_rewards(turns, purchased, score, progress_model=None, *, shaping=False, prefix_rewards=None,
+                           neural_potential=False):
+    if neural_potential and (shaping or progress_model is not None or prefix_rewards is None):
+        raise ValueError("Neural potential requires only online prefix rewards")
     progress = prefix_rewards
     if progress_model is not None:
         steps = [{"observation": turn["observation"], "response": turn["response_text_parsed"],
@@ -56,6 +61,15 @@ def assign_episode_rewards(turns, purchased, score, progress_model=None, *, shap
             (0.0 if i == len(turns) - 1 else turn["potential_after"]) - turn["potential_before"]
             for i, turn in enumerate(turns)
         ]
+        turn_rewards = shaping_deltas.copy()
+        turn_rewards[-1] += final_reward
+    if neural_potential:
+        # Freeze phi(start)=phi(terminal)=0, including a normal max_steps end.
+        # Preserve all earlier deltas; replace the last one by the closing delta.
+        final_reward, _, _ = episode_targets(
+            [turn["old_value"] for turn in turns], purchased, score, progress)
+        shaping_deltas = list(progress)
+        shaping_deltas[-1] = -math.fsum(progress[:-1])
         turn_rewards = shaping_deltas.copy()
         turn_rewards[-1] += final_reward
     outcome, advantages, returns = episode_targets(
@@ -75,13 +89,20 @@ def assign_episode_rewards(turns, purchased, score, progress_model=None, *, shap
     return outcome
 
 
+def validate_reward_scheme(cfg):
+    if (cfg.get("reward_mode") == "neural_potential"
+            and cfg.get("reward_scheme_version") != NEURAL_POTENTIAL_SCHEME):
+        raise ValueError("Neural potential requires the explicit reward scheme version")
+
+
 def load_progress_model(cfg, split_dir):
+    validate_reward_scheme(cfg)
     mode = cfg.get("reward_mode", "terminal")
     if mode in ("terminal", "option_potential"):
         if "progress_model" in cfg or "progress_model_sha256" in cfg:
             raise ValueError("Only progress mode accepts a progress model")
         return None
-    if mode == "neural_progress":
+    if mode in NEURAL_MODES:
         from .prm.prefix_reward import OnlinePrefixReward
 
         config = Path(cfg["prm_config"])
@@ -185,16 +206,22 @@ def collect(model, tokenizer, critic, generation, base, task, cfg, expected_inst
                 {"role": "user", "content": state["observation"]}]
     turns = []
     shaping = cfg.get("reward_mode") == "option_potential"
-    online = cfg.get("reward_mode") == "neural_progress"
+    validate_reward_scheme(cfg)
+    online = cfg.get("reward_mode") in NEURAL_MODES
     prefix_rewards = [] if online else None
     previous_value = 0.0
     purchased, score = False, 0.0
+    context_error = None
     eos = generation.eos_token_id
     eos = {eos} if isinstance(eos, int) else set(eos or [])
     for step in range(cfg["max_steps"]):
-        prompt_messages, prompt = fit_history(
-            tokenizer, messages, cfg["context_length"] - generation.max_new_tokens, generation=True,
-        )
+        try:
+            prompt_messages, prompt = fit_history(
+                tokenizer, messages, cfg["context_length"] - generation.max_new_tokens, generation=True,
+            )
+        except ContextBudgetExceeded as exc:
+            context_error = str(exc)
+            break
         ids = torch.tensor([prompt], device=model.device)
         with torch.no_grad():
             result = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids),
@@ -260,11 +287,13 @@ def collect(model, tokenizer, critic, generation, base, task, cfg, expected_inst
         messages.extend([{"role": "assistant", "content": text}, {"role": "user", "content": feedback}])
         if purchased:
             break
-    reward = assign_episode_rewards(turns, purchased, score, None if online else progress_model,
-                                    shaping=shaping, prefix_rewards=prefix_rewards)
+    reward = 0.0 if not turns else assign_episode_rewards(turns, purchased, score, None if online else progress_model,
+                                    shaping=shaping, prefix_rewards=prefix_rewards,
+                                    neural_potential=cfg.get("reward_mode") == "neural_potential")
     return {"task_id": task, "turns": turns, "purchase_completed": purchased,
             "terminal_reward": reward, "environment_final_score": score,
-            "end": "purchase" if purchased else "max_steps"}
+            "context_error": context_error,
+            "end": "context_limit" if context_error else ("purchase" if purchased else "max_steps")}
 
 
 def update(model, critic, turns, optimizer, parameters):
@@ -330,6 +359,7 @@ def run(args):
     from transformers import GenerationConfig, set_seed
 
     cfg = read_json(args.config)
+    validate_reward_scheme(cfg)
     base = cfg["environment_url"].rstrip("/")
     if not base.startswith("http://127.0.0.1:"):
         raise ValueError("Use a local WebShop bridge")
@@ -404,6 +434,7 @@ def run(args):
         "parent_run_id": parent["run_id"] if parent else None, "update_index": cumulative_updates,
         "health": health, "sampling": generation.to_dict(), "torch_version": torch.__version__,
         "reward_mode": cfg.get("reward_mode", "terminal"),
+        "reward_scheme_version": cfg.get("reward_scheme_version"),
         "algorithm": {"unit": "assistant_turn", "ratio": "joint_response", "gamma": 1.0, "lambda": 1.0,
                       "clip": CLIP, "beta": 0.0, "kl_coefficient": 0.0, "optimizer_updates": 1,
                       "learning_rate": 1e-5, "value_coefficient": 0.5, "max_gradient_norm": 1.0,
@@ -418,7 +449,7 @@ def run(args):
             episodes.append(episode)
             print(f"Collected task={task} turns={len(episode['turns'])} R={episode['terminal_reward']}", flush=True)
     finally:
-        if cfg.get("reward_mode") == "neural_progress":
+        if cfg.get("reward_mode") in NEURAL_MODES:
             progress_model.close()
     write_json(out / "episodes.json", episodes)
     turns = [turn for ep in episodes for turn in ep["turns"]]
@@ -446,7 +477,9 @@ def run(args):
         raise RuntimeError("Reloaded critic hash mismatch")
     replay_ratio(expected.tolist(), reloaded.tolist(), JOINT_LOGPROB_TOLERANCE)
     torch.testing.assert_close(expected_value, reloaded_value)
-    write_json(out / "summary.json", {**report, "run_id": run_id, "updates": 1,
+    reference_path = out / "reload-reference.json"
+    write_json(reference_path, {"logprobs": expected.tolist(), "value": float(expected_value)})
+    write_json(out / "summary.json", {"reload_reference_sha256": file_hash(reference_path), **report, "run_id": run_id, "updates": 1,
         "cumulative_updates": cumulative_updates, "parent_run_id": parent["run_id"] if parent else None,
         "turns": len(turns), "environment_calls": sum(t["environment_step_applied"] for t in turns),
         "generated_tokens": sum(len(t["response_token_ids"]) for t in turns),
