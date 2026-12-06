@@ -234,7 +234,7 @@ The cases were **selected from a diagnostic cohort**, not randomly sampled to es
 
 **Evidence and measurement boundaries.** Independent reviews verified archived files, metric calculations, and selected checkpoint metadata, but not all independent reviewers reran GPU models. Historical evaluation token IDs were unavailable. The supplementary horizon comparison reuses the historical full three-step scores after 68 exact replay matches; the remaining 92 three-step tasks were not freshly repeated. Source/config/environment parity supports reuse but does not establish a fresh complete paired rerun. Single-seed task-bootstrap intervals do not capture training-seed variability. Saved tensor-length counts support six-step token accounting without recovering original token IDs. The inspected failure cases are illustrative rather than representative.
 
-**Course-delivery constraints.** The student's Moodle course-list screenshot (5 December 2026) confirms **Project_Final_Report** is due **Tuesday 15 December 2026, 11:59 PM** in Moodle's displayed time setting; the distinct **Assignment_Final_Report** is due **Friday 18 December 2026, 11:59 PM** and is not the project report hand-in. This agrees with the team's [earlier report of the course announcement](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184). The screenshot does **not** reveal the Moodle timezone or the individual assignment settings: verify accepted file type, word/page limit, required language, citation/AI-disclosure rules and submission availability after opening **Project_Final_Report**. This Markdown file is an English working draft, not a claim of submission compliance.
+
 
 ## 9. Conclusion
 
@@ -250,7 +250,7 @@ The table records each member's contributions and GitHub account. The registered
 | --- | --- |
 | **HowseaonLink** | WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload evidence, PPO training and paired inference operations; [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 | **Zhang Qing (张青)** · `Zqqq-qq` | Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Name, account, and contribution description confirmed. [Team responsibilities](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md) · [Report review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227) · [Training-horizon design](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173) |
-| **Jun040504** | SFT/model configuration, adapter identity, restart and optimizer-state validation, independent review of the method; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) |
+| **Jun040504** | SFT/model configuration, B1 adapter identity and model-training objective review, optimizer/RNG recovery checks, and independent acceptance of the matched six-step reward groups' configurations, initial states, final checkpoints, and reload evidence; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) · [PR #72 model acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820) |
 | **Qiu Yaxuan (仇雅萱)** · `QiuQiu-xuan` | Task-level evaluation, original-evidence checksum and pairing audits, statistical and confidence-interval recomputation, scorer and failure-case verification, and numerical/source review of the report. Saved-output audits do not imply personal execution of all GPU training or inference. Name, English spelling, account and contribution description confirmed. [PR #53](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53) · [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154) |
 | **Yuxiao-Liu233** | Presentation and narrative integration, historic case studies 104/5604/4360, RTX 4060 environment preflight and documented fallback handoff, English report assembly; [PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65) and [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
 
@@ -284,8 +284,10 @@ The remaining members should verify their registered names and contribution entr
 | Goal fingerprint | **e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8** |
 | Goal mapping SHA-256 | **6b5d9dfceee913828871b8dff62fd59720a40306738a92a496d1b0fb6838fa88** |
 | Historical 3-step seed43 handoff ZIP SHA-256 | **186574d9c71e9b9eaf3e96b37324e9feaba6bd60adff5ee5115a04af498e9e76** |
-| Six-step seed43 final ZIP SHA-256 | **e82ca3bf01c7ba69f531498e36e5f1fb4fe0c5806fc53cec1f69ec1e4a2728ab** |
-| Six-step final adapter SHA-256 (published checkpoint identity) | **c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd** |
+| Six-step **Arm 4 neural-potential** training/final-checkpoint ZIP SHA-256 | **e82ca3bf01c7ba69f531498e36e5f1fb4fe0c5806fc53cec1f69ec1e4a2728ab** |
+| Six-step **Arm 4 neural-potential** final LoRA SHA-256 | **c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd** |
+| Six-step **terminal-only** training/final-checkpoint ZIP SHA-256 | **630d591b1ccd4e7bf54bb2c8ebf6c4a89b4baed16400e7abdd9c026fdda66276** |
+| Six-step **terminal-only** final LoRA SHA-256 | **ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170** |
 | Seed43 horizon comparison ZIP SHA-256 | **a65e4de5a6bb452662c533349e1054dbc6a4e733501af39153d6651c07a8a5ba** |
 | Full PPO result-and-recovery archive SHA-256 | **1ab42de5a9410c23e87984318e1d1eb561dd9d5cc18ccd526d3d7ad0d2d1597e** |
 
