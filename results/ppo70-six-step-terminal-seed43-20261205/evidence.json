@@ -1,0 +1,12 @@
+{
+  "asset": "ppo70-six-step-terminal-seed43-20261205.zip",
+  "sha256": "630d591b1ccd4e7bf54bb2c8ebf6c4a89b4baed16400e7abdd9c026fdda66276",
+  "bytes": 17786099,
+  "files": 594,
+  "training_tasks": 522,
+  "validation_tasks": 160,
+  "terminal_generated_tokens": 34717,
+  "adapter_sha256": "ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170",
+  "url": "https://github.com/Zqqq-qq/webshop-stepwise-rl/releases/download/data-v1/ppo70-six-step-terminal-seed43-20261205.zip",
+  "asset_id": 835325831
+}
