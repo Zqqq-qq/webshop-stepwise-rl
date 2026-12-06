@@ -7,7 +7,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 from .common import read_json, write_json, file_hash, parse_action, is_executable
-from .model import load, model_source, fit_history, precision_record, SYSTEM
+from .model import ContextBudgetExceeded, load, model_source, fit_history, precision_record, SYSTEM
 
 
 def request(url, body=None):
@@ -74,8 +74,13 @@ def run(args):
                             {'role': 'user', 'content': state['observation']}]
                 steps = []
                 done, reward = False, 0.
+                context_error = None
                 for index in range(max_steps):
-                    kept, tokens = fit_history(tok, messages, max_context, generation=True)
+                    try:
+                        kept, tokens = fit_history(tok, messages, max_context, generation=True)
+                    except ContextBudgetExceeded as exc:
+                        context_error = str(exc)
+                        break
                     input_ids = torch.tensor([tokens], device=model.device)
                     temp = float(cfg.get('temperature', 0.))
                     generation_kwargs = {'do_sample': temp > 0, 'max_new_tokens': max_new,
@@ -111,7 +116,8 @@ def run(args):
                           'instruction': state.get('instruction', messages[0]['content'].split('Shopping instruction: ', 1)[1]),
                           'goal_fingerprint': health['goal_fingerprint'], 'final_reward': reward,
                           'done': done, 'success': done and reward >= 1 - 1e-6,
-                          'termination': 'purchase' if done else 'max_steps',
+                          'termination': 'context_limit' if context_error else ('purchase' if done else 'max_steps'),
+                          'context_error': context_error,
                           'steps': steps, 'seconds': time.monotonic() - start}
                 f.write(json.dumps(record, ensure_ascii=False) + '\n')
                 f.flush()
