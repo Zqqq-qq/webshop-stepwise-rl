@@ -2,7 +2,7 @@
 
 **COMP7608A — Team 32 — Final Report (English working draft, 6 December 2026)**
 
-**Registered members (order and spelling subject to final confirmation):** Liu Yuxiao; Lin Haoxiang; Zhang Qing; Qiu Yaxuan; Gu Junwei.
+**Team members (report author order):** Liu Yuxiao; Lin Haoxiang; Zhang Qing; Qiu Yaxuan; Gu Junwei.
 
 > **Draft status.** Qiu independently recomputed the matched six-step evaluation in Section 6.5 from archived rollouts. Jun independently verified both training configurations, the shared B1 adapter and zero-initialized critic, both final checkpoint identities, and the device-side reload records. The reserved `test200` split remains unused. [Statistical audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) · [Training acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
 
@@ -258,19 +258,19 @@ Under matched PPO training budgets on WebShop, neural stepwise rewards increased
 
 We reproduced the core SPA-RL workflow through a Qwen2.5 adaptation. Evidence for the success-rate improvement reported by SPA-RL remains limited on this development set. The B1 auxiliary baseline comparisons leave the six-step PPO advantage uncertain. The supplementary horizon analysis records how performance changes when the neural reward is held fixed. The conclusions apply to the historical `val160` development set. The reserved `test200` split remains unused. Jun independently verified the six-step training and checkpoint records. [Horizon audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7403846815) · [Training acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
 
-## Contribution Statement — role-based draft, remaining individual approvals pending
+## Contribution Statement
 
-The table records the team members' actual documented contributions and GitHub accounts. **Zhang Qing, Qiu Yaxuan, and Liu Yuxiao** have each confirmed their registered English name, linked GitHub account and contribution descriptions. The remaining two members' individual confirmations are pending.
+All five team members have individually confirmed their report names, GitHub accounts, and documented contributions.
 
 | Member and GitHub account | Documented contribution and evidence |
 | --- | --- |
-| **HowseaonLink** | WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload evidence, PPO training and paired inference operations; [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) |
+| **Lin Haoxiang (林浩翔)** · `HowseaonLink` | WebShop/runtime integration, main RTX 5060 Ti execution, PPO training, paired evaluation inference, and delivery of final checkpoints, reload records, and raw trajectories. [PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70) · [PR #72](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72) · [Personal confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7459107891) |
 | **Zhang Qing (张青)** · `Zqqq-qq` | Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Name, account, and contribution description confirmed. [Team responsibilities](https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md) · [Report review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227) · [Training-horizon design](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173) |
-| **Gu Junwei** · `Jun040504` | SFT/model configuration, B1 adapter identity and model-training objective review, optimizer/RNG recovery checks, and independent acceptance of the matched six-step reward groups' configurations, initial states, final checkpoints, and reload evidence; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) · [PR #72 model acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820). Reviewed the SFT and PPO methods and reproducibility details in the final report. [PR #65 final review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#pullrequestreview-6210184085) |
+| **Gu Junwei** · `Jun040504` | SFT/model configuration, B1 adapter identity and model-training objective review, optimizer/RNG recovery checks, and independent acceptance of the matched six-step reward groups' configurations, initial states, final checkpoints, and reload evidence; [PR #18](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18) · [PR #72 model acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820). Reviewed the SFT and PPO methods and reproducibility details in the final report. [PR #65 final review](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#pullrequestreview-6210184085) · [Personal confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7463400629) |
 | **Qiu Yaxuan (仇雅萱)** · `QiuQiu-xuan` | Task-level evaluation, original-evidence checksum and pairing audits, statistical and confidence-interval recomputation, scorer and failure-case verification, and numerical/source review of the report. Saved-output audits do not imply personal execution of all GPU training or inference. Name, English spelling, account and contribution description confirmed. [PR #53](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53) · [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154) |
 | **Liu Yuxiao** · `Yuxiao-Liu233` | Presentation slides, speaking script and narrative integration; extraction and step-by-step review of historical WebShop tasks 104/5604/4360; RTX 4060 Laptop CUDA/environment preflight and documented fallback evaluation handoff; assembly and revision of the English report, historical case analyses, reproducibility appendix and delivery checklist. **Member-confirmed scope** excludes personally running formal GPU val160 inference, independent statistical recomputation or model-training acceptance. [Personal confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7458341611) · [Report PR #65](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65) · [Case evidence PR #70](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7375671590) |
 
-**HowseaonLink** and **Jun040504** must still confirm their own registered names, accounts and contribution statements. All members should confirm any required disclosure of tools and AI assistance before submitting.
+All members should confirm any required disclosure of tools and AI assistance before submitting.
 
 ## References
 
@@ -341,6 +341,6 @@ The evaluation owner recorded an **RTX 5060 Ti**, PyTorch **2.8.0+cu128** and th
 - [x] Record Jun's verification of the matched training configuration, shared B1 and critic initialization, final checkpoints, and reload records. [Acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
 - [ ] Recheck all table values, source and checkpoint hashes against the final archived originals after any new PR commits.
 - [ ] Open the official Moodle **Project_Final_Report** submission area and verify the confirmed Moodle-listed deadline (**15 December 2026, 11:59 PM**), Moodle timezone, accepted file type, word/page limit, required language, citation style and AI/tool disclosure requirements. [Team record of course announcement](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184).
-- [ ] Map registered member names to the contribution roles with individual approval, then finalize the contribution statement.
+- [x] Record each member's confirmed name, GitHub account, and contribution statement.
 - [ ] Review Introduction, Related Work, and bibliography for appropriate attribution and course-specific expectations.
 - [ ] Export and inspect the required official format, and retain submission confirmation. No submission is claimed here.

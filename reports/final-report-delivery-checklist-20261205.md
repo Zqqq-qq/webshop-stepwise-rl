@@ -33,7 +33,8 @@ Checked public paper records (5 December 2026) for the identities of **WebShop**
 - [x] **Zhang Qing (张青), `Zqqq-qq`:** Confirmed registered name, GitHub account, and contribution description.
 - [x] **Qiu Yaxuan (仇雅萱), `QiuQiu-xuan`:** Confirmed registered Chinese name, English spelling, GitHub account and evidence-backed contribution description. [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154)
 - [x] **Liu Yuxiao · `Yuxiao-Liu233`:** Registered English name, GitHub account and documented personal contribution scope explicitly confirmed on 6 December 2026. [Member's approval](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7458341611).
-- [ ] **HowseaonLink and Jun040504:** Confirm their own registered English names, GitHub accounts and actual contribution descriptions.
+- [x] **Lin Haoxiang (林浩翔) · `HowseaonLink`:** Report name, GitHub account, and contribution description personally confirmed. [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7459107891)
+- [x] **Gu Junwei · `Jun040504`:** Report name, GitHub account, and contribution description personally confirmed. [Confirmation](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7463400629)
 - [ ] **All five members:** Verify the author details required for submission against the registration sheet and confirm any required tool or AI disclosure.
 - [x] **Qiu:** Independently recompute the six-step paired statistics from the raw rollouts. [Audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
 - [x] **Zqqq:** Sync the six-step evidence status into both report drafts.
