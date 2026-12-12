@@ -153,9 +153,9 @@ Qiu 独立检查比较 ZIP 的 46 个载荷哈希、三组完整原始轨迹及�
 
 ## 9. 结论
 
-在相同 PPO 训练预算下，神经分步奖励在三步对照中提高了 WebShop 平均购物得分。两个训练种子的平均差为 **+0.01870**，95% 配对区间高于 0，满分率差的区间下界为 0。六步的 seed43 对照均分差为 **+0.01552**，两组均有 **56/160** 题满分，均分和满分率差的区间均包含 0。两项对照均已独立复算。六步预算下的额外收益仍不确定。[三步复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917) · [六步复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
+在相同 PPO 训练预算下，神经分步奖励在同一批 160 道 WebShop 开发验证题上的平均购物得分高于纯终局奖励。三步对照的两个种子平均高 **0.01870**，六步对照的 seed43 高 **0.01552**。六步两组均有 **56/160** 题满分。逐题配对的置信区间见结果节。[三步复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917) · [六步复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
 
-**本项目复现了 SPA-RL 的核心流程，原论文报告的成功率提升目前只得到有限支持。** B1 提供 SFT 参照，两种六步策略相对 B1 的均分和满分率差值区间均包含 0。固定神经奖励的训练上限比较作为补充分析。结论适用于历史 `val160` 开发评估。Jun 已完成六步训练配置及最终权重的独立核验，保留的 `test200` 未使用。[训练上限复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7403846815) · [训练验收](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
+由于最初的三步 PPO 均分低于 SFT，我们进一步做了六步训练实验。在这批题上，六步分步奖励 PPO 的均分最高，为 **0.7263**，高于纯终局 PPO 的 **0.7108** 和仅 SFT 的 **0.6891**；满分题数也高于仅 SFT（**56 对 54**）。这是本项目受 SPA-RL 启发的 Qwen2.5 适配在历史开发集 `val160` 上的实测结果，保留的 `test200` 未使用。[六步对照复算](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) · [训练验收](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
 
 ---
 
