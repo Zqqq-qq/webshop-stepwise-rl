@@ -10,15 +10,22 @@ import re
 
 
 CSS = """
+@font-face {
+  font-family: 'Report Han';
+  src: local('Arial Unicode MS'), local('Microsoft YaHei'), local('Noto Sans CJK SC');
+  unicode-range: U+4E00-9FFF;
+}
 @page { size: A4; margin: 18mm 16mm 19mm; }
 * { box-sizing: border-box; }
-body { margin: 0; color: #18283b; font: 9.6pt/1.43 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+body { margin: 0; color: #18283b; font: 9.6pt/1.43 'Report Han', 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
 h1,h2,h3,h4 { color: #173d69; line-height: 1.22; break-after: avoid; page-break-after: avoid; }
 h1 { font-size: 24pt; overflow-wrap: anywhere; }
 h2 { font-size: 14pt; margin: 16pt 0 7pt; }
 h3 { font-size: 11pt; margin: 12pt 0 6pt; }
 h4 { font-size: 10pt; margin: 10pt 0 5pt; }
 p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+.equation { text-align: center; font-size: 11pt; break-inside: avoid; }
+.prose { text-align: justify; text-align-last: start; hyphens: manual; }
 a { color: #185b9a; text-decoration: underline; overflow-wrap: anywhere; }
 code { font-family: Consolas, 'Noto Sans Mono', monospace; font-size: 8.3pt; overflow-wrap: anywhere; }
 pre { background: #f0f4f8; padding: 8pt; border-left: 2pt solid #416d9d; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
@@ -56,23 +63,30 @@ def build(markdown, revision, source_path):
         raise ValueError('Expected one leading report title')
     body = re.sub(r'(<p>(?:<em>)?Table \d+\..*?</p>)\s*(<table>.*?</table>)',
                   r'<div class="table-block">\1\2</div>', body, flags=re.S)
+    # Keep the front matter, captions, tables and bibliography independently aligned.
+    body = re.sub(r'(<h2>Abstract</h2>.*?)(?=<h2>Contribution Statement</h2>|<h2>References</h2>|\Z)',
+                  lambda m: re.sub(r'(?m)^<p>(?!<strong>r_)', '<p class="prose">', m[1]),
+                  body, flags=re.S)
+    body = body.replace('<p class="prose"><strong>r(', '<p class="equation"><strong>r(')
+    checked = len(re.findall(r'^- \[x\]', markdown, re.M))
+    unchecked = len(re.findall(r'^- \[ \]', markdown, re.M))
     digest = hashlib.sha256(markdown.encode()).hexdigest()
     base = 'https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/' + revision + '/reports/'
     cover = f"""<section class="cover">
       <p class="eyebrow">THE UNIVERSITY OF HONG KONG · COMP7608A · TEAM 32</p>
       <h1>{html.escape(title)}</h1>
       <p>Evidence-audited interactive agent study</p>
-      <p>Liu Yuxiao / Lin Haoxiang / Zhang Qing<br>Qiu Yaxuan / Gu Junwei</p>
-      <div class="badge"><strong>REVISED REVIEW PREVIEW · 6 December 2026</strong>
+      <p>Zhang Qing / Liu Yuxiao / Lin Haoxiang<br>Qiu Yaxuan / Gu Junwei</p>
+      <div class="badge"><strong>REVIEW PREVIEW</strong>
       <p>Prepared for visual review. Not an official-format submission or a Moodle submission receipt.
-      Remaining member sign-offs and course/tool-disclosure checks stay open.</p></div>
+      See the separate delivery checklist for submission status.</p></div>
       <div class="meta">Source: {html.escape(source_path)}<br>Baseline revision: {html.escape(revision)}<br>
       Manuscript SHA-256: {digest}</div>
     </section>"""
     return ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width, initial-scale=1">'
             '<base href="' + html.escape(base, quote=True) + '"><title>' + html.escape(title) +
-            '</title><style>' + CSS + '</style></head><body>' + cover + '<main>' + body + '</main></body></html>')
+            '</title><style>' + CSS + '</style></head><body>' + cover + f'<main data-checked="{checked}" data-unchecked="{unchecked}">' + body + '</main></body></html>')
 
 
 def main():

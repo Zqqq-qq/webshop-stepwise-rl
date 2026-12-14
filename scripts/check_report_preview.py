@@ -4,10 +4,13 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import unicodedata
 from urllib.parse import urljoin
 
 
 def normalize(text):
+    # PDF extraction may return compatibility forms such as the fi ligature.
+    text = unicodedata.normalize('NFKC', text)
     return re.sub(r'\s+', '', text).replace('\u00ad', '').replace('\u200b', '')
 
 

@@ -18,13 +18,16 @@ async function main() {
     await page.emulateMedia({ media: 'print' });
     const diagnostics = await page.evaluate(() => ({
       title: document.title,
+      expectedChecked: Number(document.querySelector('main').dataset.checked),
+      expectedUnchecked: Number(document.querySelector('main').dataset.unchecked),
       tables: document.querySelectorAll('table').length,
       captions: document.querySelectorAll('.table-block').length,
       links: document.querySelectorAll('a[href]').length,
       checked: [...document.querySelectorAll('li')].filter(x => x.textContent.startsWith('[x]')).length,
       unchecked: [...document.querySelectorAll('li')].filter(x => x.textContent.startsWith('[ ]')).length,
     }));
-    if (diagnostics.tables !== 10 || diagnostics.captions !== 8 || diagnostics.checked !== 3) {
+    if (diagnostics.tables !== 10 || diagnostics.captions !== 8 || diagnostics.checked !== diagnostics.expectedChecked ||
+        diagnostics.unchecked !== diagnostics.expectedUnchecked) {
       throw new Error('Unexpected manuscript structure: ' + JSON.stringify(diagnostics));
     }
     await page.pdf({

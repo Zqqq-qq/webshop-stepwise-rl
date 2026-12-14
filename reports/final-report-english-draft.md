@@ -1,14 +1,12 @@
 # Terminal and Stepwise Rewards for a Resource-Constrained WebShop Agent
 
-**COMP7608A — Team 32 — Final Report (English working draft, 6 December 2026)**
+**COMP7608A · Team 32 · Extended experimental record · 14 December 2026**
 
-**Team members (report author order):** Liu Yuxiao; Lin Haoxiang; Zhang Qing; Qiu Yaxuan; Gu Junwei.
-
-> **Draft status.** Qiu independently recomputed the matched six-step evaluation in Section 6.5 from archived rollouts. Jun independently verified both training configurations, the shared B1 adapter and zero-initialized critic, both final checkpoint identities, and the device-side reload records. The reserved `test200` split remains unused. [Statistical audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) · [Training acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
+[Current course report, with author names only](final-report.html) · [Delivery checklist](final-report-delivery-checklist-20261205.md)
 
 ## Abstract
 
-We study whether neural stepwise rewards improve mean WebShop shopping scores over terminal-only rewards under matched PPO training budgets. In this SPA-RL-inspired adaptation, we fine-tune Qwen2.5-1.5B-Instruct and use a frozen neural progress scorer to shape rewards with terminal correction. On the same 160 WebShop development tasks, stepwise rewards yielded higher mean shopping scores under both matched training caps: the gain over terminal-only rewards was **0.01870** under the three-action cap (two seeds) and **0.01552** under the six-action cap (seed 43). The initial three-action PPO runs scored below the SFT baseline, motivating a follow-up with six training actions per episode. In that evaluation, stepwise-reward PPO achieved the highest mean score (**0.7263**), ahead of terminal-only PPO (**0.7108**) and SFT alone (**0.6891**). It also achieved full reward on **56/160** tasks, compared with **54/160** for SFT. The reserved `test200` split remained unused.
+We compared PPO with learned stepwise rewards against terminal-only PPO on the same 160 WebShop development tasks. Both policies started from a supervised Qwen2.5-1.5B-Instruct checkpoint. At a three-action training cap, stepwise feedback raised mean return by 0.01870 across two seeds (95% task-paired CI [+0.00437, +0.03297]). At six actions, the gain was 0.01552 for seed 43 (95% CI [−0.02657, +0.05979]). Both six-action policies earned full reward on 56 tasks. The stepwise policy had the highest observed mean, but the six-action comparisons established no clear advantage over terminal-only PPO or supervised fine-tuning (SFT). These intervals capture variation across tasks conditional on the trained policies. They exclude uncertainty across training seeds.
 
 ## 1. Introduction
 
@@ -60,13 +58,15 @@ Every completed comparison uses the frozen task list in the same order. A paired
 
 ### 4.2 Terminal reward and rule-based potential
 
-The terminal-reward baseline gives the environment's completed task reward at the end of the episode and zero at earlier actions. In the earlier rule-based OP experiment, a lexical potential measures matches between selected options and the instruction. With beginning and terminal potential fixed to zero, and discount factor 1, the per-step reward is
+The terminal-reward baseline gives the environment's completed task reward at the end of the episode and zero at earlier actions. In the earlier rule-based OP experiment, a lexical potential measures matches between selected options and the instruction. Index actions by t = 1, …, T. Let eₜ denote the terminal-only reward at action t and Ψₜ the lexical potential after that action. We set γ = 1 and both endpoint potentials to zero.
 
-**r_OP(t) = r_terminal(t) + Phi(s_(t+1)) − Phi(s_t).**
+**r(OP, t) = eₜ + γΨₜ − Ψₜ₋₁,     Ψ₀ = Ψ(T) = 0.**
 
 Summing over a complete episode telescopes the potential differences. This changes where feedback occurs, not the episode's total terminal return. The rule does not guarantee that lexical matches identify the right SKU, and the early OP study is not the neural PPO study.
 
 ### 4.3 Learned progress scorer and causal inputs
+
+The scorer used in PPO was trained on 501 fit trajectories for 126 AdamW updates, accumulating up to eight trajectories per update. Initial learning rates were 0.0002 for rank-8 LoRA and 0.00002 for the linear head, both with cosine decay. We minimized mean squared error across assistant turns against each trajectory’s terminal return. The frozen scorer reads the final hidden state at each assistant end-of-message token on the B1-adapted Qwen backbone. Its manifest SHA-256 is `826f9cce3a51365ec6bf02fb10574ca4990010a8927e9082b5a0383fd028b01c`. Section 6.3 compares this scorer with the expanded candidates. [Checkpoint record](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/59#issuecomment-7190268995)
 
 Our Arm 4 scorer is supervised to predict a trajectory's terminal environment outcome using only the interaction prefix available at that point. At a product click, item information used in the scorer is taken from the *preceding* search page rather than from a future page. This causal restriction is essential: a score that uses information shown only after the action would not be a legitimate online training signal.
 
@@ -74,9 +74,9 @@ The historical direct-difference variant used successive predictions **V_t − V
 
 The final PPO neural reward, named **neural-terminal-potential-v1**, is
 
-**r_neural(t) = r_terminal(t) + Phi_t − Phi_(t−1),**
+**r(neural, t) = eₜ + γΦₜ − Φₜ₋₁,     Φ₀ = Φ(T) = 0,**
 
-where intermediate Phi values use causal-prefix scorer predictions, but **both the initial and post-termination potentials are zero**. With gamma = 1, the summed learning reward equals the real environment terminal return, although its intermediate timing and estimated suffix returns vary. Terminal closure also applies to purchase, action-budget expiration, and the explicitly handled context-limit termination with actions. This reward contract was separately tested on actual GPU training updates; engineering correctness does not imply better shopping behavior. See [PR #69](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/69) and [PR #71](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/71).
+where intermediate Φ values use causal-prefix scorer predictions, but **both the initial and post-termination potentials are zero**. With gamma = 1, the summed learning reward equals the real environment terminal return, although its intermediate timing and estimated suffix returns vary. Terminal closure also applies to purchase, action-budget expiration, and the explicitly handled context-limit termination with actions. This reward contract was separately tested on actual GPU training updates; engineering correctness does not imply better shopping behavior. See [PR #69](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/69) and [PR #71](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/71).
 
 ### 4.4 PPO optimization
 
@@ -254,9 +254,7 @@ The cases were **selected from a diagnostic cohort**, not randomly sampled to es
 
 ## 9. Conclusion
 
-Under matched PPO training budgets on WebShop, neural stepwise rewards yielded higher mean shopping scores than terminal-only rewards on the same 160 development tasks. The mean-score gain was **0.01870** under the three-action cap across two seeds and **0.01552** under the six-action cap for seed 43. At six actions, the two PPO arms each achieved **56/160** full successes. The Results section reports the task-paired confidence intervals for these comparisons. [Three-step statistical audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917) · [Six-step statistical audit](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211)
-
-The initial three-action PPO runs scored below the SFT baseline, motivating the six-action follow-up. In that evaluation, stepwise-reward PPO scored **0.7263**, ahead of terminal-only PPO (**0.7108**) and SFT alone (**0.6891**). It also achieved full reward on **56** tasks, compared with **54** for SFT alone. These results describe our SPA-RL-inspired Qwen2.5 adaptation on the historical `val160` development set. The reserved `test200` split remained unused. [Six-step reward comparison](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211) · [Training acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
+Our Qwen-based adaptation of SPA-RL improved mean WebShop return under the three-action cap by 0.01870 (95% task-paired CI [+0.00437, +0.03297]). The full-success interval reached zero. At six actions, learned stepwise rewards yielded a mean of 0.72629 versus 0.71077 for terminal-only PPO, a difference of 0.01552 (95% CI [−0.02657, +0.05979]). Both policies earned full reward on 56 of 160 tasks. SFT alone averaged 0.68905, and the stepwise policy’s mean gain over SFT was 0.03724 (95% CI [−0.00636, +0.08219]). These results leave both six-action advantages uncertain. Additional training seeds and fresh evaluation tasks would help determine whether the gains persist.
 
 ## Contribution Statement
 
@@ -333,14 +331,3 @@ python scripts/audit_ppo70_six_step_results.py --archive PATH_TO_PR70_SIX_VS_THR
 ```
 
 The evaluation owner recorded an **RTX 5060 Ti**, PyTorch **2.8.0+cu128** and the common FP32, greedy, at-most-10-action evaluation configuration; the training-horizon evaluation used 2,468.75 s of recorded runtime and a 7,670 MiB reserved-memory peak for the six-step neural policy. The new six-step terminal-only validation recorded 2,685.98 s and 9,238 MiB reserved-memory peak. These are **observed runs, not universal resource requirements or expected runtimes**. For actual end-to-end GPU model inference, consult the pinned evaluation commands, environment assets and setup in the respective verified handoff packages; the two scripts above only audit archived outputs.
-
-### C. Items required before converting this draft into a final submission
-
-- [x] Audit the seed 43 horizon comparison and document the historical three-step baseline reuse after 68 exact replays in Section 6.6.
-- [x] Recompute the matched six-step reward comparison from archived rollouts and cite the independent evidence in Section 6.5.
-- [x] Record Jun's verification of the matched training configuration, shared B1 and critic initialization, final checkpoints, and reload records. [Acceptance](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820)
-- [ ] Recheck all table values, source and checkpoint hashes against the final archived originals after any new PR commits.
-- [ ] Open the official Moodle **Project_Final_Report** submission area and verify the confirmed Moodle-listed deadline (**15 December 2026, 11:59 PM**), Moodle timezone, accepted file type, word/page limit, required language, citation style and AI/tool disclosure requirements. [Team record of course announcement](https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184).
-- [x] Record each member's confirmed name, GitHub account, and contribution statement.
-- [ ] Review Introduction, Related Work, and bibliography for appropriate attribution and course-specific expectations.
-- [ ] Export and inspect the required official format, and retain submission confirmation. No submission is claimed here.
