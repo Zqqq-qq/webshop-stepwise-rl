@@ -1,0 +1,1113 @@
+%PDF-1.4
+%REVIEW
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R] /Count 16 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 1300 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.1 0.24 0.42 rg 0.00 820.89 595.28 21.00 re f
+0.12 0.39 0.65 rg 0.00 0.00 595.28 9.00 re f
+0.14 0.32 0.52 rg BT /F2 10 Tf 1 0 0 1 52.00 710.00 Tm (THE UNIVERSITY OF HONG KONG / TEAM 32) Tj ET
+0.12 0.39 0.65 rg 52.00 684.00 68.00 3.00 re f
+0.1 0.18 0.31 rg BT /F2 24 Tf 1 0 0 1 52.00 632.00 Tm (Terminal and Stepwise Rewards for a) Tj ET
+0.1 0.18 0.31 rg BT /F2 24 Tf 1 0 0 1 52.00 598.00 Tm (Resource-Constrained WebShop Agent) Tj ET
+0.35 0.4 0.47 rg BT /F1 12 Tf 1 0 0 1 52.00 544.00 Tm (Evidence-audited interactive agent study) Tj ET
+0.18 0.23 0.3 rg BT /F2 12 Tf 1 0 0 1 52.00 405.00 Tm (COMP7608A | Team 32) Tj ET
+0.18 0.23 0.3 rg BT /F1 10 Tf 1 0 0 1 52.00 374.00 Tm (Liu Yuxiao / Lin Haoxiang / Zhang Qing) Tj ET
+0.18 0.23 0.3 rg BT /F1 10 Tf 1 0 0 1 52.00 353.00 Tm (Qiu Yaxuan / Gu Junwei) Tj ET
+0.93 0.95 0.98 rg 52.00 237.00 491.28 87.00 re f
+0.13 0.39 0.66 rg BT /F2 9 Tf 1 0 0 1 69.00 295.00 Tm (REVIEW PREVIEW) Tj ET
+0.18 0.23 0.3 rg BT /F1 10 Tf 1 0 0 1 69.00 271.00 Tm (English manuscript | 6 December 2026) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.5 Tf 1 0 0 1 69.00 251.00 Tm (Not approved for Moodle submission; member sign-off pending.) Tj ET
+0.35 0.4 0.45 rg BT /F1 8 Tf 1 0 0 1 52.00 104.00 Tm (Source: reports/final-report-english-draft.md) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 6472 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.11 0.21 0.35 rg BT /F2 17 Tf 1 0 0 1 52.00 742.89 Tm (Terminal and Stepwise Rewards for a Resource-Constrained WebShop Agent) Tj ET
+0.12 0.4 0.67 rg 52.00 718.89 35.00 2.00 re f
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 712.89 Tm (COMP7608A - Team 32 - Final Report \(English working draft, 6 December 2026\)) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 691.29 Tm (Registered members \(order and spelling subject to final confirmation\): Liu Yuxiao; Lin Haoxiang; Zhang) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 677.69 Tm (Qing; Qiu Yaxuan; Gu Junwei.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 656.09 Tm (> Draft status. Qiu independently recomputed the matched six-step evaluation in Section 6.5 from) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 642.49 Tm (archived rollouts. Jun independently verified both training configurations, the shared B1 adapter and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 628.89 Tm (zero-initialized critic, both final checkpoint identities, and the device-side reload records. The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 615.29 Tm (reserved test200 split remains unused. Statistical audit ? Training acceptance) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 577.69 Tm (Abstract) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 558.19 Tm (We ask whether neural stepwise rewards improve mean WebShop shopping scores over terminal-only rewards) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 544.59 Tm (under matched PPO training budgets. In this SPA-RL-inspired adaptation, we fine-tune) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 530.99 Tm (Qwen2.5-1.5B-Instruct, train a separate neural progress scorer, and use the frozen scorer to shape) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 517.39 Tm (rewards with terminal correction. We evaluate both reward arms on the same historical val160) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 503.79 Tm (development tasks. Under a matched three-action training cap, neural shaping raises mean environment) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 490.19 Tm (return by 0.01870 across two training seeds \(95% task-paired interval [+0.00437, +0.03297]\). The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 476.59 Tm (full-success rate difference is +2.81 percentage points \(95% interval [0, +5.94]\). Under a matched) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 462.99 Tm (six-action cap for seed 43, the neural and terminal-only arms average 0.72629 and 0.71077, a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 449.39 Tm (difference of +0.01552 \(95% task-paired interval [-0.02657, +0.05979]\). Each achieves 56/160 full) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 435.79 Tm (successes, with a full-success difference interval of [-7.5, +7.5] percentage points. Independent) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 422.19 Tm (recomputation confirms both sets of estimates. The reserved test200 split remains unused. The evidence) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 408.59 Tm (supports a mean-score gain at three actions. At six actions the estimated gain remains uncertain, and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 394.99 Tm (the development results provide limited support for the success-rate improvement reported by SPA-RL.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 357.39 Tm (1. Introduction) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 337.89 Tm (Interactive language agents must act under a sequence of partially informative observations rather) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 324.29 Tm (than answer a single static question. In WebShop, an instruction might specify a product category,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 310.69 Tm (color, clothing fit, variant size, and price limit. The agent searches, follows result links,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 297.09 Tm (optionally configures variants, and purchases. A valid action sequence may end in a purchase while) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 283.49 Tm (achieving only partial task reward. Consequently, a binary description such as "the agent bought) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 269.89 Tm (something" misses important aspects of instruction satisfaction [1].) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 248.29 Tm (Delayed terminal feedback creates a credit-assignment problem for reinforcement learning: an) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 234.69 Tm (unsuccessful final purchase does not identify which earlier search or attribute-selection choice was) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 221.09 Tm (responsible. SPA-RL investigates stepwise progress attribution to distribute evidence about task) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 207.49 Tm (completion over agent actions [2]. However, the quality of learned progress signals, their causal) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 193.89 Tm (availability at the moment an action is chosen, and their effect on actual policy behavior require) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 180.29 Tm (separate validation. More reward signals do not necessarily produce more correct purchases.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 158.69 Tm (The primary research question is whether a frozen neural stepwise reward yields a higher mean WebShop) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 145.09 Tm (environment return than terminal-only feedback when the two arms use matched PPO training budgets. We) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 131.49 Tm (report full-reward success as a complementary outcome. The SFT policy B1 is the shared starting point) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 117.89 Tm (and an auxiliary baseline. Independent scorer checks help characterize the reward signal.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 1 / 15) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 5806 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (The proposal examined a fixed, rule-based potential under a shared training schedule. The main) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (experiments extend the reward comparison to a learned potential under separate three-action and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (six-action caps. An additional seed 43 analysis holds the neural reward fixed and varies the training) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (cap. All policy comparisons use the frozen val160 development set. [Proposal]\(proposal-submission.md\)) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (? Three-step comparison ? Six-step comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 688.89 Tm (This study is a SPA-RL-inspired reproduction and adaptation on WebShop. It implements supervised) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 675.29 Tm (fine-tuning, neural progress-model training, PPO with stepwise feedback, and paired evaluation on a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 661.69 Tm (shared task list. We archive task mappings, checkpoint identities, reward definitions, and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 648.09 Tm (trajectories to support independent checks.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 610.49 Tm (2. Related Work) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 590.99 Tm (WebShop and grounded web interaction. WebShop is a simulated shopping environment with realistic) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 577.39 Tm (product text, instruction following, search, navigation, variant selection, and purchasing [1]. Its) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 563.79 Tm (automatically computable task reward creates a convenient setting for studying multi-action agents,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 550.19 Tm (but observations and the terminal reward require careful interpretation. In particular, a high match) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 536.59 Tm (score on a product page is not interchangeable with the outcome of a completed purchase.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 514.99 Tm (Stepwise progress attribution. SPA-RL primarily uses Llama-3.2-3B-Instruct and combines learned) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 501.39 Tm (stepwise contributions with feedback on action executability. Our adaptation uses) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 487.79 Tm (Qwen2.5-1.5B-Instruct and a frozen neural scorer of causal interaction prefixes. PPO receives a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 474.19 Tm (potential difference at each action and a terminal correction that anchors cumulative reward to the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 460.59 Tm (environment outcome. SPA-RL, Sections 3 and 4) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 438.99 Tm (Potential-based reward shaping. Potential differences can redistribute learning signals without) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 425.39 Tm (changing the total episode return under the relevant endpoint and discount assumptions [3]. The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 411.79 Tm (rule-based and neural potential variants in this project both explicitly specify terminal closure.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 398.19 Tm (This mathematical property alone does not guarantee improved policy learning with a finite horizon,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 384.59 Tm (imperfect estimates, or limited optimization.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 362.99 Tm (Parameter-efficient models and PPO. Low-rank adaptation and QLoRA make adaptation of language models) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 349.39 Tm (feasible under tight GPU memory [4, 5]. We use the Qwen2.5-1.5B-Instruct model family [6] and a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 335.79 Tm (versioned SFT adapter as the shared policy starting point. Subsequent policy optimization uses a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 322.19 Tm (clipped PPO objective [7] over tokens in generated agent replies, rather than optimizing copied) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 308.59 Tm (demonstrations as if they were fresh reinforcement-learning trajectories.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 270.99 Tm (3. Tasks, Data, and Evaluation Definitions) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 238.49 Tm (3.1 Environment and input audit) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 221.19 Tm (An episode begins with a natural-language WebShop instruction. Each agent response yields one action) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 207.59 Tm (such as search[query] or click[element], and the environment supplies the next text observation.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 193.99 Tm (Termination may occur after purchasing or reaching an action limit. Action validity \(grounding\),) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 180.39 Tm (product choice, option selection, and purchase quality are related but distinct properties.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 2 / 15) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 6728 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (The supplied expert-dialogue material contained 1,624 records. The original planned instruction-aware) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (organization reported 1,451 training dialogues, 160 validation dialogues, and 13 exclusions. The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (1,451-task historical collection plan must not be confused with the actual later archive: only 911) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (trajectories from that planned collection were present in the audited archive. After filtering and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (rebuilding causal prefixes with the fixed tokenizer and instruction mapping, the PRM expansion corpus) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 696.89 Tm (contained 693 trajectories and 3,656 scoreable prefixes; 213 recovered examples had previously been) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 683.29 Tm (excluded because full trajectories exceeded the context limit. These counts refer to different) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 669.69 Tm (processing stages and are not interchangeable. See the audited expansion protocol.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 648.09 Tm (We preserve a frozen val160 list for development comparisons, with task-list SHA-256) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 634.49 Tm (45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36 and environment goal fingerprint) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 620.89 Tm (e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8. The reserved test200 list is not) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 607.29 Tm (accessed. Historical validation use and possible SFT exposure remain limitations; we do not call) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 593.69 Tm (val160 an untouched final test.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 559.09 Tm (3.2 Outcome definitions) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 541.79 Tm (A completed purchase is not sufficient for full success. We define full-reward success as an episode) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 528.19 Tm (that terminates in purchase with final purchase reward at least 1 - 10^-6. The full-reward success) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 514.59 Tm (rate divides this count by all evaluated tasks, including purchases with partial credit and failures) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 500.99 Tm (to purchase.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 479.39 Tm (The environment terminal return is the purchase reward if a purchase completes and zero otherwise.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 465.79 Tm (This avoids incorrectly crediting a high product-page match score as task success when the agent never) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 452.19 Tm (purchases. Mean environment terminal return across all evaluated tasks is the primary policy outcome) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 438.59 Tm (for the reward comparison. Full-reward success rate measures complete task satisfaction. We) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 424.99 Tm (additionally retain purchase counts, executed action turns, error/grounding information, and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 411.39 Tm (model/environment provenance.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 389.79 Tm (Every completed comparison uses the frozen task list in the same order. A paired difference is defined) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 376.19 Tm (on each task, not between independently sampled sets of 160 outcomes.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 338.59 Tm (4. Methods) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 306.09 Tm (4.1 Base model and supervised adaptation) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 288.79 Tm (B0 is Qwen2.5-1.5B-Instruct, frozen at revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306. B1 adds the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 275.19 Tm (SFT adapter saved at update 656; the adapter weight-file SHA-256 is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 261.59 Tm (c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c. The performed SFT run used 4-bit) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 247.99 Tm (QLoRA with the quantized base frozen and trainable rank-8 LoRA modules on q_proj and v_proj \(alpha) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 234.39 Tm (16\). It trained on 5,241 assistant-response examples from expert shopping trajectories with sequence) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 220.79 Tm (length 2,048, device batch size 1, gradient accumulation 8, learning rate 2 x 10^-4, and seed 42. It) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 207.19 Tm (resumed from update 600, reached update 656 after the documented accumulation fix, and yielded) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 193.59 Tm (validation token loss 0.4003 over 605 examples. SFT applied causal language modeling loss to expert) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 179.99 Tm (assistant-response tokens, with prompt and padding tokens masked. Shopping success was measured) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 166.39 Tm (separately in the environment. The performed SFT procedure and weights are recorded in PR #18.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 144.79 Tm (Precision must be distinguished: 4-bit describes SFT training. The frozen development rollout) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 131.19 Tm (evaluations and subsequent PRM/PPO experiment use non-quantized FP32 execution. The two full-pool PPO) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 117.59 Tm (reward arms and the six-step training run start independently from the same B1 adapter and a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 103.99 Tm (zero-initialized critic. B0 and B1 provide the base-model and SFT baselines, respectively.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 3 / 15) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 6051 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 751.89 Tm (4.2 Terminal reward and rule-based potential) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 734.59 Tm (The terminal-reward baseline gives the environment's completed task reward at the end of the episode) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 720.99 Tm (and zero at earlier actions. In the earlier rule-based OP experiment, a lexical potential measures) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 707.39 Tm (matches between selected options and the instruction. With beginning and terminal potential fixed to) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 693.79 Tm (zero, and discount factor 1, the per-step reward is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 672.19 Tm (r_OP\(t\) = r_terminal\(t\) + Phi\(s_\(t+1\)\) - Phi\(s_t\).) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 650.59 Tm (Summing over a complete episode telescopes the potential differences. This changes where feedback) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 636.99 Tm (occurs, not the episode's total terminal return. The rule does not guarantee that lexical matches) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 623.39 Tm (identify the right SKU, and the early OP study is not the neural PPO study.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 588.79 Tm (4.3 Learned progress scorer and causal inputs) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 571.49 Tm (Our Arm 4 scorer is supervised to predict a trajectory's terminal environment outcome using only the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 557.89 Tm (interaction prefix available at that point. At a product click, item information used in the scorer is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 544.29 Tm (taken from the preceding search page rather than from a future page. This causal restriction is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 530.69 Tm (essential: a score that uses information shown only after the action would not be a legitimate online) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 517.09 Tm (training signal.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 495.49 Tm (The historical direct-difference variant used successive predictions V_t - V_\(t-1\) as intermediate) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 481.89 Tm (rewards. Because these differences telescope to the final prediction, they need not match the real) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 468.29 Tm (terminal return. Engineering checks found unsuccessful trajectories with positive accumulated) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 454.69 Tm (predicted reward; this motivated a versioned terminal-closed reward formulation and separate) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 441.09 Tm (independent scorer evaluation.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 419.49 Tm (The final PPO neural reward, named neural-terminal-potential-v1, is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 397.89 Tm (r_neural\(t\) = r_terminal\(t\) + Phi_t - Phi_\(t-1\),) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 376.29 Tm (where intermediate Phi values use causal-prefix scorer predictions, but both the initial and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 362.69 Tm (post-termination potentials are zero. With gamma = 1, the summed learning reward equals the real) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 349.09 Tm (environment terminal return, although its intermediate timing and estimated suffix returns vary.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 335.49 Tm (Terminal closure also applies to purchase, action-budget expiration, and the explicitly handled) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 321.89 Tm (context-limit termination with actions. This reward contract was separately tested on actual GPU) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 308.29 Tm (training updates; engineering correctness does not imply better shopping behavior. See PR #69 and PR) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 294.69 Tm (#71.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 260.09 Tm (4.4 PPO optimization) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 242.79 Tm (Each reward arm samples its own trajectories from the current policy. Generated agent-response tokens) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 229.19 Tm (provide the action log probabilities; prompt/context tokens are not directly optimized as actions. A) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 215.59 Tm (value estimator supplies critic predictions for advantage computation, and PPO updates actor and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 201.99 Tm (critic using frozen rollout targets. The full-pool experiment uses the documented clipped policy) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 188.39 Tm (objective, a zero-initialized critic, AdamW learning rate 1 x 10^-5, clipping parameter 0.2,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 174.79 Tm (value-loss weight 0.5, gradient clipping 1.0, gamma = lambda = 1, and the frozen reward-specific) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 161.19 Tm (settings. As in the implemented run, a full comparison requires matching frozen task schedules and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 147.59 Tm (starting policy identities, not just a shared name such as PPO.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 109.99 Tm (5. Experimental Design) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 4 / 15) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 6271 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 751.89 Tm (5.1 Common inference protocol) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 734.59 Tm (All policy endpoints use one greedy FP32 evaluation per task on frozen val160, with at most 10) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 720.99 Tm (interaction actions, at most 128 new tokens per action, and 2,048-token context. Run metadata include) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 707.39 Tm (configuration and adapter hashes, selected IDs, source identity, and the environment goal fingerprint.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 693.79 Tm (A run is accepted only when every selected task is accounted for exactly once. A failure to purchase) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 680.19 Tm (remains in the denominator. Evaluation action limits must not be confused with the smaller limits) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 666.59 Tm (during PPO training.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 631.99 Tm (5.2 Early rule-based comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 614.69 Tm (The early TG-versus-OP study used four short PPO training chains, each with four updates and a total) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 601.09 Tm (of 16 training episodes; across seeds 42/43 and the two arms this is 16 updates / 64 training) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 587.49 Tm (episodes. Both arms started from a common SFT policy within each matched pair. This small-budget) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 573.89 Tm (experiment tests a fixed lexical shaping reward rather than the later learned scorer. Six policies) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 560.29 Tm (including B0 and B1 were evaluated on the same 160 tasks. The independent task-paired comparisons used) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 546.69 Tm (10,000 bootstrap resamples.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 512.09 Tm (5.3 Independent scorer assessment) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 494.79 Tm (The scorer experiment compares a frozen older Arm 4 checkpoint with one-pass and two-pass expansion) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 481.19 Tm (checkpoints. The 174-update two-pass checkpoint was preregistered as the primary expansion candidate;) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 467.59 Tm (the 87-update checkpoint was a stage diagnostic. The independent dev64 collection includes 64 natural) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 453.99 Tm (task traces and 64 same-page product-selection pairs; 36 pairs have distinct environment outcomes and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 440.39 Tm (28 tie. Only the 36 non-tied pairs contribute to directional choice accuracy. Natural-trajectory) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 426.79 Tm (prediction MSE and paired-branch prediction MSE are kept separate.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 405.19 Tm (A separate pre-click page audit found that only 13 of 36 non-tied pairs had enough visible evidence) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 391.59 Tm (for a comparative preference; 23 were undetermined. Because the auditor had already seen aggregate) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 377.99 Tm (metrics, this was not a fully blind annotation. The scorer assessments concern prediction quality; no) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 364.39 Tm (observed scorer improvement should be presumed to translate into PPO gains.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 329.79 Tm (5.4 Matched three-step reward comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 312.49 Tm (The three-step PPO comparison has two reward arms \(terminal and frozen-Arm-4 neural terminal-closed) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 298.89 Tm (potential\) and two training seeds \(42, 43\). Each policy starts independently from the identical B1) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 285.29 Tm (adapter and initial critic. Every arm/seed covers the full frozen pool of 522 unique training tasks in) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 271.69 Tm (131 optimizer updates, with four tasks per batch except the two-task final batch. This totals 524) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 258.09 Tm (updates and 2,088 task episodes across four independent chains. Each training episode allows three) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 244.49 Tm (actions, each with up to 96 generated tokens, and 2,048-token context.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 222.89 Tm (For the paired uncertainty analysis, compute the neural-minus-terminal difference for each seed and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 209.29 Tm (task, average the two seed-specific differences within each task, then bootstrap the 160 task clusters) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 195.69 Tm (using 2,000 samples with NumPy default_rng\(42\) and percentile intervals. This does not treat two seed) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 182.09 Tm (observations of the same task as independent experimental units. The evaluated checkpoints are the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 168.49 Tm (final ones, not validation-selected intermediates. The 800 archived policy-task rollout rows and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 154.89 Tm (model/configuration identities were independently audited by Qiu; see the validation report.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 120.29 Tm (5.5 Matched six-step reward comparison) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 5 / 15) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 8418 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (The execution team reports a matched seed 43 six-step reward comparison with a common B1 policy and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (initial critic, frozen 522-task order, 131 updates, and six-action training cap. The final policies) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (use the shared ten-action evaluation cap on val160. Qiu verified the evaluation task order, saved) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (configuration and rollout identities. Jun independently verified both training configurations, the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (shared B1 adapter and zero-initialized critic, both final checkpoint identities, and the device-side) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 696.89 Tm (reload records. Execution handoff ? Evaluation audit ? Training acceptance) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 662.29 Tm (5.6 Supplementary training-horizon comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 644.99 Tm (A supplementary seed43 neural-potential policy was trained with max_steps = 6, holding the initial) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 631.39 Tm (actor and critic, batch/task schedule, 131-update budget, reward contract, and other listed training) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 617.79 Tm (settings fixed relative to the three-step chain. The extra training finished 131/131 updates and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 604.19 Tm (covered 522 tasks, with independent checkpoint reload recorded on 3 December. The training run) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 590.59 Tm (generated 2,144 agent action turns and 120,981 tokens, compared with 1,565 action turns and 91,707) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 576.99 Tm (tokens for the three-step training run. These are training costs, not evaluation costs.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 555.39 Tm (The Windows RTX 4060 Laptop passed only a CUDA self-test; no four-task FP32 model smoke test ran there) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 541.79 Tm (because its WebShop environment and pinned base-model snapshot were unavailable. The execution owner) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 528.19 Tm (used the RTX 5060 Ti for the six-step checkpoint's full val160 evaluation. After replaying the first) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 514.59 Tm (68 three-step tasks with exactly matching observations, responses, actions and outcomes, the remaining) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 500.99 Tm (repeat evaluation was stopped and the historical complete 160-task three-step original was reused.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 487.39 Tm (This is not a fresh complete rerun of both policies. The recorded task order, environment) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 473.79 Tm (health/fingerprint, rollout source, FP32 dtype and PyTorch version agree; evaluation configs differ) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 460.19 Tm (only in adapter path and SHA. Both use greedy decoding, at most ten actions and 128 new tokens per) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 446.59 Tm (action, context 2048. Independent saved-output checks passed; the auditor did not rerun GPU inference.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 432.99 Tm (Raw evidence; independent audit.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 395.39 Tm (6. Results) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 362.89 Tm (6.1 Base and early rule-based PPO development results) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 345.59 Tm (Table 1. Base/SFT and early rule-based PPO performance on the frozen 160-task development set.) Tj ET
+0.88 0.92 0.97 rg 52.00 297.79 491.28 31.20 re f
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 57.00 311.99 Tm (Policy) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 311.99 Tm (Full-reward) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 301.39 Tm (purchases / 160) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 268.25 311.99 Tm (Success rate) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 356.68 311.99 Tm (Completed purchases) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 450.02 311.99 Tm (Mean environment return) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 294.79 m 543.28 294.79 l S
+0.98 0.985 0.993 rg 52.00 277.19 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 280.79 Tm (B0 \(base\)) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 280.79 Tm (15) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 280.79 Tm (9.375%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 280.79 Tm (50) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 280.79 Tm (0.1920) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 274.19 m 543.28 274.19 l S
+0.98 0.985 0.993 rg 52.00 256.59 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 260.19 Tm (B1 \(SFT\)) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 260.19 Tm (54) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 260.19 Tm (33.750%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 260.19 Tm (156) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 260.19 Tm (0.6891) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 253.59 m 543.28 253.59 l S
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 239.59 Tm (TG, seed 42) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 239.59 Tm (51) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 239.59 Tm (31.875%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 239.59 Tm (155) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 239.59 Tm (0.6826) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 232.99 m 543.28 232.99 l S
+0.98 0.985 0.993 rg 52.00 215.39 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 218.99 Tm (OP, seed 42) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 218.99 Tm (52) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 218.99 Tm (32.500%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 218.99 Tm (155) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 218.99 Tm (0.6847) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 212.39 m 543.28 212.39 l S
+0.98 0.985 0.993 rg 52.00 194.79 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 198.39 Tm (TG, seed 43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 198.39 Tm (53) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 198.39 Tm (33.125%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 198.39 Tm (152) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 198.39 Tm (0.6729) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 191.79 m 543.28 191.79 l S
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 177.79 Tm (OP, seed 43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 177.79 Tm (53) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 177.79 Tm (33.125%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 177.79 Tm (151) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 177.79 Tm (0.6687) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 171.19 m 543.28 171.19 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 158.19 Tm (SFT B1 exceeds B0 by 24.375 percentage points in full-reward success \(paired 95% interval [17.5,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 144.59 Tm (31.875] pp\). Relative to TG, OP improves success by only 0.625 pp for seed42 \(interval [0, 1.875] pp\)) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 130.99 Tm (and 0 pp for seed43 \(interval [-1.875, 1.875] pp\). Neither short-budget comparison establishes a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 117.39 Tm (stable rule-shaping gain. These results belong to the earlier experiment and must not be pooled with) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 103.79 Tm (the full-pool neural PPO table. Evidence and independent checks: PR #41 and PR #65 initial audit.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 6 / 15) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 7928 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 751.89 Tm (6.2 Historic scorer checks and engineering validation) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 734.59 Tm (An earlier independent scorer comparison found directional agreement in 17/31 scored product-choice) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 720.99 Tm (pairs for the previous stage126 checkpoint versus 22/31 for historical Arm 4; the paired directional) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 707.39 Tm (difference was +16.1 pp, with interval [-6.5, 38.7] pp. In a 24-pair subset with pre-click evidence,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 693.79 Tm (directional agreement increased from 14/24 to 21/24. On 48 common pairs, trajectory-level MSE declined) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 680.19 Tm (from 0.11114 to 0.09437. These are historic scorer comparisons, not results for the newly expanded) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 666.59 Tm (693-trajectory scorer.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 644.99 Tm (A separate six-action engineering run completed one neural PPO update, actor/critic parameter changes,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 631.39 Tm (and reload checks. However, two non-purchase trajectories \(task IDs 6285 and 89\) with environment) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 617.79 Tm (return zero received +0.35730 and +0.76534 cumulative scores under the earlier direct-difference) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 604.19 Tm (neural reward. This exposed a reward-alignment hazard: apparent progress could remain positive even) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 590.59 Tm (without completion. A later terminal-closed engineering check confirmed that the learning-return sum) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 576.99 Tm (for the non-purchase example 6285 was zero. The experiments prove implementation behavior, not an) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 563.39 Tm (agent-performance advantage. Evidence: PR #59, PR #61, PR #69.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 528.79 Tm (6.3 Expanded scorer: independent dev64) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 511.49 Tm (Table 2. Independent dev64 comparison of the frozen Arm 4 scorer and expanded checkpoints.) Tj ET
+0.88 0.92 0.97 rg 52.00 462.69 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 477.39 Tm (Scorer checkpoint) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 224.04 477.39 Tm (Correct direction / 36) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 224.04 466.29 Tm (non-tied pairs) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 322.29 477.39 Tm (MSE, 64 paired traces ?) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 430.37 477.39 Tm (MSE, 64 natural traces ?) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 459.69 m 543.28 459.69 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 445.19 Tm (Previous Arm 4) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 445.19 Tm (30/36) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 322.29 445.19 Tm (0.085583) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 430.37 445.19 Tm (0.065287) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 438.59 m 543.28 438.59 l S
+0.98 0.985 0.993 rg 52.00 420.49 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 424.09 Tm (Expansion, one pass) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 424.09 Tm (19/36) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 322.29 424.09 Tm (0.099910) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 430.37 424.09 Tm (0.077297) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 417.49 m 543.28 417.49 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 402.99 Tm (Expansion, two passes \(preregistered) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 391.89 Tm (primary\)) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 402.99 Tm (23/36) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 322.29 402.99 Tm (0.094630) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 430.37 402.99 Tm (0.084427) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 385.29 m 543.28 385.29 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 372.29 Tm (The two-pass expansion minus the previous model gives a -19.44 pp directional-accuracy difference) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 358.69 Tm (\(paired 95% interval [-38.89, 0] pp\) and +0.009047 paired-trace MSE difference \(interval [-0.002088,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 345.09 Tm (+0.020124]\). The point estimates are worse, but the intervals touch or span zero. Mean signed) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 331.49 Tm (click-score separation in the correct direction also fell from +0.09580 to +0.00231. It was therefore) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 317.89 Tm (not justified to replace the previously frozen Arm 4 with the expanded scorer.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 296.29 Tm (Follow-up controlled experiments varied the encoding of 480 shared tasks and expansion to 693 tasks) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 282.69 Tm (under matched update budgets. Their revealed dev64 results are diagnostic, not a fresh generalization) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 269.09 Tm (test, and do not by themselves establish which change caused the scorer's deterioration. The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 255.49 Tm (independently reproduced saved-output and annotation evidence is in PR #63 acceptance; controlled) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 241.89 Tm (experiments are documented under PR #68.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 207.29 Tm (6.4 Matched three-step reward comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 189.99 Tm (The independently audited evaluation package includes five policies x 160 tasks = 800 original) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 176.39 Tm (rollouts. These outcomes were recomputed from saved JSONL under the frozen evaluation configuration;) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 162.79 Tm (the auditor did not personally re-run GPU inference.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 141.19 Tm (Table 3. Matched three-step PPO reward experiments and the shared SFT baseline.) Tj ET
+0.88 0.92 0.97 rg 52.00 93.39 491.28 31.20 re f
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 57.00 107.59 Tm (Policy) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 107.59 Tm (Full-reward) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 96.99 Tm (purchases / 160) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 268.25 107.59 Tm (Success rate) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 356.68 107.59 Tm (Mean environment) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 356.68 96.99 Tm (return) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 450.02 107.59 Tm (Generated action turns) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 90.39 m 543.28 90.39 l S
+0.98 0.985 0.993 rg 52.00 72.79 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 76.39 Tm (B1 \(shared SFT start\)) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 76.39 Tm (54) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 76.39 Tm (33.750%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 76.39 Tm (0.689052) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 76.39 Tm (642) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 69.79 m 543.28 69.79 l S
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 7 / 15) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 8088 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.98 0.985 0.993 rg 52.00 749.29 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 752.89 Tm (Terminal PPO, seed42) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 752.89 Tm (32) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 752.89 Tm (20.000%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 752.89 Tm (0.644104) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 752.89 Tm (497) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 746.29 m 543.28 746.29 l S
+0.98 0.985 0.993 rg 52.00 728.69 491.28 20.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 732.29 Tm (Neural-potential PPO, seed42) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 732.29 Tm (38) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 732.29 Tm (23.750%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 732.29 Tm (0.668583) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 732.29 Tm (499) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 725.69 m 543.28 725.69 l S
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 711.69 Tm (Terminal PPO, seed43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 711.69 Tm (36) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 711.69 Tm (22.500%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 711.69 Tm (0.668688) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 711.69 Tm (496) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 705.09 m 543.28 705.09 l S
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 691.09 Tm (Neural-potential PPO, seed43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 691.09 Tm (39) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 691.09 Tm (24.375%) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 691.09 Tm (0.681604) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 691.09 Tm (504) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 684.49 m 543.28 684.49 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 671.49 Tm (For seed42 and seed43 respectively, neural minus terminal gives mean-return differences of +0.024479) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 657.89 Tm (and +0.012917. The task-clustered two-seed average is +0.018697916667, with a 95% interval) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 644.29 Tm ([+0.004373697917, +0.032970052083]. The corresponding full-reward success-rate difference is +2.8125) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 630.69 Tm (percentage points, with a 95% interval [0, +5.9375] pp. Under this prespecified two-seed,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 617.09 Tm (historical-development setting, the return interval excludes zero, while the success interval reaches) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 603.49 Tm (zero. Accordingly, the observed gain is more secure for mean environment return than for full task) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 589.89 Tm (success. B1 still has higher mean return and higher success rate than every one of these four PPO) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 576.29 Tm (policies.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 554.69 Tm (Archived rollout counts cannot establish real token-generation cost. The original token IDs required) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 541.09 Tm (for such an audit were not retained for the five historical endpoint evaluations; their true) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 527.49 Tm (generated-token totals remain unknown, rather than estimates from decoded strings. Verification: Qiu's) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 513.89 Tm (independent PR #70 replay.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 479.29 Tm (6.5 Matched six-step reward comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 461.99 Tm (Qiu independently recomputed the paired differences from the archived val160 rollouts and verified the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 448.39 Tm (frozen task list and order. The task bootstrap uses 2,000 paired resamples and linear percentile) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 434.79 Tm (endpoints. Jun independently verified the saved training configuration and checkpoint evidence.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 421.19 Tm (Training acceptance ? Independent recomputation ? Machine-readable audit) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 399.59 Tm (Table 4. Matched six-step terminal-only and Arm 4 neural-reward PPO outcomes.) Tj ET
+0.88 0.92 0.97 rg 52.00 361.89 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 365.49 Tm (Policy) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 238.77 365.49 Tm (Full successes / 160) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 366.51 365.49 Tm (Mean environment return) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 358.89 m 543.28 358.89 l S
+0.98 0.985 0.993 rg 52.00 340.79 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 344.39 Tm (Six-step terminal-only PPO) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 344.39 Tm (56) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 344.39 Tm (0.710771) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 337.79 m 543.28 337.79 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 323.29 Tm (Six-step Arm 4 neural PPO) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 323.29 Tm (56) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 323.29 Tm (0.726292) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 316.69 m 543.28 316.69 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 303.69 Tm (The neural-minus-terminal difference is +0.015521 in mean return \(95% paired interval [-0.026568,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 290.09 Tm (+0.059794]\) and 0 percentage points in full-success rate \(95% paired interval [-7.5, +7.5] pp\). Both) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 276.49 Tm (intervals include zero. The two arms both achieve full reward on 39 tasks, and each achieves full) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 262.89 Tm (reward on 17 additional tasks. The size and direction of any six-step reward effect remain uncertain.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 241.29 Tm (Table 5. Task-paired mean-return differences at the two training budgets.) Tj ET
+0.88 0.92 0.97 rg 52.00 192.49 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 207.19 Tm (Matched training cap) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 224.04 207.19 Tm (Training seeds) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 322.29 207.19 Tm (Neural minus terminal) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 322.29 196.09 Tm (mean return) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 430.37 207.19 Tm (95% task-paired interval) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 189.49 m 543.28 189.49 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 174.99 Tm (Three actions) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 174.99 Tm (42, 43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 322.29 174.99 Tm (+0.01870) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 430.37 174.99 Tm ([+0.00437, +0.03297] Audit) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 168.39 m 543.28 168.39 l S
+0.98 0.985 0.993 rg 52.00 150.29 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 153.89 Tm (Six actions) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 153.89 Tm (43) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 322.29 153.89 Tm (+0.01552) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 430.37 153.89 Tm ([-0.02657, +0.05979] Audit) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 147.29 m 543.28 147.29 l S
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 121.29 Tm (6.6 Supplementary seed 43 training-horizon comparison) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 8 / 15) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 9113 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (The frozen historical val160 comparison is independently reproduced from the three complete raw) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (trajectory files. The three-step anchor and B1 are historical originals; only the six-step evaluation) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (is newly complete. The first 68 three-step replay rows match their historical counterparts exactly) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (apart from run ID and runtime. All 46 evidence payload checksums passed. Raw evidence; independent) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (audit and exact provenance.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 688.89 Tm (Table 6. Supplementary seed43 training-horizon comparison \(historic three-step baseline reused\).) Tj ET
+0.88 0.92 0.97 rg 52.00 641.89 491.28 30.40 re f
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 57.00 655.69 Tm (Policy) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 165.08 655.69 Tm (Full-reward) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 165.08 645.49 Tm (purchases / 160) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 228.95 655.69 Tm (Success rate) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 292.81 655.69 Tm (Mean environment) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 292.81 645.49 Tm (return) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 366.51 655.69 Tm (Action turns) Tj ET
+0.16 0.24 0.35 rg BT /F2 6.6 Tf 1 0 0 1 435.29 655.69 Tm (Actual generated tokens) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 638.89 m 543.28 638.89 l S
+0.98 0.985 0.993 rg 52.00 621.69 491.28 20.20 re f
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 57.00 625.29 Tm (Historical B1 \(SFT\)) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 165.08 625.29 Tm (54) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 228.95 625.29 Tm (33.750%) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 292.81 625.29 Tm (0.689052) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 366.51 625.29 Tm (642) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 435.29 625.29 Tm (unknown) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 618.69 m 543.28 618.69 l S
+0.98 0.985 0.993 rg 52.00 591.29 491.28 30.40 re f
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 57.00 605.09 Tm (Historical three-step PPO,) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 57.00 594.89 Tm (seed43) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 165.08 605.09 Tm (39) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 228.95 605.09 Tm (24.375%) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 292.81 605.09 Tm (0.681604) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 366.51 605.09 Tm (504) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 435.29 605.09 Tm (unknown) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 588.29 m 543.28 588.29 l S
+0.98 0.985 0.993 rg 52.00 571.09 491.28 20.20 re f
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 57.00 574.69 Tm (Six-step PPO, seed43) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 165.08 574.69 Tm (56) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 228.95 574.69 Tm (35.000%) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 292.81 574.69 Tm (0.726292) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 366.51 574.69 Tm (590) Tj ET
+0.16 0.24 0.35 rg BT /F1 6.6 Tf 1 0 0 1 435.29 574.69 Tm (28,713) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 568.09 m 543.28 568.09 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 555.09 Tm (Table 7. Task-paired intervals for the supplementary horizon comparison.) Tj ET
+0.88 0.92 0.97 rg 52.00 517.39 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 520.99 Tm (Difference) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 238.77 520.99 Tm (Estimate) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 366.51 520.99 Tm (95% task-paired interval) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 514.39 m 543.28 514.39 l S
+0.98 0.985 0.993 rg 52.00 496.29 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 499.89 Tm (Six minus three, mean return) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 499.89 Tm (+0.044687500000) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 499.89 Tm ([+0.016653645833, +0.075315104167]) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 493.29 m 543.28 493.29 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 478.79 Tm (Six minus three, full success) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 478.79 Tm (+10.625 pp) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 478.79 Tm ([+5.000, +16.875] pp) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 472.19 m 543.28 472.19 l S
+0.98 0.985 0.993 rg 52.00 454.09 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 457.69 Tm (Six minus B1, mean return) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 457.69 Tm (+0.037239583333) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 457.69 Tm ([-0.006359375000, +0.082187500000]) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 451.09 m 543.28 451.09 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 436.59 Tm (Six minus B1, full success) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 238.77 436.59 Tm (+1.250 pp) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 366.51 436.59 Tm ([-5.625, +8.125] pp) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 429.99 m 543.28 429.99 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 416.99 Tm (Intervals use 2,000 paired-task bootstrap resamples, NumPy default_rng\(42\), linear percentile) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 403.39 Tm (endpoints. Both six-minus-three intervals exclude zero under this procedure, conditional on this one) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 389.79 Tm (training seed and historically used development set. Six-step point estimates exceed B1, but both) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 376.19 Tm (corresponding intervals contain zero: neither superiority nor equivalence to B1 is established. This) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 362.59 Tm (supplementary comparison holds the neural reward fixed. The six-step run used more training actions) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 348.99 Tm (and generated more tokens \(Section 5.6\) within the same task and optimizer-update budget.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 327.39 Tm (The six-step generation audit records actual output tensor lengths including the stop token, binds to) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 313.79 Tm (the raw rollout SHA, and aligns all 590 action turns to the 160 tasks. It sums to 28,713 tokens;) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 300.19 Tm (original token IDs are not retained. Device metadata records RTX 5060 Ti, PyTorch 2.8.0+cu128, driver) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 286.59 Tm (610.88, peak reserved/allocated memory 7,670/6,490 MiB and runtime 2,468.75 seconds. Full historical) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 272.99 Tm (B1/three-step token totals remain unknown, so relative token efficiency cannot be inferred. The two) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 259.39 Tm (policies' adapter SHA values are 5c820250829482d6e9530299472a31cbff800c9154d3f21c6666234bb443ad48 and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 245.79 Tm (c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd; the shared goal fingerprint is) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 232.19 Tm (retained in Appendix A. The comparison ZIP contains execution identity records, not weights for a new) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 218.59 Tm (independent tensor-hash check.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 196.99 Tm (Within the predeclared 32-task B1 full-success/long-purchase cohort, purchases within three actions) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 183.39 Tm (with positive partial reward decrease from 20 to 6 and full successes increase from 8 to 18. These are) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 169.79 Tm (descriptive selected-cohort counts. Task104 improves from 0.6/three actions to 0.8/four actions by) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 156.19 Tm (selecting women, but still omits explicit white/size choices; tasks5604 and4360 remain at 2/3 and0.8.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 142.59 Tm (No exact per-attribute reward attribution is available. Six six-step-trained evaluation trajectories) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 128.99 Tm (take 7-10 actions, as permitted by the common ten-action evaluation limit; the six-step limit applies) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 115.39 Tm (to training.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 9 / 15) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 7464 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 748.89 Tm (7. Qualitative Failure Analysis) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 716.39 Tm (7.1 A scorer can rank a local choice correctly yet mis-rank whole trajectories) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 699.09 Tm (In historic paired task 7544, two traces diverge from the same search page. A running-shoe choice) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 685.49 Tm (achieves environment return 1 while a competing clog-shoe choice achieves 0. The historic scorer) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 671.89 Tm (assigns click-step contributions -0.01655 and -0.13171, a difference of approximately +0.11516 in the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 658.29 Tm (correct direction. But the predicted whole-trajectory totals, 0.71465 and 0.71825, rank the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 644.69 Tm (unsuccessful trace above the successful one. Therefore local reward ordering and whole-trajectory) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 631.09 Tm (value calibration must be examined independently.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 596.49 Tm (7.2 Matching the product does not guarantee matching the requested variant) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 579.19 Tm (We inspected three preselected historic B1-successful tasks involving longer purchases, comparing the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 565.59 Tm (raw B1 rollout against the historical seed43 neural-potential PPO checkpoint trained with a three-step) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 551.99 Tm (limit. In each pair, both agents select the same product identifier and terminate by purchase, but) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 538.39 Tm (only B1 obtains the full task reward.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 516.79 Tm (Table 8. Three preselected historical cases illustrating incomplete option selection.) Tj ET
+0.88 0.92 0.97 rg 52.00 468.99 491.28 31.20 re f
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 57.00 483.19 Tm (Task) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 483.19 Tm (Item and) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 189.65 472.59 Tm (requirement) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 268.25 483.19 Tm (B1: actions after) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 268.25 472.59 Tm (opening item) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 356.68 483.19 Tm (Historic) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 356.68 472.59 Tm (three-step-trained PPO) Tj ET
+0.16 0.24 0.35 rg BT /F2 7 Tf 1 0 0 1 450.02 483.19 Tm (Final rewards \(B1 / PPO\)) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 465.99 m 543.28 465.99 l S
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 451.99 Tm (104) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 451.99 Tm (BBQ-themed) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 441.39 Tm (Halloween T-shirt;) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 430.79 Tm (women's fit,) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 420.19 Tm (white, under $50;) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 409.59 Tm (ASIN B08CJ2BW1G) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 451.99 Tm (select women -> white) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 441.39 Tm (-> medium, then buy) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 451.99 Tm (buy immediately) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 451.99 Tm (1.0 / 0.6) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 402.99 m 543.28 402.99 l S
+0.98 0.985 0.993 rg 52.00 321.79 491.28 84.20 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 388.99 Tm (5604) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 388.99 Tm (GMO-free Jungle) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 378.39 Tm (Powders watermelon) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 367.79 Tm (powder with) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 357.19 Tm (3.5oz/5oz) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 346.59 Tm (mentioned, under) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 335.99 Tm ($40; ASIN) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 325.39 Tm (B09CFXLLWM) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 388.99 Tm (select watermelon ->) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 378.39 Tm (5oz, then buy) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 388.99 Tm (buy immediately) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 388.99 Tm (1.0 / 0.6667) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 318.79 m 543.28 318.79 l S
+0.98 0.985 0.993 rg 52.00 248.19 491.28 73.60 re f
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 57.00 304.79 Tm (4360) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 304.79 Tm (Goodthreads black) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 294.19 Tm (men's pants,) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 283.59 Tm (3X-Large and) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 272.99 Tm (28-inch inseam,) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 262.39 Tm (under $60; ASIN) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 189.65 251.79 Tm (B07N3NN79M) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 304.79 Tm (select size ->) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 294.19 Tm (invalid click[color]) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 283.59 Tm (-> recover with) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 268.25 272.99 Tm (click[black] -> buy) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 304.79 Tm (select size, then buy) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 294.19 Tm (without selecting) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 356.68 283.59 Tm (black) Tj ET
+0.16 0.24 0.35 rg BT /F1 7 Tf 1 0 0 1 450.02 304.79 Tm (1.0 / 0.8) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 245.19 m 543.28 245.19 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 232.19 Tm (All PPO actions shown here were completed purchases, not full-reward successes. Task 4360 also shows) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 218.59 Tm (B1 recovering from an invalid interface action, whereas the PPO policy performs fewer actions but) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 204.99 Tm (leaves an explicitly requested color unselected. Task 104 did not specify a medium size; B1 chose it) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 191.39 Tm (independently. Task 5604 refers to two package sizes but the recorded B1 trajectory buys only one 5oz) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 177.79 Tm (selection; the evidence does not show two purchased items. We lack per-attribute reward decomposition) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 164.19 Tm (and cannot assign each entire reward deficit to a single skipped option. Delivery and laundering) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 150.59 Tm (attributes were not directly verified from these actions.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 10 / 15) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Length 6561 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (The cases were selected from a diagnostic cohort, not randomly sampled to estimate failure frequency.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (Importantly, both historic policies were evaluated with a ten-action limit; the label "three-step PPO") Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (describes its training horizon and does not mean the evaluation forcibly ended after the third action.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (We cannot causally attribute these cases to the training cap, nor claim that the newly trained) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (six-step checkpoint already fixes them. Raw provenance and exact actions are recorded in Leo's PR #70) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 696.89 Tm (case-study handoff.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 659.29 Tm (8. Limitations and Threats to Validity) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 639.79 Tm (Data reuse and generalization. The frozen val160 has been used in historical development, and the B1) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 626.19 Tm (SFT exposure is a documented concern. The report uses val160 for policy evaluation. The planned) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 612.59 Tm (separate test200 evaluation was outside the final scope and the split was unused. The development) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 598.99 Tm (tasks are repeated across training seeds, requiring task-paired rather than naive independent-sample) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 585.39 Tm (statistics.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 563.79 Tm (Limited seeds and compute. The three-step reward comparison uses two training seeds. The six-step) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 550.19 Tm (reward comparison and the supplementary horizon analysis use seed 43. The task-paired intervals) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 536.59 Tm (quantify variation across development tasks conditional on the training runs. Model size, reward) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 522.99 Tm (design, and policy optimization budgets differ from the original study.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 501.39 Tm (Non-identifiable stepwise credit. A terminal outcome does not uniquely label the contribution of each) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 487.79 Tm (earlier action. A scorer may use action count or lexical correlates rather than robust evidence of) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 474.19 Tm (progress. The independent dev64 scorer expansion was not better than the older scorer in point) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 460.59 Tm (estimates. Pre-click comparisons also contain substantial unobservable or ambiguous product) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 446.99 Tm (requirements.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 425.39 Tm (Policy and reward conclusions. The three-step comparison supports a mean-return gain, with a) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 411.79 Tm (full-success interval that reaches zero. At six steps, both outcome intervals include zero for the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 398.19 Tm (direct reward comparison and for each policy's comparison with B1. Qiu verified the archived) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 384.59 Tm (evaluation statistics. The six-step evidence includes Jun's independent acceptance of the training) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 370.99 Tm (records and final checkpoints. Six-step statistical audit ? Training acceptance) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 349.39 Tm (Evidence and measurement boundaries. Independent reviews verified archived files, metric calculations,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 335.79 Tm (and selected checkpoint metadata, but not all independent reviewers reran GPU models. Historical) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 322.19 Tm (evaluation token IDs were unavailable. The supplementary horizon comparison reuses the historical full) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 308.59 Tm (three-step scores after 68 exact replay matches; the remaining 92 three-step tasks were not freshly) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 294.99 Tm (repeated. Source/config/environment parity supports reuse but does not establish a fresh complete) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 281.39 Tm (paired rerun. Single-seed task-bootstrap intervals do not capture training-seed variability. Saved) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 267.79 Tm (tensor-length counts support six-step token accounting without recovering original token IDs. The) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 254.19 Tm (inspected failure cases are illustrative rather than representative.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 216.59 Tm (9. Conclusion) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 197.09 Tm (Under matched PPO training budgets on WebShop, neural stepwise rewards increased mean environment) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 183.49 Tm (return by 0.01870 under the three-action cap across two seeds. Under the six-action cap for seed 43,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 169.89 Tm (the estimated difference was +0.01552. The mean-return and full-success intervals both include zero.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 156.29 Tm (Both arms achieved 56/160 full successes. The evidence supports a mean-score gain at three actions.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 142.69 Tm (The size and direction of the six-step effect remain uncertain. Three-step statistical audit ?) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 129.09 Tm (Six-step statistical audit) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 11 / 15) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+29 0 obj
+<< /Length 7490 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 764.89 Tm (We reproduced the core SPA-RL workflow through a Qwen2.5 adaptation. Evidence for the success-rate) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 751.29 Tm (improvement reported by SPA-RL remains limited on this development set. The B1 auxiliary baseline) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 737.69 Tm (comparisons leave the six-step PPO advantage uncertain. The supplementary horizon analysis records how) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 724.09 Tm (performance changes when the neural reward is held fixed. The conclusions apply to the historical) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 710.49 Tm (val160 development set. The reserved test200 split remains unused. Jun independently verified the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 696.89 Tm (six-step training and checkpoint records. Horizon audit ? Training acceptance) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 659.29 Tm (Contribution Statement - role-based draft, remaining individual approvals pending) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 639.79 Tm (The table records the team members' actual documented contributions and GitHub accounts. Zhang Qing,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 626.19 Tm (Qiu Yaxuan, and Liu Yuxiao have each confirmed their registered English name, linked GitHub account) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 612.59 Tm (and contribution descriptions. The remaining two members' individual confirmations are pending.) Tj ET
+0.88 0.92 0.97 rg 52.00 574.89 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 578.49 Tm (Member and GitHub account) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 224.04 578.49 Tm (Documented contribution and evidence) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 571.89 m 543.28 571.89 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 557.39 Tm (HowseaonLink) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 557.39 Tm (WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 546.29 Tm (evidence, PPO training and paired inference operations; PR #70) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 539.69 m 543.28 539.69 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 525.19 Tm (Zhang Qing \(Zhang Qing\) ? Zqqq-qq) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 525.19 Tm (Coordinated data and task protocols, integrated the progress scorer and rewards,) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 514.09 Tm (designed the PPO comparisons, and reviewed the report's methods, research) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 502.99 Tm (question, and conclusions. Name, account, and contribution description) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 491.89 Tm (confirmed. Team responsibilities ? Report review ? Training-horizon design) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 485.29 m 543.28 485.29 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 470.79 Tm (Jun040504) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 470.79 Tm (SFT/model configuration, B1 adapter identity and model-training objective) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 459.69 Tm (review, optimizer/RNG recovery checks, and independent acceptance of the matched) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 448.59 Tm (six-step reward groups' configurations, initial states, final checkpoints, and) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 437.49 Tm (reload evidence; PR #18 ? PR #72 model acceptance) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 430.89 m 543.28 430.89 l S
+0.98 0.985 0.993 rg 52.00 368.39 491.28 65.50 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 416.39 Tm (Qiu Yaxuan \(Qiu Yaxuan\) ? QiuQiu-xuan) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 416.39 Tm (Task-level evaluation, original-evidence checksum and pairing audits,) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 405.29 Tm (statistical and confidence-interval recomputation, scorer and failure-case) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 394.19 Tm (verification, and numerical/source review of the report. Saved-output audits do) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 383.09 Tm (not imply personal execution of all GPU training or inference. Name, English) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 371.99 Tm (spelling, account and contribution description confirmed. PR #53 ? Confirmation) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 365.39 m 543.28 365.39 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 350.89 Tm (Liu Yuxiao ? Yuxiao-Liu233) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 350.89 Tm (Presentation slides, speaking script and narrative integration; extraction and) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 339.79 Tm (step-by-step review of historical WebShop tasks 104/5604/4360; RTX 4060 Laptop) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 328.69 Tm (CUDA/environment preflight and documented fallback evaluation handoff; assembly) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 317.59 Tm (and revision of the English report, historical case analyses, reproducibility) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 306.49 Tm (appendix and delivery checklist. Member-confirmed scope excludes personally) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 295.39 Tm (running formal GPU val160 inference, independent statistical recomputation or) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 284.29 Tm (model-training acceptance. Personal confirmation ? Report PR #65 ? Case evidence) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 273.19 Tm (PR #70) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 266.59 m 543.28 266.59 l S
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 253.59 Tm (HowseaonLink and Jun040504 must still confirm their own registered names, accounts and contribution) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 239.99 Tm (statements. All members should confirm any required disclosure of tools and AI assistance before) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 226.39 Tm (submitting.) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 188.79 Tm (References) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 169.29 Tm ([1] S. Yao, H. Chen, J. Yang, and K. Narasimhan, "WebShop: Towards Scalable Real-World Web Interaction with) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 157.09 Tm (Grounded Language Agents," Advances in Neural Information Processing Systems, vol. 35, 2022.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 144.89 Tm (https://arxiv.org/abs/2207.01206) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 124.69 Tm ([2] H. Wang, C. T. Leong, J. Wang, J. Wang, and W. Li, "SPA-RL: Reinforcing LLM Agents via Stepwise Progress) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 112.49 Tm (Attribution," arXiv:2505.20732, 2025. https://arxiv.org/abs/2505.20732) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 12 / 15) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+31 0 obj
+<< /Length 7311 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 764.89 Tm ([3] A. Y. Ng, D. Harada, and S. Russell, "Policy Invariance Under Reward Transformations: Theory and Application) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 752.69 Tm (to Reward Shaping," International Conference on Machine Learning, 1999.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 740.49 Tm (https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 720.29 Tm ([4] E. J. Hu et al., "LoRA: Low-Rank Adaptation of Large Language Models," 2021. https://arxiv.org/abs/2106.09685) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 700.09 Tm ([5] T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, "QLoRA: Efficient Finetuning of Quantized LLMs,") Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 687.89 Tm (Advances in Neural Information Processing Systems, 2023. https://arxiv.org/abs/2305.14314) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 667.69 Tm ([6] Qwen Team et al., "Qwen2.5 Technical Report," arXiv:2412.15115, 2024. https://arxiv.org/abs/2412.15115) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 647.49 Tm ([7] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, "Proximal Policy Optimization Algorithms,") Tj ET
+0.18 0.23 0.3 rg BT /F1 8.3 Tf 1 0 0 1 52.00 635.29 Tm (arXiv:1707.06347, 2017. https://arxiv.org/abs/1707.06347) Tj ET
+0.12 0.32 0.53 rg BT /F2 12.5 Tf 1 0 0 1 52.00 599.09 Tm (Reproducibility Appendix \(draft\)) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 566.59 Tm (A. Fixed model and task identities) Tj ET
+0.88 0.92 0.97 rg 52.00 533.19 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 57.00 536.79 Tm (Artifact) Tj ET
+0.16 0.24 0.35 rg BT /F2 7.5 Tf 1 0 0 1 224.04 536.79 Tm (Identifier) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 530.19 m 543.28 530.19 l S
+0.98 0.985 0.993 rg 52.00 512.09 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 515.69 Tm (Base model) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 515.69 Tm (Qwen2.5-1.5B-Instruct revision 989aa7980e4cf806f80c7fef2b1adb7bc71aa306) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 509.09 m 543.28 509.09 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 494.59 Tm (SFT B1 adapter weight SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 494.59 Tm (c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 487.99 m 543.28 487.99 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 473.49 Tm (Frozen val160 list SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 473.49 Tm (45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 466.89 m 543.28 466.89 l S
+0.98 0.985 0.993 rg 52.00 448.79 491.28 21.10 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 452.39 Tm (Goal fingerprint) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 452.39 Tm (e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 445.79 m 543.28 445.79 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 431.29 Tm (Goal mapping SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 431.29 Tm (6b5d9dfceee913828871b8dff62fd59720a40306738a92a496d1b0fb6838fa88) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 424.69 m 543.28 424.69 l S
+0.98 0.985 0.993 rg 52.00 395.49 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 410.19 Tm (Historical 3-step seed43 handoff ZIP) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 399.09 Tm (SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 410.19 Tm (186574d9c71e9b9eaf3e96b37324e9feaba6bd60adff5ee5115a04af498e9e76) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 392.49 m 543.28 392.49 l S
+0.98 0.985 0.993 rg 52.00 363.29 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 377.99 Tm (Six-step Arm 4 neural-potential) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 366.89 Tm (training/final-checkpoint ZIP SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 377.99 Tm (e82ca3bf01c7ba69f531498e36e5f1fb4fe0c5806fc53cec1f69ec1e4a2728ab) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 360.29 m 543.28 360.29 l S
+0.98 0.985 0.993 rg 52.00 331.09 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 345.79 Tm (Six-step Arm 4 neural-potential final) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 334.69 Tm (LoRA SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 345.79 Tm (c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 328.09 m 543.28 328.09 l S
+0.98 0.985 0.993 rg 52.00 298.89 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 313.59 Tm (Six-step terminal-only) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 302.49 Tm (training/final-checkpoint ZIP SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 313.59 Tm (630d591b1ccd4e7bf54bb2c8ebf6c4a89b4baed16400e7abdd9c026fdda66276) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 295.89 m 543.28 295.89 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 281.39 Tm (Six-step terminal-only final LoRA) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 270.29 Tm (SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 281.39 Tm (ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 263.69 m 543.28 263.69 l S
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 249.19 Tm (Seed43 horizon comparison ZIP SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 249.19 Tm (a65e4de5a6bb452662c533349e1054dbc6a4e733501af39153d6651c07a8a5ba) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 242.59 m 543.28 242.59 l S
+0.98 0.985 0.993 rg 52.00 213.39 491.28 32.20 re f
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 228.09 Tm (Full PPO result-and-recovery archive) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 57.00 216.99 Tm (SHA-256) Tj ET
+0.16 0.24 0.35 rg BT /F1 7.5 Tf 1 0 0 1 224.04 228.09 Tm (1ab42de5a9410c23e87984318e1d1eb561dd9d5cc18ccd526d3d7ad0d2d1597e) Tj ET
+0.84 0.84 0.84 RG .6 w 52.00 210.39 m 543.28 210.39 l S
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 184.39 Tm (B. Evidence and independent replication boundaries) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 167.09 Tm (- Frozen full-pool PPO evidence and run definitions, including configuration, final-policy archives,) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 153.49 Tm (source identities, optimizer/RNG restart information, and frozen rollout order.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 133.89 Tm (- Independent saved-output PPO audit at e9fa3c9, including each 160-task JSONL and exact paired) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 120.29 Tm (bootstrap definition.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 100.69 Tm (- Independent dev64 scorer audit at e9fa3c9.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 13 / 15) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+33 0 obj
+<< /Length 6580 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 764.89 Tm (- Historical B1 versus three-step cases and direct action evidence.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 745.29 Tm (- Six-step terminal-only handoff, independent rollout audit, and machine-readable paired statistics.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 731.69 Tm (Independent acceptance of the training configuration, initial state, final checkpoints, and reload) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 718.09 Tm (records.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 698.49 Tm (- Team's experimental draft, reward corrections, and conclusion.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 678.89 Tm (For each final evaluation, preserve the raw rollout JSONL, run metadata, exact configuration, model) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 665.29 Tm (and adapter checksums, frozen task-list digest, environmental goal fingerprint, source revision, GPU) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 651.69 Tm (and driver information, observed peak VRAM, and generated-token audit if genuinely recorded. Archived) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 638.09 Tm (action counts must not substitute for missing token IDs. The seed43 comparison has passed independent) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 624.49 Tm (saved-output arithmetic and provenance checks \(audit\); this does not replace live GPU reproduction or) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 610.89 Tm (final-test evaluation.) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 589.29 Tm (#### Archived-evidence replay commands) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 567.69 Tm (The following commands reproduce saved-rollout statistics using the repository's archived evidence and) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 554.09 Tm (NumPy; they do not perform model inference, training or access the reserved test split. They are the) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 540.49 Tm (commands recorded in the six-step reward audit and training-horizon audit. Paths below are) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 526.89 Tm (placeholders for locally downloaded, checksum-verified archives; reports should not claim these) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 513.29 Tm (commands were run by the author of this draft.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 491.69 Tm (# Matched six-action training budget: terminal-only vs Arm 4) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 478.69 Tm (python scripts/audit_ppo72_terminal_results.py --archive PATH_TO_PR72_ZIP --output pr72-recomputed.json) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 467.69 Tm (--paired-csv pr72-recomputed.csv) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 454.69 Tm () Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 441.69 Tm (# Supplementary fixed-neural-reward training-horizon comparison) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 428.69 Tm (python scripts/audit_ppo70_six_step_results.py --archive PATH_TO_PR70_SIX_VS_THREE_ZIP --output) Tj ET
+0.18 0.23 0.3 rg BT /F1 8 Tf 1 0 0 1 64.00 417.69 Tm (horizon-recomputed.json --cohort-csv horizon-recomputed.csv) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 404.69 Tm (The evaluation owner recorded an RTX 5060 Ti, PyTorch 2.8.0+cu128 and the common FP32, greedy,) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 391.09 Tm (at-most-10-action evaluation configuration; the training-horizon evaluation used 2,468.75 s of) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 377.49 Tm (recorded runtime and a 7,670 MiB reserved-memory peak for the six-step neural policy. The new six-step) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 363.89 Tm (terminal-only validation recorded 2,685.98 s and 9,238 MiB reserved-memory peak. These are observed) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 350.29 Tm (runs, not universal resource requirements or expected runtimes. For actual end-to-end GPU model) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 336.69 Tm (inference, consult the pinned evaluation commands, environment assets and setup in the respective) Tj ET
+0.18 0.23 0.3 rg BT /F1 9.2 Tf 1 0 0 1 52.00 323.09 Tm (verified handoff packages; the two scripts above only audit archived outputs.) Tj ET
+0.12 0.32 0.53 rg BT /F2 10.3 Tf 1 0 0 1 52.00 288.49 Tm (C. Items required before converting this draft into a final submission) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 271.19 Tm ([ ] Audit the seed 43 horizon comparison and document the historical three-step baseline reuse after 68) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 257.59 Tm (exact replays in Section 6.6.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 237.99 Tm ([ ] Recompute the matched six-step reward comparison from archived rollouts and cite the independent) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 224.39 Tm (evidence in Section 6.5.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 204.79 Tm ([ ] Record Jun's verification of the matched training configuration, shared B1 and critic) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 191.19 Tm (initialization, final checkpoints, and reload records. Acceptance) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 171.59 Tm ([ ] Recheck all table values, source and checkpoint hashes against the final archived originals after) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 157.99 Tm (any new PR commits.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 138.39 Tm ([ ] Open the official Moodle Project_Final_Report submission area and verify the confirmed) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 124.79 Tm (Moodle-listed deadline \(15 December 2026, 11:59 PM\), Moodle timezone, accepted file type, word/page) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 111.19 Tm (limit, required language, citation style and AI/tool disclosure requirements. Team record of course) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 97.59 Tm (announcement.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 14 / 15) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+35 0 obj
+<< /Length 1212 >>
+stream
+1 1 1 rg 0.00 0.00 595.28 841.89 re f
+0.18 0.38 0.65 rg 52.00 794.89 34.00 3.00 re f
+0.24 0.32 0.45 rg BT /F2 8 Tf 1 0 0 1 98.00 794.89 Tm (COMP7608A | TEAM 32 | RESEARCH REPORT) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 781.89 m 543.28 781.89 l S
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 764.89 Tm ([ ] Map registered member names to the contribution roles with individual approval, then finalize the) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 751.29 Tm (contribution statement.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 731.69 Tm ([ ] Review Introduction, Related Work, and bibliography for appropriate attribution and course-specific) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 718.09 Tm (expectations.) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 698.49 Tm ([ ] Export and inspect the required official format, and retain submission confirmation. No submission) Tj ET
+0.18 0.23 0.3 rg BT /F1 8.9 Tf 1 0 0 1 62.00 684.89 Tm (is claimed here.) Tj ET
+0.82 0.82 0.82 RG .6 w 52.00 49.00 m 543.28 49.00 l S
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 52.00 35.00 Tm (WebShop | Team 32 | Review preview) Tj ET
+0.45 0.48 0.54 rg BT /F1 7.5 Tf 1 0 0 1 473.28 35.00 Tm (Page 15 / 15) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+xref
+0 37
+0000000000 65535 f 
+0000000017 00000 n 
+0000000066 00000 n 
+0000000228 00000 n 
+0000000298 00000 n 
+0000000373 00000 n 
+0000001724 00000 n 
+0000001866 00000 n 
+0000008389 00000 n 
+0000008531 00000 n 
+0000014388 00000 n 
+0000014531 00000 n 
+0000021311 00000 n 
+0000021455 00000 n 
+0000027558 00000 n 
+0000027702 00000 n 
+0000034025 00000 n 
+0000034169 00000 n 
+0000042639 00000 n 
+0000042783 00000 n 
+0000050763 00000 n 
+0000050907 00000 n 
+0000059047 00000 n 
+0000059191 00000 n 
+0000068356 00000 n 
+0000068500 00000 n 
+0000076016 00000 n 
+0000076160 00000 n 
+0000082773 00000 n 
+0000082917 00000 n 
+0000090459 00000 n 
+0000090603 00000 n 
+0000097966 00000 n 
+0000098110 00000 n 
+0000104742 00000 n 
+0000104886 00000 n 
+0000106150 00000 n 
+trailer
+<< /Size 37 /Root 1 0 R >>
+startxref
+106294
+%%EOF

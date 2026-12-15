@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Terminal and Stepwise Rewards for a Resource-Constrained WebShop Agent</title><style>
+@page { size: A4; margin: 25mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 11pt/14.75pt "Times New Roman", Times, serif; color: #111; }
+h1 { font-size: 18pt; line-height: 1.1; text-align: center; margin: 0 0 9pt; text-wrap: balance; }
+h2 { font-size: 12pt; margin: 14pt 0 6pt; }
+h3 { font-size: 11pt; margin: 10pt 0 5pt; }
+p { margin: 0 0 7pt; orphans: 2; widows: 2; }
+.prose { text-align: justify; text-align-last: start; hyphens: auto; -webkit-hyphens: auto; orphans: 3; widows: 3; }
+strong { font-weight: 700; }
+sub, sup { line-height: 0; }
+a, .refs, figcaption { color: #000; text-decoration: none; }
+
+/* Let the text flow around intact figures, tables and headings. */
+h1, h2, h3, caption { break-after: avoid; }
+table, figure, .eq, .refs p, .disclosure { break-inside: avoid; }
+.eq + .eq, figcaption, .figure-note { break-before: avoid; }
+.bibliography { break-before: page; }
+.bibliography > h2:first-child { margin-top: 0; }
+
+.institution, .authors { text-align: center; }
+.authors { font-size: 10.5pt; line-height: 1.35; margin-bottom: 7pt; }
+.institution { margin-bottom: 15pt; }
+.intro .prose, .methods p { margin-bottom: 5pt; }
+.intro h2, .intro h3 { margin: 8pt 0 4pt; }
+.intro .abstract { line-height: 13.5pt; }
+.methods h3 { margin: 7pt 0 4pt; }
+.eq { text-align: center; font: 12pt "Times New Roman", serif; margin: 6pt 0; }
+
+figure { margin: 16pt 0 12pt; }
+figure img { width: 100%; display: block; }
+.scene { margin: 5pt 0 7pt; }
+.scene img { width: 280pt; margin: 0 auto; border: .5pt solid #ccc; }
+caption, figcaption, .figure-note { font: normal 10pt/12pt "Times New Roman", Times, serif; text-align: left; }
+caption { caption-side: top; margin: 0 0 4pt; }
+figcaption { margin: 4pt 0 0; }
+.figure-note { margin: 3pt 0 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 8pt 0; }
+th, td { padding: 4pt 3pt; text-align: right; font-variant-numeric: tabular-nums; vertical-align: top; }
+th:first-child, td:first-child, .recipe td, .contribution td, .contribution th { text-align: left; }
+thead { border-top: 1.1pt solid; border-bottom: .6pt solid; }
+tbody { border-bottom: 1pt solid; }
+.recipe { margin: 0 0 12pt; font-size: 10.4pt; line-height: 1.13; border-top: .85pt solid; }
+.recipe th { width: 25%; }
+.recipe td, .recipe th { border-bottom: .4pt solid #999; }
+.results td, .results th { padding-block: 8.25pt; }
+.refs p { font-size: 10pt; line-height: 13pt; padding-left: 16pt; text-indent: -16pt; margin: 0 0 8pt; }
+.contribution td { padding: 7pt 3pt; }
+.contribution td:first-child { white-space: nowrap; padding-right: 12pt; }
+</style></head><body>
+<article class="intro"><h1>Terminal and Stepwise Rewards for a <span style="white-space:nowrap">Resource-Constrained</span> WebShop Agent</h1>
+<p class="authors">Zhang Qing · Liu Yuxiao · Lin Haoxiang<br>Qiu Yaxuan · Gu Junwei</p><p class="institution">The University of Hong Kong · COMP7608A · Team 32 · 15 December 2026</p>
+<h2>Abstract</h2>
+<p class="prose abstract">We compared learned stepwise rewards with terminal-only rewards for PPO on 160 WebShop development tasks. Both policies started from the same supervised Qwen2.5-1.5B-Instruct checkpoint. With matched training budgets, stepwise PPO achieved higher mean returns at both action caps. At three actions, the mean gain across two seeds was 0.01870 (95% paired CI [+0.00437, +0.03297]). At six actions (seed 43), stepwise PPO averaged 0.72629 on the same tasks, above terminal-only PPO (0.71077) and supervised fine-tuning alone (SFT, 0.68905). Both PPO policies earned full reward on 56 tasks. The six-action gain over terminal-only PPO was 0.01552 (95% CI [−0.02657, +0.05979]). At six actions, the paired intervals for both gains spanned zero. These intervals reflect variation across tasks only.</p>
+<h2>1. Introduction</h2>
+<p class="prose">A shopper asks for a white women’s T-shirt below a price limit. An agent can find the right listing and still buy a variant that satisfies only part of the request. WebShop [1] scores the purchased item against the instruction, but a single score at checkout gives little guidance about which search, product click, or option selection mattered.</p>
+<p class="prose">We ask whether changing <em>when</em> a policy receives feedback helps it learn these decisions. Both policies start from the same supervised checkpoint, interact with the same shopping tasks, and receive the same total reward for a given completed episode. One receives feedback at the end. The other also receives intermediate changes in a frozen model’s estimate of shopping progress. Our primary outcome is the mean environment return. We also measure completed purchases and full-reward purchases, which can change independently.</p>
+<h3>1.1 Relation to prior work</h3>
+<p class="prose">SPA-RL [2] uses Llama-3.2-3B-Instruct and combines learned stepwise contributions with an action-executability reward. Our adaptation uses Qwen2.5-1.5B-Instruct [6] and a terminal-corrected potential [3]. We reproduce the workflow of supervised initialization, learned progress scoring, interactive reinforcement learning, and evaluation on shared tasks. The change of backbone and reward construction limits direct comparison with the original success rates.</p>
+<h3>1.2 Choosing the starting policy</h3>
+<p class="prose">Given our compute budget, we compared two compact text models on eight matched WebShop tasks. Qwen2.5-1.5B-Instruct made 16 invalid actions in 66 attempts (24.2%) and completed two purchases. Qwen3-1.7B with thinking disabled made 55 in 75 attempts (73.3%) and completed one purchase. Neither earned full reward. We chose Qwen2.5 for its lower invalid-action rate in this small pilot [8].</p>
+<p class="prose">From the base model (B0) to the supervised policy (B1), full successes increased from 15 to 54 of 160 (+24.38 percentage points, 95% paired interval [+17.50, +31.88]). In a short PPO pilot, a hand-coded reward for matching option text changed full success by +0.63 percentage points for seed 42 and zero for seed 43. We therefore used B1 as the common starting point and evaluated a learned progress model separately from the early lexical rule.</p>
+</article>
+<article class="methods"><h2>2. Methods and experimental design</h2>
+<h3>2.1 WebShop and supervised initialization</h3>
+<figure class="scene"><img src="final-report-webshop.png" alt="WebShop product page with x-large and red selected for a winter coat priced below the shopper’s $70 limit. The cursor is on Buy Now."><figcaption><strong>Figure 1:</strong> Product page in the official WebShop demo [1]. The shopper wants a red XL winter coat under $70.</figcaption></figure>
+<p class="prose">Our agent reads the shopping instruction, page text, available controls and interaction history as text. It generates a search or click action such as <i style="white-space:nowrap">click[buy now]</i>.</p>
+<p class="prose">We adapted B0 with 4-bit QLoRA [4, 5] (rank 8 on query and value projections, learning rate 0.0002). Only the 5,241 expert replies contributed to the loss. B1, saved at update 656, had a validation token loss of 0.4003 on 605 examples.</p>
+<h3>2.2 A frozen scorer for stepwise feedback</h3>
+<p class="prose">We trained the scorer (Table 1) to predict terminal return after each assistant reply, then froze it for PPO. All replies in a trajectory share the same target. For a product click, the input ends at the click and excludes the resulting product page.</p>
+<p class="prose">For actions <i>t</i> = 1, …, <i>T</i>, <i>e</i><sub>t</sub> is zero before the final action <i>T</i> and equals the environment return at <i>T</i>. Intermediate potentials measure lexical option matches (Ψ) or predicted return (Φ). We use γ = 1 [3].</p>
+<div class="eq"><i>r</i><sub>pilot, t</sub> = <i>e</i><sub>t</sub> + γΨ<sub>t</sub> − Ψ<sub>t−1</sub>, &emsp; Ψ<sub>0</sub> = Ψ<sub>T</sub> = 0.</div>
+<div class="eq"><i>r</i><sub>neural, t</sub> = <i>e</i><sub>t</sub> + γΦ<sub>t</sub> − Φ<sub>t−1</sub>, &emsp; Φ<sub>0</sub> = Φ<sub>T</sub> = 0.</div>
+<p class="prose">At γ = 1 the potentials cancel. Total reward equals the environment return (zero for non-purchases), but individual actions can still receive misleading feedback.</p>
+<h3>2.3 Policy updates and evaluation</h3>
+<p class="prose">Each policy samples its own episodes. PPO [7] treats each reply as one action. Its clipped objective uses the exponential of the difference in summed token log probabilities (new minus old). A separate critic estimates values for advantage calculation.</p>
+<p class="prose">All runs start from B1 and a zero-initialized critic. Within each seed, both arms use the same 522 tasks in the same order over 131 updates (130 batches of four, then two). Training allows three actions for seeds 42 and 43 or six for seed 43. We use AdamW at 0.00001, PPO clipping at 0.2 and unit discount and GAE decay. Each final policy gets one greedy attempt per development task (160 tasks, up to ten actions, 128 new tokens per reply, 2,048-token context). We left test200 unused. PPO and evaluation ran in FP32 on an RTX 5060 Ti [8].</p>
+</article>
+<article class="training"><table class="recipe"><caption><strong>Table 1:</strong> Frozen progress scorer used in all stepwise PPO runs.</caption>
+<tbody><tr><th>Encoder and head</th><td>Qwen2.5-1.5B-Instruct initialized from B1. A scalar linear head reads the final hidden state at each assistant end-of-message token.</td></tr>
+<tr><th>Training set and loss</th><td>501 trajectories from the fit501 subset. For each trajectory, average the squared error against its terminal return over assistant turns.</td></tr>
+<tr><th>Optimization</th><td>AdamW with cosine decay. Initial rates of 0.0002 for rank-8 LoRA and 0.00002 for the head. Up to eight trajectories per update, 126 updates.</td></tr>
+<tr><th>Checkpoint selection</th><td>We retained the original scorer [8] because it ranked more non-tied choices correctly than the expanded model (Section 4).</td></tr></tbody></table><h3>2.4 Training returns over 131 PPO updates</h3>
+<p class="prose">Figure 2 follows the two six-action policies during training. At every update, each policy interacted with the same batch of shopping tasks and chose its own actions. We recorded the environment score on a completed purchase and zero for an episode that ended without a purchase. This common measure allows the two policies to be compared even though they received different intermediate rewards.</p>
+<figure><img src="final-report-training.svg" alt="Rolling mean environment return for PPO with learned stepwise rewards and terminal-only PPO over the matched seed 43 training schedule."><figcaption><strong>Figure 2:</strong> Mean environment return during six-action PPO training (seed 43).</figcaption>
+<p class="figure-note"><em>Note.</em> The 10-update rolling mean starts at update 10. Each update’s batch mean has equal weight. <span style="white-space:nowrap">Updates 1–130</span> each used four tasks. The final update (131) used two.</p></figure>
+<p class="prose">Across all 522 training episodes per policy, the mean environment returns were 0.60478 for PPO with learned stepwise rewards and 0.56740 for terminal-only PPO. In the last ten updates the rolling means were 0.58708 and 0.63542, respectively. Different updates contain different tasks. Nearby points also share nine batches, so local rises and falls reflect both the sampled interactions and the task mix. The learning curves describe the runs during optimization. Tables 2 and 3 compare the final policies on the fixed development tasks.</p></article>
+<article class="results"><h2>3. Results on the 160 development tasks</h2>
+<p class="prose">Table 2 compares policies on identical instructions. A completed purchase can earn partial credit. Full success requires a purchase with terminal reward at least 1 − 10<sup>−6</sup>. Mean return and full-success rate use all 160 attempts, with zero return for a non-purchase.</p>
+<table><caption><strong>Table 2:</strong> Shopping outcomes for SFT and six-action PPO (training seed 43).</caption><thead><tr><th>Policy</th><th>Purchases</th><th>Full successes</th><th>Full-success rate</th><th>Mean return</th></tr></thead><tbody>
+<tr><td>B1 (SFT only)</td><td>156</td><td>54</td><td>33.75%</td><td>0.68905</td></tr>
+<tr><td>Terminal-only PPO</td><td>155</td><td>56</td><td>35.00%</td><td>0.71077</td></tr>
+<tr><td>PPO with learned stepwise rewards</td><td>158</td><td>56</td><td>35.00%</td><td>0.72629</td></tr></tbody></table>
+<p class="prose">At six actions, PPO with learned stepwise rewards completed three more purchases than terminal-only PPO. Both earned full reward on 39 common tasks and on 17 additional tasks each. Their aggregate full-success rates therefore agree even though the policies succeeded on different tasks.</p>
+<table><caption><strong>Table 3:</strong> Task-paired differences and 95% bootstrap intervals. Full-success differences are in percentage points (pp). “Stepwise” denotes PPO with learned stepwise rewards; “terminal” denotes terminal-only PPO. Each row subtracts the second policy from the first.</caption><thead><tr><th>Contrast</th><th>Mean return<br>Δ [95% CI]</th><th>Full success (pp)<br>Δ [95% CI]</th></tr></thead><tbody>
+<tr><td>Stepwise − terminal, 3 actions</td><td>+0.01870 [+0.00437, +0.03297]</td><td>+2.81 [0.00, +5.94]</td></tr>
+<tr><td>Stepwise − terminal, 6 actions</td><td>+0.01552 [−0.02657, +0.05979]</td><td>0.00 [−7.50, +7.50]</td></tr>
+<tr><td>Stepwise, 6 actions − B1</td><td>+0.03724 [−0.00636, +0.08219]</td><td>+1.25 [−5.63, +8.13]</td></tr>
+<tr><td>Terminal, 6 actions − B1</td><td>+0.02172 [−0.02502, +0.06875]</td><td>+1.25 [−6.88, +8.77]</td></tr></tbody></table>
+<p class="prose">For Table 3, we computed the difference within each task and bootstrapped the 160 task indices with replacement 2,000 times (random seed 42, percentile endpoints). For the three-action comparison, we averaged the two training-seed differences within each task before resampling. The three-action mean-return gains were +0.02448 for seed 42 and +0.01292 for seed 43. The positive three-action mean-return interval supports a gain under that budget. Its success-rate interval reaches zero. At six actions, the intervals include zero for both outcomes in all three contrasts. The observed ordering of mean scores alone cannot establish a consistent advantage over SFT or terminal-only PPO.</p>
+<h3>3.1 Supplementary comparison of training caps</h3>
+<p class="prose">Holding the learned progress scorer and seed 43 fixed, increasing the training cap from three to six actions raised mean return by 0.04469 (95% paired interval [+0.01665, +0.07532]) and full successes from 39 to 56 (+10.63 pp, [+5.00, +16.88]). The first 68 replayed three-action episodes exactly matched the archived trajectories, so we used the complete historical 160-task evaluation as the baseline. The remaining 92 were not replayed. Although both runs used 131 updates, the longer cap consumed 120,981 training tokens versus 91,707. This comparison measures the longer training cap under one seed, with its additional interaction cost.</p>
+</article>
+<article class="discussion"><h2>4. What the reward model learned</h2>
+<p class="prose">An accurate endpoint prediction need not identify a useful action. In one paired shopping task, a running-shoe click led to full reward and a competing clog click led to zero. The historic scorer ranked the clicks correctly at the fork (step-score difference +0.11516) but slightly favored the unsuccessful trajectory when scoring the entire interaction (0.71825 versus 0.71465). This motivated separate checks of local ranking, trajectory prediction, and policy performance.</p>
+<p class="prose">We evaluated the learned progress scorer against an expansion trained from a larger corpus of 693 trajectories and 3,656 scorable prefixes. The independent development evaluation had 64 natural traces and 64 same-page product-choice pairs. Of the pairs, 36 had different environment returns and supplied a directional preference; the other 28 tied. The original scorer ranked 30 of 36 non-tied choices correctly, compared with 23 for the preregistered two-pass expansion. The accuracy difference for the expansion was −19.44 pp (95% paired interval [−38.89, 0]). Its natural-trace mean squared error was also higher (0.08443 versus 0.06529). We therefore kept the original learned progress scorer for PPO.</p>
+<h3>4.1 A purchase can hide an incomplete choice</h3>
+<p class="prose">Task 104 asked for a white women’s Halloween T-shirt within a price limit. B1 selected women, white, and medium before buying and earned 1.0. The three-action-trained policy bought the same item immediately and earned 0.6. The six-action-trained policy earned 0.8 after adding the <em>women</em> selection, but still did not explicitly choose white. All three policies had ten actions available at evaluation. The logs establish the actions and final scores; they do not isolate the contribution of each attribute. This case was selected to illustrate a failure mode, so it cannot estimate its frequency.</p>
+<h2>5. Limitations and conclusion</h2>
+<p class="prose">The same 160 instructions were used during historical development, and possible exposure during SFT limits claims about generalization. The task-paired intervals describe variation across these instructions conditional on the trained checkpoints. They do not measure variation across new training seeds. The six-action comparison has only one seed. A terminal score also underdetermines how credit should be distributed across earlier actions, and some product preferences were not observable on the search page.</p>
+<p class="prose">At each matched training budget, PPO with learned stepwise rewards achieved a higher mean WebShop return than terminal-only PPO. Under the three-action cap, the mean difference across two seeds was +0.01870 (95% task-paired CI [+0.00437, +0.03297]). The full-success interval reached zero.</p>
+<p class="prose">Under the six-action cap, stepwise PPO averaged 0.72629 on the same 160 development tasks, above terminal-only PPO (0.71077) and SFT alone (0.68905). Both PPO policies earned full reward on 56 tasks. The observed gains over terminal-only PPO (+0.01552, 95% CI [−0.02657, +0.05979]) and SFT (+0.03724, 95% CI [−0.00636, +0.08219]) both had intervals spanning zero. The evidence supports a mean-return gain at three actions. More seeds and fresh tasks would help establish whether the six-action gains persist.</p>
+</article>
+<section class="disclosure"><h2>AI tool disclosure</h2><p class="prose">We used OpenAI ChatGPT and Codex for technical discussion, code and experiment review, report editing, and PDF preparation. The reported measurements come from the team’s recorded experiments.</p></section>
+<article class="bibliography"><h2>References</h2><section class="refs"><p>[1] <a href="https://arxiv.org/abs/2207.01206">S. Yao, H. Chen, J. Yang, and K. Narasimhan, “WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents,” <i>Advances in Neural Information Processing Systems</i>, vol. 35, 2022.</a> <a href="https://webshop-pnlp.github.io/">Official demo.</a></p><p>[2] <a href="https://arxiv.org/abs/2505.20732">H. Wang, C. T. Leong, J. Wang, J. Wang, and W. Li, “SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution,” arXiv:2505.20732, 2025.</a></p><p>[3] <a href="https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf">A. Y. Ng, D. Harada, and S. Russell, “Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping,” <i>International Conference on Machine Learning</i>, 1999.</a></p><p>[4] <a href="https://arxiv.org/abs/2106.09685">E. J. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models,” 2021.</a></p><p>[5] <a href="https://arxiv.org/abs/2305.14314">T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, “QLoRA: Efficient Finetuning of Quantized LLMs,” <i>Advances in Neural Information Processing Systems</i>, 2023.</a></p><p>[6] <a href="https://arxiv.org/abs/2412.15115">A. Yang et al., “Qwen2.5 Technical Report,” arXiv:2412.15115, 2024.</a></p><p>[7] <a href="https://arxiv.org/abs/1707.06347">J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, “Proximal Policy Optimization Algorithms,” arXiv:1707.06347, 2017.</a></p><p>[8] COMP7608A Team 32. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/c189abd26b3bbce922c71386de17e3819a169f5e/reports/final-report-archive.md">WebShop experiment archive</a>. 2026. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/c189abd26b3bbce922c71386de17e3819a169f5e/reports/final-report-archive.md#base-model-pilot">Base-model pilot</a>, <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/c189abd26b3bbce922c71386de17e3819a169f5e/reports/final-report-archive.md#frozen-scorer">frozen scorer</a>, <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/c189abd26b3bbce922c71386de17e3819a169f5e/reports/final-report-archive.md#training-logs">training logs</a> and <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/c189abd26b3bbce922c71386de17e3819a169f5e/reports/final-report-archive.md#evaluation-checks">evaluation checks</a>.</p></section><h2>Appendix A. Member contributions</h2><table class="contribution"><caption><strong>Table A1:</strong> Team contributions.</caption><thead><tr><th>Member</th><th>Contribution</th></tr></thead><tbody>
+<tr><td>Zhang Qing</td><td>Coordinated the data protocol, integrated the neural rewards, designed the PPO comparisons, and consolidated the final report.</td></tr>
+<tr><td>Liu Yuxiao</td><td>Prepared the presentation and English report, traced the shopping cases, and checked the fallback GPU environment.</td></tr>
+<tr><td>Lin Haoxiang</td><td>Integrated WebShop, ran PPO training and evaluation on the main GPU, and archived checkpoints and trajectories.</td></tr>
+<tr><td>Qiu Yaxuan</td><td>Verified task pairing and source rollouts, independently recomputed confidence intervals, and checked scorer and failure-case results.</td></tr>
+<tr><td>Gu Junwei</td><td>Reviewed SFT and PPO configuration, verified adapter identity and optimizer recovery, and checked the six-action runs and reloaded checkpoints.</td></tr>
+</tbody></table></article></body></html>

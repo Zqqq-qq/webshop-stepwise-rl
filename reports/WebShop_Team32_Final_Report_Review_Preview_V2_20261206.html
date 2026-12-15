@@ -1,0 +1,553 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><base href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e3defb4c3faa824a04e8e2b579208fa88935350a/reports/"><title>Terminal and Stepwise Rewards for a Resource-Constrained WebShop Agent</title><style>
+@page { size: A4; margin: 18mm 16mm 19mm; }
+* { box-sizing: border-box; }
+body { margin: 0; color: #18283b; font: 9.6pt/1.43 'Segoe UI', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; }
+h1,h2,h3,h4 { color: #173d69; line-height: 1.22; break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 24pt; overflow-wrap: anywhere; }
+h2 { font-size: 14pt; margin: 16pt 0 7pt; }
+h3 { font-size: 11pt; margin: 12pt 0 6pt; }
+h4 { font-size: 10pt; margin: 10pt 0 5pt; }
+p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+a { color: #185b9a; text-decoration: underline; overflow-wrap: anywhere; }
+code { font-family: Consolas, 'Noto Sans Mono', monospace; font-size: 8.3pt; overflow-wrap: anywhere; }
+pre { background: #f0f4f8; padding: 8pt; border-left: 2pt solid #416d9d; white-space: pre-wrap; overflow-wrap: anywhere; break-inside: avoid; }
+pre code { white-space: pre-wrap; word-break: break-all; }
+blockquote { margin: 7pt 0; padding: 7pt 10pt; background: #eef4fb; border-left: 2pt solid #4979aa; }
+blockquote p:last-child { margin-bottom: 0; }
+ul,ol { padding-left: 16pt; margin: 4pt 0 9pt; }
+li { margin-bottom: 4pt; orphans: 2; widows: 2; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 5pt 0 10pt; font-size: 8pt; line-height: 1.36; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+th,td { text-align: left; padding: 5pt; border-bottom: 0.5pt solid #cdd7e1; vertical-align: top; overflow-wrap: anywhere; word-break: normal; }
+th { background: #e0ebf6; color: #173d69; font-weight: 700; }
+tbody tr:nth-child(even) { background: #f5f8fc; }
+.table-block { break-inside: avoid; page-break-inside: avoid; margin-top: 7pt; }
+.table-block>p { font-weight: 600; font-size: 9pt; margin-bottom: 3pt; break-after: avoid; }
+.cover { min-height: 250mm; break-after: page; page-break-after: always; padding-top: 25mm; }
+.cover .eyebrow { color: #265b94; font-size: 10pt; font-weight: 700; letter-spacing: 0.6pt; margin-bottom: 18mm; }
+.cover h1 { font-size: 28pt; max-width: 165mm; margin: 0 0 15mm; }
+.cover .badge { margin-top: 15mm; padding: 10pt 12pt; background: #edf3fa; border-left: 3pt solid #245d95; }
+.cover .meta { margin-top: 18mm; font-size: 8.2pt; overflow-wrap: anywhere; color: #44576b; }
+.source-note { font-size: 8pt; color: #44576b; }
+hr { border: 0; border-top: 0.5pt solid #ccd7e1; margin: 12pt 0; }
+</style></head><body><section class="cover">
+      <p class="eyebrow">THE UNIVERSITY OF HONG KONG · COMP7608A · TEAM 32</p>
+      <h1>Terminal and Stepwise Rewards for a Resource-Constrained WebShop Agent</h1>
+      <p>Evidence-audited interactive agent study</p>
+      <p>Liu Yuxiao / Lin Haoxiang / Zhang Qing<br>Qiu Yaxuan / Gu Junwei</p>
+      <div class="badge"><strong>REVISED REVIEW PREVIEW · 6 December 2026</strong>
+      <p>Prepared for visual review. Not an official-format submission or a Moodle submission receipt.
+      Remaining member sign-offs and course/tool-disclosure checks stay open.</p></div>
+      <div class="meta">Source: reports/final-report-english-draft.md<br>Baseline revision: e3defb4c3faa824a04e8e2b579208fa88935350a<br>
+      Manuscript SHA-256: 7f84224fa2df428f677045283f4356419830724898a74dfa43a9a7840169ae39</div>
+    </section><main><p><strong>COMP7608A — Team 32 — Final Report (English working draft, 6 December 2026)</strong></p>
+<p><strong>Registered members (order and spelling subject to final confirmation):</strong> Liu Yuxiao; Lin Haoxiang; Zhang Qing; Qiu Yaxuan; Gu Junwei.</p>
+<blockquote>
+<p><strong>Draft status.</strong> Qiu independently recomputed the matched six-step evaluation in Section 6.5 from archived rollouts. Jun independently verified both training configurations, the shared B1 adapter and zero-initialized critic, both final checkpoint identities, and the device-side reload records. The reserved <code>test200</code> split remains unused. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Statistical audit</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Training acceptance</a></p>
+</blockquote>
+<h2>Abstract</h2>
+<p>We ask whether neural stepwise rewards improve mean WebShop shopping scores over terminal-only rewards under matched PPO training budgets. In this SPA-RL-inspired adaptation, we fine-tune Qwen2.5-1.5B-Instruct, train a separate neural progress scorer, and use the frozen scorer to shape rewards with terminal correction. We evaluate both reward arms on the same historical <code>val160</code> development tasks. Under a matched three-action training cap, neural shaping raises mean environment return by <strong>0.01870</strong> across two training seeds (95% task-paired interval <strong>[+0.00437, +0.03297]</strong>). The full-success rate difference is <strong>+2.81 percentage points</strong> (95% interval <strong>[0, +5.94]</strong>). Under a matched six-action cap for seed 43, the neural and terminal-only arms average <strong>0.72629</strong> and <strong>0.71077</strong>, a difference of <strong>+0.01552</strong> (95% task-paired interval <strong>[−0.02657, +0.05979]</strong>). Each achieves <strong>56/160</strong> full successes, with a full-success difference interval of <strong>[−7.5, +7.5] percentage points</strong>. Independent recomputation confirms both sets of estimates. The reserved <code>test200</code> split remains unused. The evidence supports a mean-score gain at three actions. At six actions the estimated gain remains uncertain, and the development results provide limited support for the success-rate improvement reported by SPA-RL.</p>
+<h2>1. Introduction</h2>
+<p>Interactive language agents must act under a sequence of partially informative observations rather than answer a single static question. In WebShop, an instruction might specify a product category, color, clothing fit, variant size, and price limit. The agent searches, follows result links, optionally configures variants, and purchases. A valid action sequence may end in a purchase while achieving only partial task reward. Consequently, a binary description such as “the agent bought something” misses important aspects of instruction satisfaction [1].</p>
+<p>Delayed terminal feedback creates a credit-assignment problem for reinforcement learning: an unsuccessful final purchase does not identify which earlier search or attribute-selection choice was responsible. SPA-RL investigates stepwise progress attribution to distribute evidence about task completion over agent actions [2]. However, the quality of learned progress signals, their causal availability at the moment an action is chosen, and their effect on actual policy behavior require separate validation. More reward signals do not necessarily produce more correct purchases.</p>
+<p>The primary research question is whether a frozen neural stepwise reward yields a higher <strong>mean WebShop environment return</strong> than terminal-only feedback when the two arms use matched PPO training budgets. We report full-reward success as a complementary outcome. The SFT policy B1 is the shared starting point and an auxiliary baseline. Independent scorer checks help characterize the reward signal.</p>
+<p>The proposal examined a fixed, rule-based potential under a shared training schedule. The main experiments extend the reward comparison to a learned potential under separate three-action and six-action caps. An additional seed 43 analysis holds the neural reward fixed and varies the training cap. All policy comparisons use the frozen <code>val160</code> development set. <a href="proposal-submission.md">Proposal</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917">Three-step comparison</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Six-step comparison</a></p>
+<p>This study is a <strong>SPA-RL-inspired reproduction and adaptation on WebShop</strong>. It implements supervised fine-tuning, neural progress-model training, PPO with stepwise feedback, and paired evaluation on a shared task list. We archive task mappings, checkpoint identities, reward definitions, and trajectories to support independent checks.</p>
+<h2>2. Related Work</h2>
+<p><strong>WebShop and grounded web interaction.</strong> WebShop is a simulated shopping environment with realistic product text, instruction following, search, navigation, variant selection, and purchasing [1]. Its automatically computable task reward creates a convenient setting for studying multi-action agents, but observations and the terminal reward require careful interpretation. In particular, a high match score on a product page is not interchangeable with the outcome of a completed purchase.</p>
+<p><strong>Stepwise progress attribution.</strong> SPA-RL primarily uses Llama-3.2-3B-Instruct and combines learned stepwise contributions with feedback on action executability. Our adaptation uses Qwen2.5-1.5B-Instruct and a frozen neural scorer of causal interaction prefixes. PPO receives a potential difference at each action and a terminal correction that anchors cumulative reward to the environment outcome. <a href="https://arxiv.org/html/2505.20732v1">SPA-RL, Sections 3 and 4</a></p>
+<p><strong>Potential-based reward shaping.</strong> Potential differences can redistribute learning signals without changing the total episode return under the relevant endpoint and discount assumptions [3]. The rule-based and neural potential variants in this project both explicitly specify terminal closure. This mathematical property alone does not guarantee improved policy learning with a finite horizon, imperfect estimates, or limited optimization.</p>
+<p><strong>Parameter-efficient models and PPO.</strong> Low-rank adaptation and QLoRA make adaptation of language models feasible under tight GPU memory [4, 5]. We use the Qwen2.5-1.5B-Instruct model family [6] and a versioned SFT adapter as the shared policy starting point. Subsequent policy optimization uses a clipped PPO objective [7] over tokens in generated agent replies, rather than optimizing copied demonstrations as if they were fresh reinforcement-learning trajectories.</p>
+<h2>3. Tasks, Data, and Evaluation Definitions</h2>
+<h3>3.1 Environment and input audit</h3>
+<p>An episode begins with a natural-language WebShop instruction. Each agent response yields one action such as search[query] or click[element], and the environment supplies the next text observation. Termination may occur after purchasing or reaching an action limit. Action validity (grounding), product choice, option selection, and purchase quality are related but distinct properties.</p>
+<p>The supplied expert-dialogue material contained <strong>1,624 records</strong>. The original planned instruction-aware organization reported 1,451 training dialogues, 160 validation dialogues, and 13 exclusions. The 1,451-task historical collection plan must not be confused with the actual later archive: only <strong>911 trajectories</strong> from that planned collection were present in the audited archive. After filtering and rebuilding causal prefixes with the fixed tokenizer and instruction mapping, the PRM expansion corpus contained <strong>693 trajectories and 3,656 scoreable prefixes</strong>; 213 recovered examples had previously been excluded because full trajectories exceeded the context limit. These counts refer to different processing stages and are not interchangeable. See the <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/63">audited expansion protocol</a>.</p>
+<p>We preserve a frozen <strong>val160</strong> list for development comparisons, with task-list SHA-256 <strong>45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36</strong> and environment goal fingerprint <strong>e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8</strong>. The reserved <strong>test200</strong> list is not accessed. Historical validation use and possible SFT exposure remain limitations; we do not call val160 an untouched final test.</p>
+<h3>3.2 Outcome definitions</h3>
+<p>A completed purchase is not sufficient for full success. We define full-reward success as an episode that terminates in purchase with final purchase reward at least <strong>1 − 10^−6</strong>. The <strong>full-reward success rate</strong> divides this count by <em>all</em> evaluated tasks, including purchases with partial credit and failures to purchase.</p>
+<p>The <strong>environment terminal return</strong> is the purchase reward if a purchase completes and <strong>zero otherwise</strong>. This avoids incorrectly crediting a high product-page match score as task success when the agent never purchases. Mean environment terminal return across all evaluated tasks is the primary policy outcome for the reward comparison. Full-reward success rate measures complete task satisfaction. We additionally retain purchase counts, executed action turns, error/grounding information, and model/environment provenance.</p>
+<p>Every completed comparison uses the frozen task list in the same order. A paired difference is defined on each task, not between independently sampled sets of 160 outcomes.</p>
+<h2>4. Methods</h2>
+<h3>4.1 Base model and supervised adaptation</h3>
+<p><strong>B0</strong> is Qwen2.5-1.5B-Instruct, frozen at revision <strong>989aa7980e4cf806f80c7fef2b1adb7bc71aa306</strong>. <strong>B1</strong> adds the SFT adapter saved at update 656; the adapter weight-file SHA-256 is <strong>c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c</strong>. The performed SFT run used 4-bit QLoRA with the quantized base frozen and trainable rank-8 LoRA modules on <strong>q_proj</strong> and <strong>v_proj</strong> (alpha 16). It trained on 5,241 assistant-response examples from expert shopping trajectories with sequence length 2,048, device batch size 1, gradient accumulation 8, learning rate 2 × 10^−4, and seed 42. It resumed from update 600, reached update 656 after the documented accumulation fix, and yielded validation token loss <strong>0.4003</strong> over 605 examples. SFT applied causal language modeling loss to expert assistant-response tokens, with prompt and padding tokens masked. Shopping success was measured separately in the environment. The performed SFT procedure and weights are recorded in <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18">PR #18</a>.</p>
+<p><strong>Precision must be distinguished:</strong> 4-bit describes SFT training. The frozen development rollout evaluations and subsequent PRM/PPO experiment use non-quantized <strong>FP32</strong> execution. The two full-pool PPO reward arms and the six-step training run start independently from the same B1 adapter and a zero-initialized critic. B0 and B1 provide the base-model and SFT baselines, respectively.</p>
+<h3>4.2 Terminal reward and rule-based potential</h3>
+<p>The terminal-reward baseline gives the environment's completed task reward at the end of the episode and zero at earlier actions. In the earlier rule-based OP experiment, a lexical potential measures matches between selected options and the instruction. With beginning and terminal potential fixed to zero, and discount factor 1, the per-step reward is</p>
+<p><strong>r_OP(t) = r_terminal(t) + Phi(s_(t+1)) − Phi(s_t).</strong></p>
+<p>Summing over a complete episode telescopes the potential differences. This changes where feedback occurs, not the episode's total terminal return. The rule does not guarantee that lexical matches identify the right SKU, and the early OP study is not the neural PPO study.</p>
+<h3>4.3 Learned progress scorer and causal inputs</h3>
+<p>Our Arm 4 scorer is supervised to predict a trajectory's terminal environment outcome using only the interaction prefix available at that point. At a product click, item information used in the scorer is taken from the <em>preceding</em> search page rather than from a future page. This causal restriction is essential: a score that uses information shown only after the action would not be a legitimate online training signal.</p>
+<p>The historical direct-difference variant used successive predictions <strong>V_t − V_(t−1)</strong> as intermediate rewards. Because these differences telescope to the final prediction, they need not match the real terminal return. Engineering checks found unsuccessful trajectories with positive accumulated predicted reward; this motivated a versioned terminal-closed reward formulation and separate independent scorer evaluation.</p>
+<p>The final PPO neural reward, named <strong>neural-terminal-potential-v1</strong>, is</p>
+<p><strong>r_neural(t) = r_terminal(t) + Phi_t − Phi_(t−1),</strong></p>
+<p>where intermediate Phi values use causal-prefix scorer predictions, but <strong>both the initial and post-termination potentials are zero</strong>. With gamma = 1, the summed learning reward equals the real environment terminal return, although its intermediate timing and estimated suffix returns vary. Terminal closure also applies to purchase, action-budget expiration, and the explicitly handled context-limit termination with actions. This reward contract was separately tested on actual GPU training updates; engineering correctness does not imply better shopping behavior. See <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/69">PR #69</a> and <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/71">PR #71</a>.</p>
+<h3>4.4 PPO optimization</h3>
+<p>Each reward arm samples its own trajectories from the current policy. Generated agent-response tokens provide the action log probabilities; prompt/context tokens are not directly optimized as actions. A value estimator supplies critic predictions for advantage computation, and PPO updates actor and critic using frozen rollout targets. The full-pool experiment uses the documented clipped policy objective, a zero-initialized critic, AdamW learning rate <strong>1 × 10^−5</strong>, clipping parameter <strong>0.2</strong>, value-loss weight <strong>0.5</strong>, gradient clipping <strong>1.0</strong>, gamma = lambda = 1, and the frozen reward-specific settings. As in the implemented run, a full comparison requires matching frozen task schedules and starting policy identities, not just a shared name such as PPO.</p>
+<h2>5. Experimental Design</h2>
+<h3>5.1 Common inference protocol</h3>
+<p>All policy endpoints use one greedy FP32 evaluation per task on frozen val160, with <strong>at most 10 interaction actions</strong>, at most <strong>128 new tokens per action</strong>, and <strong>2,048-token context</strong>. Run metadata include configuration and adapter hashes, selected IDs, source identity, and the environment goal fingerprint. A run is accepted only when every selected task is accounted for exactly once. A failure to purchase remains in the denominator. Evaluation action limits must not be confused with the smaller limits during PPO training.</p>
+<h3>5.2 Early rule-based comparison</h3>
+<p>The early TG-versus-OP study used four short PPO training chains, each with four updates and a total of 16 training episodes; across seeds 42/43 and the two arms this is <strong>16 updates / 64 training episodes</strong>. Both arms started from a common SFT policy within each matched pair. This small-budget experiment tests a fixed lexical shaping reward rather than the later learned scorer. Six policies including B0 and B1 were evaluated on the same 160 tasks. The independent task-paired comparisons used 10,000 bootstrap resamples.</p>
+<h3>5.3 Independent scorer assessment</h3>
+<p>The scorer experiment compares a frozen older Arm 4 checkpoint with one-pass and two-pass expansion checkpoints. The <strong>174-update</strong> two-pass checkpoint was preregistered as the primary expansion candidate; the <strong>87-update</strong> checkpoint was a stage diagnostic. The independent dev64 collection includes 64 natural task traces and 64 same-page product-selection pairs; <strong>36 pairs</strong> have distinct environment outcomes and <strong>28</strong> tie. Only the 36 non-tied pairs contribute to directional choice accuracy. Natural-trajectory prediction MSE and paired-branch prediction MSE are kept separate.</p>
+<p>A separate pre-click page audit found that only <strong>13 of 36</strong> non-tied pairs had enough visible evidence for a comparative preference; 23 were undetermined. Because the auditor had already seen aggregate metrics, this was not a fully blind annotation. The scorer assessments concern prediction quality; no observed scorer improvement should be presumed to translate into PPO gains.</p>
+<h3>5.4 Matched three-step reward comparison</h3>
+<p>The three-step PPO comparison has two reward arms (<strong>terminal</strong> and <strong>frozen-Arm-4 neural terminal-closed potential</strong>) and two training seeds (<strong>42, 43</strong>). Each policy starts independently from the identical B1 adapter and initial critic. Every arm/seed covers the full frozen pool of <strong>522 unique training tasks</strong> in <strong>131 optimizer updates</strong>, with four tasks per batch except the two-task final batch. This totals <strong>524 updates and 2,088 task episodes</strong> across four independent chains. Each training episode allows <strong>three actions</strong>, each with up to <strong>96 generated tokens</strong>, and 2,048-token context.</p>
+<p>For the paired uncertainty analysis, compute the neural-minus-terminal difference for each seed and task, average the two seed-specific differences <em>within each task</em>, then bootstrap the <strong>160 task clusters</strong> using 2,000 samples with NumPy default_rng(42) and percentile intervals. This does not treat two seed observations of the same task as independent experimental units. The evaluated checkpoints are the final ones, not validation-selected intermediates. The 800 archived policy-task rollout rows and model/configuration identities were independently audited by Qiu; see the <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md">validation report</a>.</p>
+<h3>5.5 Matched six-step reward comparison</h3>
+<p>The execution team reports a matched seed 43 six-step reward comparison with a common B1 policy and initial critic, frozen 522-task order, 131 updates, and six-action training cap. The final policies use the shared ten-action evaluation cap on <code>val160</code>. Qiu verified the evaluation task order, saved configuration and rollout identities. Jun independently verified both training configurations, the shared B1 adapter and zero-initialized critic, both final checkpoint identities, and the device-side reload records. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72">Execution handoff</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Evaluation audit</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Training acceptance</a></p>
+<h3>5.6 Supplementary training-horizon comparison</h3>
+<p>A supplementary seed43 neural-potential policy was trained with <strong>max_steps = 6</strong>, holding the initial actor and critic, batch/task schedule, 131-update budget, reward contract, and other listed training settings fixed relative to the three-step chain. The extra training finished <strong>131/131 updates</strong> and covered 522 tasks, with independent checkpoint reload recorded on 3 December. The training run generated <strong>2,144 agent action turns and 120,981 tokens</strong>, compared with <strong>1,565 action turns and 91,707 tokens</strong> for the three-step training run. These are <em>training costs</em>, not evaluation costs.</p>
+<p>The Windows RTX 4060 Laptop passed only a CUDA self-test; no four-task FP32 model smoke test ran there because its WebShop environment and pinned base-model snapshot were unavailable. The execution owner used the RTX 5060 Ti for the six-step checkpoint's full val160 evaluation. After replaying the first <strong>68</strong> three-step tasks with exactly matching observations, responses, actions and outcomes, the remaining repeat evaluation was stopped and the <strong>historical complete 160-task three-step original was reused</strong>. This is not a fresh complete rerun of both policies. The recorded task order, environment health/fingerprint, rollout source, FP32 dtype and PyTorch version agree; evaluation configs differ only in adapter path and SHA. Both use greedy decoding, at most ten actions and 128 new tokens per action, context 2048. Independent saved-output checks passed; the auditor did not rerun GPU inference. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7384923041">Raw evidence</a>; <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md">independent audit</a>.</p>
+<h2>6. Results</h2>
+<h3>6.1 Base and early rule-based PPO development results</h3>
+<div class="table-block"><p><em>Table 1. Base/SFT and early rule-based PPO performance on the frozen 160-task development set.</em></p><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align:right">Full-reward purchases / 160</th>
+<th style="text-align:right">Success rate</th>
+<th style="text-align:right">Completed purchases</th>
+<th style="text-align:right">Mean environment return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0 (base)</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">9.375%</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">0.1920</td>
+</tr>
+<tr>
+<td>B1 (SFT)</td>
+<td style="text-align:right"><strong>54</strong></td>
+<td style="text-align:right"><strong>33.750%</strong></td>
+<td style="text-align:right"><strong>156</strong></td>
+<td style="text-align:right"><strong>0.6891</strong></td>
+</tr>
+<tr>
+<td>TG, seed 42</td>
+<td style="text-align:right">51</td>
+<td style="text-align:right">31.875%</td>
+<td style="text-align:right">155</td>
+<td style="text-align:right">0.6826</td>
+</tr>
+<tr>
+<td>OP, seed 42</td>
+<td style="text-align:right">52</td>
+<td style="text-align:right">32.500%</td>
+<td style="text-align:right">155</td>
+<td style="text-align:right">0.6847</td>
+</tr>
+<tr>
+<td>TG, seed 43</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">33.125%</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">0.6729</td>
+</tr>
+<tr>
+<td>OP, seed 43</td>
+<td style="text-align:right">53</td>
+<td style="text-align:right">33.125%</td>
+<td style="text-align:right">151</td>
+<td style="text-align:right">0.6687</td>
+</tr>
+</tbody>
+</table></div>
+<p>SFT B1 exceeds B0 by <strong>24.375 percentage points</strong> in full-reward success (paired 95% interval <strong>[17.5, 31.875]</strong> pp). Relative to TG, OP improves success by only <strong>0.625 pp</strong> for seed42 (interval <strong>[0, 1.875]</strong> pp) and <strong>0 pp</strong> for seed43 (interval <strong>[−1.875, 1.875]</strong> pp). Neither short-budget comparison establishes a stable rule-shaping gain. These results belong to the earlier experiment and must not be pooled with the full-pool neural PPO table. Evidence and independent checks: <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/41">PR #41</a> and <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65">PR #65 initial audit</a>.</p>
+<h3>6.2 Historic scorer checks and engineering validation</h3>
+<p>An earlier independent scorer comparison found directional agreement in <strong>17/31</strong> scored product-choice pairs for the previous stage126 checkpoint versus <strong>22/31</strong> for historical Arm 4; the paired directional difference was <strong>+16.1 pp</strong>, with interval <strong>[−6.5, 38.7]</strong> pp. In a 24-pair subset with pre-click evidence, directional agreement increased from <strong>14/24 to 21/24</strong>. On 48 common pairs, trajectory-level MSE declined from <strong>0.11114 to 0.09437</strong>. These are historic scorer comparisons, not results for the newly expanded 693-trajectory scorer.</p>
+<p>A separate six-action engineering run completed one neural PPO update, actor/critic parameter changes, and reload checks. However, two non-purchase trajectories (task IDs 6285 and 89) with environment return zero received <strong>+0.35730</strong> and <strong>+0.76534</strong> cumulative scores under the earlier direct-difference neural reward. This exposed a reward-alignment hazard: apparent progress could remain positive even without completion. A later terminal-closed engineering check confirmed that the learning-return sum for the non-purchase example 6285 was zero. The experiments prove implementation behavior, not an agent-performance advantage. Evidence: <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/59">PR #59</a>, <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/61">PR #61</a>, <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/69">PR #69</a>.</p>
+<h3>6.3 Expanded scorer: independent dev64</h3>
+<div class="table-block"><p><em>Table 2. Independent dev64 comparison of the frozen Arm 4 scorer and expanded checkpoints.</em></p><table>
+<thead>
+<tr>
+<th>Scorer checkpoint</th>
+<th style="text-align:right">Correct direction / 36 non-tied pairs</th>
+<th style="text-align:right">MSE, 64 paired traces ↓</th>
+<th style="text-align:right">MSE, 64 natural traces ↓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Previous Arm 4</td>
+<td style="text-align:right"><strong>30/36</strong></td>
+<td style="text-align:right"><strong>0.085583</strong></td>
+<td style="text-align:right"><strong>0.065287</strong></td>
+</tr>
+<tr>
+<td>Expansion, one pass</td>
+<td style="text-align:right">19/36</td>
+<td style="text-align:right">0.099910</td>
+<td style="text-align:right">0.077297</td>
+</tr>
+<tr>
+<td>Expansion, two passes (preregistered primary)</td>
+<td style="text-align:right">23/36</td>
+<td style="text-align:right">0.094630</td>
+<td style="text-align:right">0.084427</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two-pass expansion minus the previous model gives a <strong>−19.44 pp</strong> directional-accuracy difference (paired 95% interval <strong>[−38.89, 0]</strong> pp) and <strong>+0.009047</strong> paired-trace MSE difference (interval <strong>[−0.002088, +0.020124]</strong>). The point estimates are worse, but the intervals touch or span zero. Mean signed click-score separation in the correct direction also fell from <strong>+0.09580</strong> to <strong>+0.00231</strong>. It was therefore not justified to replace the previously frozen Arm 4 with the expanded scorer.</p>
+<p>Follow-up controlled experiments varied the encoding of 480 shared tasks and expansion to 693 tasks under matched update budgets. Their revealed dev64 results are diagnostic, not a fresh generalization test, and do not by themselves establish which change caused the scorer's deterioration. The independently reproduced saved-output and annotation evidence is in <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR63_INDEPENDENT_ACCEPTANCE.md">PR #63 acceptance</a>; controlled experiments are documented under <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/68">PR #68</a>.</p>
+<h3>6.4 Matched three-step reward comparison</h3>
+<p>The independently audited evaluation package includes <strong>five policies × 160 tasks = 800 original rollouts</strong>. These outcomes were recomputed from saved JSONL under the frozen evaluation configuration; the auditor did not personally re-run GPU inference.</p>
+<div class="table-block"><p><em>Table 3. Matched three-step PPO reward experiments and the shared SFT baseline.</em></p><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align:right">Full-reward purchases / 160</th>
+<th style="text-align:right">Success rate</th>
+<th style="text-align:right">Mean environment return</th>
+<th style="text-align:right">Generated action turns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1 (shared SFT start)</td>
+<td style="text-align:right"><strong>54</strong></td>
+<td style="text-align:right"><strong>33.750%</strong></td>
+<td style="text-align:right"><strong>0.689052</strong></td>
+<td style="text-align:right">642</td>
+</tr>
+<tr>
+<td>Terminal PPO, seed42</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">20.000%</td>
+<td style="text-align:right">0.644104</td>
+<td style="text-align:right">497</td>
+</tr>
+<tr>
+<td>Neural-potential PPO, seed42</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">23.750%</td>
+<td style="text-align:right">0.668583</td>
+<td style="text-align:right">499</td>
+</tr>
+<tr>
+<td>Terminal PPO, seed43</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">22.500%</td>
+<td style="text-align:right">0.668688</td>
+<td style="text-align:right">496</td>
+</tr>
+<tr>
+<td>Neural-potential PPO, seed43</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">24.375%</td>
+<td style="text-align:right">0.681604</td>
+<td style="text-align:right">504</td>
+</tr>
+</tbody>
+</table></div>
+<p>For seed42 and seed43 respectively, neural minus terminal gives mean-return differences of <strong>+0.024479</strong> and <strong>+0.012917</strong>. The task-clustered two-seed average is <strong>+0.018697916667</strong>, with a <strong>95% interval [+0.004373697917, +0.032970052083]</strong>. The corresponding full-reward success-rate difference is <strong>+2.8125 percentage points</strong>, with a <strong>95% interval [0, +5.9375] pp</strong>. Under this prespecified two-seed, historical-development setting, the return interval excludes zero, while the success interval reaches zero. Accordingly, the observed gain is more secure for <strong>mean environment return</strong> than for <strong>full task success</strong>. B1 still has higher mean return and higher success rate than every one of these four PPO policies.</p>
+<p>Archived rollout counts cannot establish real token-generation cost. The original token IDs required for such an audit were not retained for the five historical endpoint evaluations; their true generated-token totals remain <strong>unknown</strong>, rather than estimates from decoded strings. Verification: <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md">Qiu's independent PR #70 replay</a>.</p>
+<h3>6.5 Matched six-step reward comparison</h3>
+<p>Qiu independently recomputed the paired differences from the archived <code>val160</code> rollouts and verified the frozen task list and order. The task bootstrap uses 2,000 paired resamples and linear percentile endpoints. Jun independently verified the saved training configuration and checkpoint evidence. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Training acceptance</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Independent recomputation</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/pr72-terminal-six-validation.json">Machine-readable audit</a></p>
+<div class="table-block"><p><em>Table 4. Matched six-step terminal-only and Arm 4 neural-reward PPO outcomes.</em></p><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align:right">Full successes / 160</th>
+<th style="text-align:right">Mean environment return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six-step terminal-only PPO</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">0.710771</td>
+</tr>
+<tr>
+<td>Six-step Arm 4 neural PPO</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">0.726292</td>
+</tr>
+</tbody>
+</table></div>
+<p>The neural-minus-terminal difference is <strong>+0.015521</strong> in mean return (95% paired interval <strong>[−0.026568, +0.059794]</strong>) and <strong>0 percentage points</strong> in full-success rate (95% paired interval <strong>[−7.5, +7.5] pp</strong>). Both intervals include zero. The two arms both achieve full reward on 39 tasks, and each achieves full reward on 17 additional tasks. The size and direction of any six-step reward effect remain uncertain.</p>
+<div class="table-block"><p><em>Table 5. Task-paired mean-return differences at the two training budgets.</em></p><table>
+<thead>
+<tr>
+<th>Matched training cap</th>
+<th>Training seeds</th>
+<th style="text-align:right">Neural minus terminal mean return</th>
+<th>95% task-paired interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three actions</td>
+<td>42, 43</td>
+<td style="text-align:right"><strong>+0.01870</strong></td>
+<td><strong>[+0.00437, +0.03297]</strong> <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917">Audit</a></td>
+</tr>
+<tr>
+<td>Six actions</td>
+<td>43</td>
+<td style="text-align:right"><strong>+0.01552</strong></td>
+<td><strong>[−0.02657, +0.05979]</strong> <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Audit</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3>6.6 Supplementary seed 43 training-horizon comparison</h3>
+<p>The frozen historical val160 comparison is independently reproduced from the three complete raw trajectory files. The three-step anchor and B1 are historical originals; only the six-step evaluation is newly complete. The first 68 three-step replay rows match their historical counterparts exactly apart from run ID and runtime. All 46 evidence payload checksums passed. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7384923041">Raw evidence</a>; <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md">independent audit and exact provenance</a>.</p>
+<div class="table-block"><p><em>Table 6. Supplementary seed43 training-horizon comparison (historic three-step baseline reused).</em></p><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align:right">Full-reward purchases / 160</th>
+<th style="text-align:right">Success rate</th>
+<th style="text-align:right">Mean environment return</th>
+<th style="text-align:right">Action turns</th>
+<th style="text-align:right">Actual generated tokens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Historical B1 (SFT)</td>
+<td style="text-align:right">54</td>
+<td style="text-align:right">33.750%</td>
+<td style="text-align:right">0.689052</td>
+<td style="text-align:right">642</td>
+<td style="text-align:right">unknown</td>
+</tr>
+<tr>
+<td>Historical three-step PPO, seed43</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">24.375%</td>
+<td style="text-align:right">0.681604</td>
+<td style="text-align:right">504</td>
+<td style="text-align:right">unknown</td>
+</tr>
+<tr>
+<td>Six-step PPO, seed43</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">35.000%</td>
+<td style="text-align:right">0.726292</td>
+<td style="text-align:right">590</td>
+<td style="text-align:right">28,713</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-block"><p><em>Table 7. Task-paired intervals for the supplementary horizon comparison.</em></p><table>
+<thead>
+<tr>
+<th>Difference</th>
+<th style="text-align:right">Estimate</th>
+<th>95% task-paired interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six minus three, mean return</td>
+<td style="text-align:right">+0.044687500000</td>
+<td>[+0.016653645833, +0.075315104167]</td>
+</tr>
+<tr>
+<td>Six minus three, full success</td>
+<td style="text-align:right">+10.625 pp</td>
+<td>[+5.000, +16.875] pp</td>
+</tr>
+<tr>
+<td>Six minus B1, mean return</td>
+<td style="text-align:right">+0.037239583333</td>
+<td>[-0.006359375000, +0.082187500000]</td>
+</tr>
+<tr>
+<td>Six minus B1, full success</td>
+<td style="text-align:right">+1.250 pp</td>
+<td>[-5.625, +8.125] pp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Intervals use 2,000 paired-task bootstrap resamples, NumPy default_rng(42), linear percentile endpoints. Both six-minus-three intervals exclude zero under this procedure, conditional on this one training seed and historically used development set. Six-step point estimates exceed B1, but both corresponding intervals contain zero: neither superiority nor equivalence to B1 is established. This supplementary comparison holds the neural reward fixed. The six-step run used more training actions and generated more tokens (Section 5.6) within the same task and optimizer-update budget.</p>
+<p>The six-step generation audit records actual output tensor lengths including the stop token, binds to the raw rollout SHA, and aligns all 590 action turns to the 160 tasks. It sums to 28,713 tokens; original token IDs are not retained. Device metadata records RTX 5060 Ti, PyTorch 2.8.0+cu128, driver 610.88, peak reserved/allocated memory 7,670/6,490 MiB and runtime 2,468.75 seconds. Full historical B1/three-step token totals remain unknown, so relative token efficiency cannot be inferred. The two policies' adapter SHA values are <code>5c820250829482d6e9530299472a31cbff800c9154d3f21c6666234bb443ad48</code> and <code>c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd</code>; the shared goal fingerprint is retained in Appendix A. The comparison ZIP contains execution identity records, not weights for a new independent tensor-hash check.</p>
+<p>Within the predeclared 32-task B1 full-success/long-purchase cohort, purchases within three actions with positive partial reward decrease from 20 to 6 and full successes increase from 8 to 18. These are descriptive selected-cohort counts. Task104 improves from 0.6/three actions to 0.8/four actions by selecting <code>women</code>, but still omits explicit white/size choices; tasks5604 and4360 remain at 2/3 and0.8. No exact per-attribute reward attribution is available. Six six-step-trained evaluation trajectories take 7–10 actions, as permitted by the common <strong>ten-action evaluation</strong> limit; the six-step limit applies to training.</p>
+<h2>7. Qualitative Failure Analysis</h2>
+<h3>7.1 A scorer can rank a local choice correctly yet mis-rank whole trajectories</h3>
+<p>In historic paired task <strong>7544</strong>, two traces diverge from the same search page. A running-shoe choice achieves environment return <strong>1</strong> while a competing clog-shoe choice achieves <strong>0</strong>. The historic scorer assigns click-step contributions <strong>−0.01655</strong> and <strong>−0.13171</strong>, a difference of approximately <strong>+0.11516</strong> in the correct direction. But the predicted whole-trajectory totals, <strong>0.71465</strong> and <strong>0.71825</strong>, rank the unsuccessful trace above the successful one. Therefore local reward ordering and whole-trajectory value calibration must be examined independently.</p>
+<h3>7.2 Matching the product does not guarantee matching the requested variant</h3>
+<p>We inspected three <strong>preselected historic</strong> B1-successful tasks involving longer purchases, comparing the raw B1 rollout against the historical seed43 neural-potential PPO checkpoint trained with a three-step limit. In each pair, both agents select the same product identifier and terminate by purchase, but only B1 obtains the full task reward.</p>
+<div class="table-block"><p><em>Table 8. Three preselected historical cases illustrating incomplete option selection.</em></p><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Item and requirement</th>
+<th>B1: actions after opening item</th>
+<th>Historic three-step-trained PPO</th>
+<th>Final rewards (B1 / PPO)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>104</strong></td>
+<td>BBQ-themed Halloween T-shirt; women's fit, white, under $50; ASIN B08CJ2BW1G</td>
+<td>select <strong>women → white → medium</strong>, then buy</td>
+<td>buy immediately</td>
+<td><strong>1.0 / 0.6</strong></td>
+</tr>
+<tr>
+<td><strong>5604</strong></td>
+<td>GMO-free Jungle Powders watermelon powder with 3.5oz/5oz mentioned, under $40; ASIN B09CFXLLWM</td>
+<td>select <strong>watermelon → 5oz</strong>, then buy</td>
+<td>buy immediately</td>
+<td><strong>1.0 / 0.6667</strong></td>
+</tr>
+<tr>
+<td><strong>4360</strong></td>
+<td>Goodthreads black men's pants, <strong>3X-Large and 28-inch inseam</strong>, under $60; ASIN B07N3NN79M</td>
+<td>select size → invalid click[color] → recover with <strong>click[black]</strong> → buy</td>
+<td>select size, then buy without selecting black</td>
+<td><strong>1.0 / 0.8</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>All PPO actions shown here were completed purchases, <strong>not full-reward successes</strong>. Task 4360 also shows B1 recovering from an invalid interface action, whereas the PPO policy performs fewer actions but leaves an explicitly requested color unselected. Task 104 did <strong>not</strong> specify a medium size; B1 chose it independently. Task 5604 refers to two package sizes but the recorded B1 trajectory buys only one 5oz selection; the evidence does not show two purchased items. We lack per-attribute reward decomposition and cannot assign each entire reward deficit to a single skipped option. Delivery and laundering attributes were not directly verified from these actions.</p>
+<p>The cases were <strong>selected from a diagnostic cohort</strong>, not randomly sampled to estimate failure frequency. Importantly, both historic policies were <strong>evaluated with a ten-action limit</strong>; the label “three-step PPO” describes its <em>training</em> horizon and does not mean the evaluation forcibly ended after the third action. We cannot causally attribute these cases to the training cap, nor claim that the newly trained six-step checkpoint already fixes them. Raw provenance and exact actions are recorded in <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7375671590">Leo's PR #70 case-study handoff</a>.</p>
+<h2>8. Limitations and Threats to Validity</h2>
+<p><strong>Data reuse and generalization.</strong> The frozen val160 has been used in historical development, and the B1 SFT exposure is a documented concern. The report uses val160 for policy evaluation. The planned separate test200 evaluation was outside the final scope and the split was unused. The development tasks are repeated across training seeds, requiring task-paired rather than naive independent-sample statistics.</p>
+<p><strong>Limited seeds and compute.</strong> The three-step reward comparison uses two training seeds. The six-step reward comparison and the supplementary horizon analysis use seed 43. The task-paired intervals quantify variation across development tasks conditional on the training runs. Model size, reward design, and policy optimization budgets differ from the original study.</p>
+<p><strong>Non-identifiable stepwise credit.</strong> A terminal outcome does not uniquely label the contribution of each earlier action. A scorer may use action count or lexical correlates rather than robust evidence of progress. The independent dev64 scorer expansion was not better than the older scorer in point estimates. Pre-click comparisons also contain substantial unobservable or ambiguous product requirements.</p>
+<p><strong>Policy and reward conclusions.</strong> The three-step comparison supports a mean-return gain, with a full-success interval that reaches zero. At six steps, both outcome intervals include zero for the direct reward comparison and for each policy's comparison with B1. Qiu verified the archived evaluation statistics. The six-step evidence includes Jun's independent acceptance of the training records and final checkpoints. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Six-step statistical audit</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Training acceptance</a></p>
+<p><strong>Evidence and measurement boundaries.</strong> Independent reviews verified archived files, metric calculations, and selected checkpoint metadata, but not all independent reviewers reran GPU models. Historical evaluation token IDs were unavailable. The supplementary horizon comparison reuses the historical full three-step scores after 68 exact replay matches; the remaining 92 three-step tasks were not freshly repeated. Source/config/environment parity supports reuse but does not establish a fresh complete paired rerun. Single-seed task-bootstrap intervals do not capture training-seed variability. Saved tensor-length counts support six-step token accounting without recovering original token IDs. The inspected failure cases are illustrative rather than representative.</p>
+<h2>9. Conclusion</h2>
+<p>Under matched PPO training budgets on WebShop, neural stepwise rewards increased mean environment return by <strong>0.01870</strong> under the three-action cap across two seeds. Under the six-action cap for seed 43, the estimated difference was <strong>+0.01552</strong>. The mean-return and full-success intervals both include zero. Both arms achieved <strong>56/160</strong> full successes. The evidence supports a mean-score gain at three actions. The size and direction of the six-step effect remain uncertain. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7346363917">Three-step statistical audit</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">Six-step statistical audit</a></p>
+<p>We reproduced the core SPA-RL workflow through a Qwen2.5 adaptation. Evidence for the success-rate improvement reported by SPA-RL remains limited on this development set. The B1 auxiliary baseline comparisons leave the six-step PPO advantage uncertain. The supplementary horizon analysis records how performance changes when the neural reward is held fixed. The conclusions apply to the historical <code>val160</code> development set. The reserved <code>test200</code> split remains unused. Jun independently verified the six-step training and checkpoint records. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7403846815">Horizon audit</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Training acceptance</a></p>
+<h2>Contribution Statement — role-based draft, remaining individual approvals pending</h2>
+<p>The table records the team members' actual documented contributions and GitHub accounts. <strong>Zhang Qing, Qiu Yaxuan, and Liu Yuxiao</strong> have each confirmed their registered English name, linked GitHub account and contribution descriptions. The remaining two members' individual confirmations are pending.</p>
+<table>
+<thead>
+<tr>
+<th>Member and GitHub account</th>
+<th>Documented contribution and evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HowseaonLink</strong></td>
+<td>WebShop/runtime integration, main RTX 5060 Ti execution, checkpoint/reload evidence, PPO training and paired inference operations; <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70">PR #70</a></td>
+</tr>
+<tr>
+<td><strong>Zhang Qing (张青)</strong> · <code>Zqqq-qq</code></td>
+<td>Coordinated data and task protocols, integrated the progress scorer and rewards, designed the PPO comparisons, and reviewed the report's methods, research question, and conclusions. Name, account, and contribution description confirmed. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/main/docs/TEAM.md">Team responsibilities</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7380139227">Report review</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7340550173">Training-horizon design</a></td>
+</tr>
+<tr>
+<td><strong>Jun040504</strong></td>
+<td>SFT/model configuration, B1 adapter identity and model-training objective review, optimizer/RNG recovery checks, and independent acceptance of the matched six-step reward groups' configurations, initial states, final checkpoints, and reload evidence; <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/18">PR #18</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">PR #72 model acceptance</a></td>
+</tr>
+<tr>
+<td><strong>Qiu Yaxuan (仇雅萱)</strong> · <code>QiuQiu-xuan</code></td>
+<td>Task-level evaluation, original-evidence checksum and pairing audits, statistical and confidence-interval recomputation, scorer and failure-case verification, and numerical/source review of the report. Saved-output audits do not imply personal execution of all GPU training or inference. Name, English spelling, account and contribution description confirmed. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/53">PR #53</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7457981154">Confirmation</a></td>
+</tr>
+<tr>
+<td><strong>Liu Yuxiao</strong> · <code>Yuxiao-Liu233</code></td>
+<td>Presentation slides, speaking script and narrative integration; extraction and step-by-step review of historical WebShop tasks 104/5604/4360; RTX 4060 Laptop CUDA/environment preflight and documented fallback evaluation handoff; assembly and revision of the English report, historical case analyses, reproducibility appendix and delivery checklist. <strong>Member-confirmed scope</strong> excludes personally running formal GPU val160 inference, independent statistical recomputation or model-training acceptance. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65#issuecomment-7458341611">Personal confirmation</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65">Report PR #65</a> · <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7375671590">Case evidence PR #70</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>HowseaonLink</strong> and <strong>Jun040504</strong> must still confirm their own registered names, accounts and contribution statements. All members should confirm any required disclosure of tools and AI assistance before submitting.</p>
+<h2>References</h2>
+<p>[1] S. Yao, H. Chen, J. Yang, and K. Narasimhan, “WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents,” <em>Advances in Neural Information Processing Systems</em>, vol. 35, 2022. https://arxiv.org/abs/2207.01206</p>
+<p>[2] H. Wang, C. T. Leong, J. Wang, J. Wang, and W. Li, “SPA-RL: Reinforcing LLM Agents via Stepwise Progress Attribution,” arXiv:2505.20732, 2025. https://arxiv.org/abs/2505.20732</p>
+<p>[3] A. Y. Ng, D. Harada, and S. Russell, “Policy Invariance Under Reward Transformations: Theory and Application to Reward Shaping,” <em>International Conference on Machine Learning</em>, 1999. https://aima.cs.berkeley.edu/~russell/papers/icml99-shaping.pdf</p>
+<p>[4] E. J. Hu et al., “LoRA: Low-Rank Adaptation of Large Language Models,” 2021. https://arxiv.org/abs/2106.09685</p>
+<p>[5] T. Dettmers, A. Pagnoni, A. Holtzman, and L. Zettlemoyer, “QLoRA: Efficient Finetuning of Quantized LLMs,” <em>Advances in Neural Information Processing Systems</em>, 2023. https://arxiv.org/abs/2305.14314</p>
+<p>[6] Qwen Team et al., “Qwen2.5 Technical Report,” arXiv:2412.15115, 2024. https://arxiv.org/abs/2412.15115</p>
+<p>[7] J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov, “Proximal Policy Optimization Algorithms,” arXiv:1707.06347, 2017. https://arxiv.org/abs/1707.06347</p>
+<h2>Reproducibility Appendix (draft)</h2>
+<h3>A. Fixed model and task identities</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Identifier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base model</td>
+<td>Qwen2.5-1.5B-Instruct revision <strong>989aa7980e4cf806f80c7fef2b1adb7bc71aa306</strong></td>
+</tr>
+<tr>
+<td>SFT B1 adapter weight SHA-256</td>
+<td><strong>c39e2a78e7c5973328e9d2c23fb6320e566352e63cc089562488f3dd46ae5f9c</strong></td>
+</tr>
+<tr>
+<td>Frozen val160 list SHA-256</td>
+<td><strong>45440d724b33e69e13916d0adbe243cc63ce3bd67677b8220feff9f30b866c36</strong></td>
+</tr>
+<tr>
+<td>Goal fingerprint</td>
+<td><strong>e69c9ae2a0aad88977c44a7baf49f1f5ef7918ba8317923c4ae24dcc1f5638d8</strong></td>
+</tr>
+<tr>
+<td>Goal mapping SHA-256</td>
+<td><strong>6b5d9dfceee913828871b8dff62fd59720a40306738a92a496d1b0fb6838fa88</strong></td>
+</tr>
+<tr>
+<td>Historical 3-step seed43 handoff ZIP SHA-256</td>
+<td><strong>186574d9c71e9b9eaf3e96b37324e9feaba6bd60adff5ee5115a04af498e9e76</strong></td>
+</tr>
+<tr>
+<td>Six-step <strong>Arm 4 neural-potential</strong> training/final-checkpoint ZIP SHA-256</td>
+<td><strong>e82ca3bf01c7ba69f531498e36e5f1fb4fe0c5806fc53cec1f69ec1e4a2728ab</strong></td>
+</tr>
+<tr>
+<td>Six-step <strong>Arm 4 neural-potential</strong> final LoRA SHA-256</td>
+<td><strong>c9cb36e6fc6d8b34f3a9afeb270c72d11d2a317aabc208af5064643334ccdfbd</strong></td>
+</tr>
+<tr>
+<td>Six-step <strong>terminal-only</strong> training/final-checkpoint ZIP SHA-256</td>
+<td><strong>630d591b1ccd4e7bf54bb2c8ebf6c4a89b4baed16400e7abdd9c026fdda66276</strong></td>
+</tr>
+<tr>
+<td>Six-step <strong>terminal-only</strong> final LoRA SHA-256</td>
+<td><strong>ce41953bfdd992db9208b22f497ac446261e5944bb6d68616a71f1ec45b11170</strong></td>
+</tr>
+<tr>
+<td>Seed43 horizon comparison ZIP SHA-256</td>
+<td><strong>a65e4de5a6bb452662c533349e1054dbc6a4e733501af39153d6651c07a8a5ba</strong></td>
+</tr>
+<tr>
+<td>Full PPO result-and-recovery archive SHA-256</td>
+<td><strong>1ab42de5a9410c23e87984318e1d1eb561dd9d5cc18ccd526d3d7ad0d2d1597e</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>B. Evidence and independent replication boundaries</h3>
+<ul>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70">Frozen full-pool PPO evidence and run definitions</a>, including configuration, final-policy archives, source identities, optimizer/RNG restart information, and frozen rollout order.</li>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR70_FINAL_VALIDATION.md">Independent saved-output PPO audit at e9fa3c9</a>, including each 160-task JSONL and exact paired bootstrap definition.</li>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/e9fa3c9/results/prm-hidden-review-20261124/PR63_INDEPENDENT_ACCEPTANCE.md">Independent dev64 scorer audit at e9fa3c9</a>.</li>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/70#issuecomment-7375671590">Historical B1 versus three-step cases and direct action evidence</a>.</li>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72">Six-step terminal-only handoff</a>, <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7441227211">independent rollout audit</a>, and <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/pr72-terminal-six-validation.json">machine-readable paired statistics</a>. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Independent acceptance of the training configuration, initial state, final checkpoints, and reload records</a>.</li>
+<li><a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/65">Team's experimental draft, reward corrections, and conclusion</a>.</li>
+</ul>
+<p>For each final evaluation, preserve the <strong>raw rollout JSONL</strong>, run metadata, exact configuration, model and adapter checksums, frozen task-list digest, environmental goal fingerprint, source revision, GPU and driver information, observed peak VRAM, and generated-token audit if genuinely recorded. Archived action counts must not substitute for missing token IDs. The seed43 comparison has passed independent saved-output arithmetic and provenance checks (<a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md">audit</a>); this does not replace live GPU reproduction or final-test evaluation.</p>
+<h4>Archived-evidence replay commands</h4>
+<p>Run the following commands from a complete checkout of audit commit 4dd1f19 (PR #53), with its scripts/ modules together and NumPy installed. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/tree/4dd1f19">Pinned audit source</a>.</p>
+<p>The following commands reproduce <strong>saved-rollout statistics</strong> using the repository's archived evidence and NumPy; they do not perform model inference, training or access the reserved test split. They are the commands recorded in the <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/4dd1f19/results/prm-hidden-review-20261124/PR72_TERMINAL_SIX_ACCEPTANCE.md">six-step reward audit</a> and <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/blob/1de71e9/results/prm-hidden-review-20261124/PR70_SIX_STEP_ACCEPTANCE.md">training-horizon audit</a>. Paths below are placeholders for locally downloaded, checksum-verified archives; reports should not claim these commands were run by the author of this draft.</p>
+<pre><code class="language-bash"># Matched six-action training budget: terminal-only vs Arm 4
+python scripts/audit_ppo72_terminal_results.py --archive PATH_TO_PR72_ZIP --output pr72-recomputed.json --paired-csv pr72-recomputed.csv
+
+# Supplementary fixed-neural-reward training-horizon comparison
+python scripts/audit_ppo70_six_step_results.py --archive PATH_TO_PR70_SIX_VS_THREE_ZIP --output horizon-recomputed.json --cohort-csv horizon-recomputed.csv
+</code></pre>
+<p>The evaluation owner recorded an <strong>RTX 5060 Ti</strong>, PyTorch <strong>2.8.0+cu128</strong> and the common FP32, greedy, at-most-10-action evaluation configuration; the training-horizon evaluation used 2,468.75 s of recorded runtime and a 7,670 MiB reserved-memory peak for the six-step neural policy. The new six-step terminal-only validation recorded 2,685.98 s and 9,238 MiB reserved-memory peak. These are <strong>observed runs, not universal resource requirements or expected runtimes</strong>. For actual end-to-end GPU model inference, consult the pinned evaluation commands, environment assets and setup in the respective verified handoff packages; the two scripts above only audit archived outputs.</p>
+<h3>C. Items required before converting this draft into a final submission</h3>
+<ul>
+<li>[x] Audit the seed 43 horizon comparison and document the historical three-step baseline reuse after 68 exact replays in Section 6.6.</li>
+<li>[x] Recompute the matched six-step reward comparison from archived rollouts and cite the independent evidence in Section 6.5.</li>
+<li>[x] Record Jun's verification of the matched training configuration, shared B1 and critic initialization, final checkpoints, and reload records. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/72#issuecomment-7455147820">Acceptance</a></li>
+<li>[ ] Recheck all table values, source and checkpoint hashes against the final archived originals after any new PR commits.</li>
+<li>[ ] Open the official Moodle <strong>Project_Final_Report</strong> submission area and verify the confirmed Moodle-listed deadline (<strong>15 December 2026, 11:59 PM</strong>), Moodle timezone, accepted file type, word/page limit, required language, citation style and AI/tool disclosure requirements. <a href="https://github.com/Zqqq-qq/webshop-stepwise-rl/pull/34#issuecomment-7163680184">Team record of course announcement</a>.</li>
+<li>[ ] Map registered member names to the contribution roles with individual approval, then finalize the contribution statement.</li>
+<li>[ ] Review Introduction, Related Work, and bibliography for appropriate attribution and course-specific expectations.</li>
+<li>[ ] Export and inspect the required official format, and retain submission confirmation. No submission is claimed here.</li>
+</ul>
+</main></body></html>

@@ -1,0 +1,92 @@
+{
+  "pdf_sha256": "0457ebef257c7552446de885a7a1e156490df2c5df1210f22103bb79f35ef726",
+  "markdown_sha256": "7f84224fa2df428f677045283f4356419830724898a74dfa43a9a7840169ae39",
+  "source_baseline": "e3defb4c3faa824a04e8e2b579208fa88935350a",
+  "pages": 14,
+  "page_checks": [
+    {
+      "page": 1,
+      "characters": 689,
+      "outside_characters": 0
+    },
+    {
+      "page": 2,
+      "characters": 4198,
+      "outside_characters": 0
+    },
+    {
+      "page": 3,
+      "characters": 4366,
+      "outside_characters": 0
+    },
+    {
+      "page": 4,
+      "characters": 3905,
+      "outside_characters": 0
+    },
+    {
+      "page": 5,
+      "characters": 4122,
+      "outside_characters": 0
+    },
+    {
+      "page": 6,
+      "characters": 3526,
+      "outside_characters": 0
+    },
+    {
+      "page": 7,
+      "characters": 3167,
+      "outside_characters": 0
+    },
+    {
+      "page": 8,
+      "characters": 2843,
+      "outside_characters": 0
+    },
+    {
+      "page": 9,
+      "characters": 3531,
+      "outside_characters": 0
+    },
+    {
+      "page": 10,
+      "characters": 4054,
+      "outside_characters": 0
+    },
+    {
+      "page": 11,
+      "characters": 3663,
+      "outside_characters": 0
+    },
+    {
+      "page": 12,
+      "characters": 2632,
+      "outside_characters": 0
+    },
+    {
+      "page": 13,
+      "characters": 3453,
+      "outside_characters": 0
+    },
+    {
+      "page": 14,
+      "characters": 1139,
+      "outside_characters": 0
+    }
+  ],
+  "source_visible_blocks": 337,
+  "missing_source_blocks": [],
+  "link_annotations": 70,
+  "unique_link_destinations": 32,
+  "expected_unique_destinations": 32,
+  "missing_link_destinations": [],
+  "source_checked": 3,
+  "pdf_checked": 3,
+  "source_unchecked": 5,
+  "pdf_unchecked": 5,
+  "cjk_name_preserved": true,
+  "replacement_glyphs": 0,
+  "outside_characters": [],
+  "status": "Revised review preview; visual inspection and course acceptance are separate"
+}
